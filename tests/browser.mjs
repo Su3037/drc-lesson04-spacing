@@ -128,8 +128,8 @@ try {
         localStorage.removeItem('drc04-ckpt');
         const P = window.filmPlayer; P.checkpoints.reset(); P.checkpoints.setEnabled(true); await P.load('concise', 'zh');
         const clock = await fetch('data/films/concise.clock.zh.json').then(r => r.json());
-        const seg = clock.segments.find(s => s.id === 'k05');
-        await new Promise(r => { P.video.addEventListener('seeked', r, {once: true}); P.video.currentTime = seg.end - 0.3; setTimeout(r, 3000); });
+        const seg = clock.segments.find(s => s.id === 'k06');
+        await new Promise(r => { P.video.addEventListener('seeked', r, {once: true}); P.video.currentTime = seg.start + 1; setTimeout(r, 3000); });
         await new Promise(r => setTimeout(r, 800));
         return {active: P.checkpoints.active?.id, paused: P.video.paused};
       });
@@ -146,7 +146,7 @@ try {
     });
     await check('film: try this frame hands the frame to the lab, and back returns', async () => {
       const t0 = await page.evaluate(async () => {
-        const P = window.filmPlayer; await P.load('concise', 'zh');
+        const P = window.filmPlayer; P.checkpoints.setEnabled(false); await P.load('concise', 'zh');
         const clock = await fetch('data/films/concise.clock.zh.json').then(r => r.json());
         const seg = clock.segments.find(s => s.id === 'k06');
         const t = (seg.start + seg.end) / 2;
