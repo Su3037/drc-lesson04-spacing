@@ -107,3 +107,7 @@
 :root.m .lab-side { order: 6; }
 :root.m .lab-board > .lab-code { order: 7; margin-top: 12px; }
 :root.m .lab-board > .table-wrap { order: 8; margin-bottom: 10px; }
+
+/* Top bar: links never wrap; the subtitle gives way first when the bar is crowded (English, view switch, phone entry) */
+.topbar .topnav a, .topbar .phone-entry, .topbar .view-switch button { white-space: nowrap; }
+@media (max-width: 1500px) { :root:not(.m) .topbar .brand-sub { display: none; } }

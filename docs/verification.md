@@ -1,88 +1,54 @@
 # Verification · 验证记录
 
-Every result below was produced by running the command shown, in the cloud work environment on 2026-12-19
-(Node 22.23.5, Playwright 1.63.0 / Chromium headless shell, FFmpeg 6.1.1, Python 3.13.18; voice in a Python 3.12
-venv with PyTorch 2.16 on CPU). Nothing was skipped unless it says so. Raw reports go to `build/*.json` (not
-committed). The machine-readable summary, with the SHA-256, frame count and duration of every published film,
-slide file and download, is **`docs/verification-manifest.json`** (`node scripts/verification-manifest.mjs`).
+Every result below was produced by running the command shown, in the cloud work environment on 2026-12-28
+(Node 22.24, Playwright 1.63.0 / Chromium headless shell, FFmpeg 6.1.1, Python 3.13; voice in a Python 3.12 venv
+with PyTorch on CPU). Nothing was skipped unless it says so. Raw reports go to `build/*.json` (not committed). The
+machine-readable summary with SHA-256, frame counts and durations of every film, slide file and download is
+**`docs/verification-manifest.json`** (`node scripts/verification-manifest.mjs`).
 
-## Summary
+## Release matrix
 
-| Command | Result |
-|---|---|
-| `node --test tests/*.test.mjs` | **36 / 36** pass |
-| `python3 -m pytest -q tests/` | **10 / 10** pass |
-| `node tests/browser.mjs` (local server under `/pattern-matching-lesson02-edges/`) | **20 / 20** pass |
-| `node tests/browser-python.mjs` | **6 / 6** pass |
-| `node scripts/check-media.mjs` | **151 / 151** pass |
-| `node scripts/check-frames.mjs` | **94 frames, 0 issues** |
-| Live site (`--base https://su3037.github.io/pattern-matching-lesson02-edges/`) | browser **20 / 20**, Python **6 / 6**; details in `docs/handoff-state.md` |
-| `sh scripts/clean-rebuild.sh` | **OK**: fresh clone rebuilds data, captions, transcripts, slide manifest and zip identical to the commit; unit tests pass there; advanced.zh 40–44 s re-rendered vs the committed film PSNR 55.9 dB |
-| `python3 scripts/voice/asr_check.py` | character error rate zh 11.5 %, en 3.2 % (automatic screen, see below) |
-
-## Feature → file → test
-
-| Feature | Where it lives | Checked by |
+| Check | Command / method | Result |
 |---|---|---|
-| Edge record model: 4 records per rectangle, owner id, layer, side, H/V, canonical endpoints (H left→right, V bottom→top), length | `site/js/domain.js` `extract`, `edgesOf` | `tests/domain.test.mjs` worked example A, canonical endpoints, edgesOf = extract |
-| Statistics: shapes, layers, records, H/V, per-layer counts, width/height/area/perimeter sums | `domain.js` `statsFrom` | `domain.test.mjs` tiny_patterns 5 / 3 / 20, sums 94 / 88 |
-| Validation: zero width/height, reversed corners, non-integers, duplicate ids, rejected with a reason, never fixed | `domain.js` `validateShapes`, `validateLayout` | `domain.test.mjs` invalid inputs; `crosslang.test.mjs` invalid codes match Python; browser "zero-width edit rejected" |
-| Shared sides and coincident layers keep both owners; dedup (7) and union perimeter (12) shown only as contrast | `domain.js` `uniqueSegments`, `unionPerimeter` | `domain.test.mjs` shared side, coincident M1/M2; browser "shared side keeps both owners" |
-| Polygon limit: L shape has 6 edges, area 18 vs bounding box 30 | `domain.js` `polygonEdges`, `polygonArea`; slide "next" | `domain.test.mjs` polygon counterexample |
-| Step-by-step trace with pseudocode lines and partial states | `domain.js` `extract` (trace), `partialAt`, `stepAfterShape`; `site/js/pseudo.js`, `site/js/board.js` | `domain.test.mjs` trace; browser "stepping shows a partial extraction" |
-| JS model = Python reference | `exercises/python/reference/edges_reference.py` | `crosslang.test.mjs` 300 seeded layouts + metamorphic (translate, scale, rotate 90, shape order) |
-| Source course reproduced (stats, `edges_of(A)`, 4 × n browser count, `int()` width) | `docs/evidence/source-probes.json` | `legacy.test.mjs` |
-| Lab: move, resize, layer change, hide layer, undo, step, comparison table, snapshot | `site/js/lab.js` | `tests/browser.mjs` lab rows |
-| 8 challenges graded from model / lab state | `site/js/grade.js` | `grade.test.mjs` c1–c8; browser c7, c1 |
-| Film checkpoints (2–4 per film) and "Try this frame" handoff | `site/js/checkpoints.js`, `site/js/tryit.js`, `site/js/player.js`, `timeline.js` `labHandoff` | `checkpoints.test.mjs`; browser checkpoint and handoff rows |
-| Bilingual parity, ten sections, deep links `#algo #lab #challenges #python`, quiz, numbers in prose | `site/js/app.js`, `site/js/content.js`, `scene.js` | `content.test.mjs` |
-| Python practice: starter, checker (38 cases), reference, in-browser Pyodide, zip | `exercises/python/`, `site/python-lab/`, `site/downloads/edges-python.zip` | `tests/test_python.py` (reference passes, starter TODO, bundle sync, 6 wrong variants fail, goldens); `browser-python.mjs` |
-| Responsive layout 1440 / 1024 / 390, no overflow | `site/css/site.css` (unchanged from the house style) | browser load rows; `docs/style-lock/compare-*.jpg` |
-| Films: frame = `renderAt(t)`, clocks, audio, captions, chapters | `site/render.html`, `scripts/render.mjs`, `scripts/build-films.mjs` | `check-media.mjs`, `check-frames.mjs` |
-| Slides zh / en, 13 pages, notes, page numbers | `tools/slides_src.py`, `scripts/build-slides.mjs`, `scripts/build_pptx.py` | `content.test.mjs` slides; `check-media.mjs` PDF pages |
+| Unit tests: model, grading, checkpoints, content parity, JS/Python cross-check (400 layouts), source probes | `node --test tests/*.test.mjs` | **PASS** 28 / 28 |
+| Python track: reference passes, starter is TODO, 10 wrong solutions rejected, bundle in sync, goldens | `python3 -m pytest -q tests/` | **PASS** 14 / 14 |
+| Page, lab, challenges c5/c6, QR decode (jsQR) of the exact URLs, phone bench at 360/390/430, damaged and oversized links, stale marking, film checkpoint, frame → lab → film, language switch | `node tests/browser.mjs` | **PASS** 31 / 31 |
+| Real in-browser Python (Pyodide): starter TODO, `≤` bug fails with the extra record drawn, reference 38/38, traceback, timeout recovery, draft persistence | `node tests/browser-python.mjs` | **PASS** 6 / 6 |
+| Encoded films: ffprobe, decode, audio, captions, chapters, decoded frame vs `renderAt(t)` (PSNR), rendered from current sources; slide PDFs | `node scripts/check-media.mjs` | **PASS** 151 / 151 |
+| Text size, overlaps and overflow in one frame per cue, all 8 films | `node scripts/check-frames.mjs` | **PASS** 98 frames, 0 issues |
+| Narration intelligibility (automatic screen, Whisper-small round trip) | `python3 scripts/voice/asr_check.py` (+ `--rescore`) | en CER **0.9 %**; zh CER **10.5 %**, mostly homophones of 间距/限值 (间距 → 兼具) in the recogniser, not in the takes |
+| Unit tests in the deploy workflow and the `verify` job against the live URL | GitHub Actions `pages` workflow | **PASS** (first deploy 2026-12-28; see `handoff-state.md`) |
+| Mobile matrix | `docs/mobile-verification.md` | PASS except real-device items |
+| Scanning the QR codes with a real phone camera; real-device touch | needs a physical device | **NOT TESTED** |
 
 ## Films
 
-| Film | Kind | zh | en | Audio |
-|---|---|---|---|---|
-| 科普 story | music | 3:09.8 (5695 frames) | 3:09.8 (5695) | "We Never (Remix)", Hi Noise / 秋成 (private file, not committed) |
-| 精讲 concise | voice | 5:40.7 (10221) | 5:01.1 (9033) | Qwen3-TTS serena / VoxCPM2 over the ducked original score |
-| 进阶 advanced | reading | 2:36.0 (4679) | 2:36.0 (4679) | original score |
-| 实验演示 lab | voice | 1:36.0 (2879) | 1:32.5 (2774) | same voices, with screenshots of the real page (`scripts/record-walk.mjs`) |
+| Film | zh | en | Clock |
+|---|---|---|---|
+| Popular science (story) | 189.8 s | 189.8 s | music (the author's permitted private track; not in the repository) |
+| Concise | 342.9 s | 314.6 s | voice (Serena / cloned en) |
+| Advanced | 186.0 s | 186.0 s | reading |
+| Lab walkthrough | 99.7 s | 85.5 s | voice; screenshots of the real page (`scripts/record-walk.mjs`) |
 
-`check-media.mjs` checks, per film: codec, frame count = round(clock × 30), duration, full decode, the render record
-(source hashes, clock hash, kind), an audible soundtrack, every voice take in the mix, caption and chapter VTT files,
-and decoded frames against a fresh `renderAt(t)` (PSNR ≥ 32 dB). It also checks the slide PDFs for page numbers.
-
-## Narration screen (Whisper)
-
-`scripts/voice/asr_check.py` transcribes all 90 takes with Whisper small and scores them against the spoken text
-after folding Whisper's Traditional characters to Simplified. zh 11.5 %, en 3.2 % character error rate. The
-remaining zh differences are almost all homophones (矩形 → 举行, 边 → 编, 计数 → 技术, 层 → 曾), which show the word
-was pronounced as intended. The en differences are numbers written as digits. Recogniser limits: single letters in
-zh sentences ("n", "V", "VIA") and "Python" in one zh lab take. No take was re-synthesised because of this screen.
-This is not a listening test by a person.
+1920 × 1080, 30 fps, H.264 + AAC, bilingual captions (zh films carry an English line under the Chinese caption),
+chapters and transcripts. Eleven in-film checkpoints (story 3, concise 3, advanced 3, lab 2).
 
 ## Issues found and fixed during verification
 
-- The film title rendered as `[object Object]` because of a duplicate text key; renamed to `headline`.
-- Record labels crowded on A, on the shared side and on the stacked layers. A is drawn larger in the default scene,
-  labels sit inside the rectangle when they fit, and colliding labels are pushed away from their edge.
-- The film pseudocode wrapped; films use a shortened 10-line listing that keeps the same line numbers' meaning.
-- The English complexity table overflowed its slide; the table shows the four rows the slide talks about.
-- The lab walkthrough clicked the via V instead of A (V sits inside A). The recorder now clicks a point of A that
-  V does not cover.
-- Missing CJK glyphs in the subset fonts (new words in this lesson). Fonts were re-subset from the pinned npm
-  packages; slides, walk screenshots and all films were rebuilt afterwards.
-- Frame check: axis numbers were drawn at 16 px (house minimum 16.5 px), and the "y ↑ (world)" note overlapped the
-  partial-extraction header. Axis text is now at least 17 px and the note moves to the right when a header is shown.
-  Slides, walk screenshots and all 8 films were rebuilt after this fix.
-- Two Chinese voiced films were re-rendered after the final non-draft clock build.
+- Board labels: the `V` label collided with `A · M1` (via inside metal); a measurement label sat on the narrow
+  rectangle D in `tiny_drc`; the overlap scene's gap label sat on B; the centre-distance label overlapped the gap
+  label; axis numbers were 16 px. All fixed in `site/js/board.js`, all films and slides re-rendered.
+- A scene id (`= hand`) and two English strings appeared in Chinese film panels; replaced with localized text.
+- Lab walkthrough crops cut through text and the sticky header; the QR dialog was cropped. Crops now align with the
+  lab's column gutter or show the whole container, never slice the header.
+- English top bar wrapped "GitHub" onto a second line at 1440 px; links no longer wrap and the subtitle gives way.
+- QR state decoder accepted up to 4 KB; now refuses anything above the 1 KB cap ("too long").
+- A new `#state=` link opened in an already open tab was not re-validated; the page now reloads on such a hash change.
+- Film checkpoint test seeked to the wrong side of the checkpoint; fixed in the test, behaviour unchanged.
 
 ## Not done / not claimed
 
-- Byte-identical MP4 output across machines.
-- A human listening review of the narration.
-- Rebuilding the story soundtrack from the repository alone, because the track is not committed.
-- Screen-reader testing with real assistive technology.
-- A learner study.
+- No real-phone scan or touch test (NOT TESTED above).
+- No learner study, score or third-party review is claimed.
+- The narration is synthesised; the ASR screen is not a listening test.
+- MP4 files are not byte-identical across machines; decoded frames match `renderAt` in this environment.

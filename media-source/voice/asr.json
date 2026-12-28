@@ -1,0 +1,730 @@
+{
+ "recogniser": "openai/whisper-small",
+ "t2s": true,
+ "summary": {
+  "zh": 0.1045,
+  "en": 0.0088
+ },
+ "rows": [
+  {
+   "take": "concise-k01-1-zh",
+   "ref": "这一讲：同一层上的水平间距检查。给定矩形和间距规则，找出所有离得太近的一对。",
+   "hyp": "這一槍,同一層上的水平兼具檢查,給定具型和兼具規則,找出所有離得太近的一對。",
+   "errors": 7,
+   "len": 34,
+   "rate": 0.206
+  },
+  {
+   "take": "concise-k01-2-zh",
+   "ref": "它是版图规则检查里最基本的一条：同一层的两块金属太近，制造时可能连在一起。",
+   "hyp": "它是版圖規則檢查裡最基本的一條同一層的兩塊金屬太近製造時可能連在一起",
+   "errors": 0,
+   "len": 34,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k02-1-zh",
+   "ref": "输入：一组矩形，每个有唯一的 ID、层名和整数坐标；还有一张规则表，space 规则写明层和限值。",
+   "hyp": "输入一组举行每个有唯一的ID、层名和整数作标。还有一张规则表,Space规则写名层和限值。",
+   "errors": 4,
+   "len": 41,
+   "rate": 0.098
+  },
+  {
+   "take": "concise-k02-2-zh",
+   "ref": "输出：违规记录的列表，每条写明规则、层、两个形状、间距和限值。",
+   "hyp": "輸出違規記錄的列表,每條寫明規則曾兩個形狀,間距和限值。",
+   "errors": 1,
+   "len": 25,
+   "rate": 0.04
+  },
+  {
+   "take": "concise-k02-3-zh",
+   "ref": "坐标颠倒、小数、重复 ID、负的限值：都要报错，不能悄悄修改。",
+   "hyp": "做标点导、小数、重复ID,负的限制都要爆错,不能悄悄修改。",
+   "errors": 5,
+   "len": 24,
+   "rate": 0.208
+  },
+  {
+   "take": "concise-k03-1-zh",
+   "ref": "y 重叠：两块的 y 区间严格重叠，也就是 a 的 y 零小于 b 的 y 一，并且 b 的 y 零小于 a 的 y 一。只在边界相接不算。",
+   "hyp": "y重叠,两块的y期间严格重叠也就是a的y领小于b的y1,并且b的y领小于a的y1,只在边界相接不算。",
+   "errors": 3,
+   "len": 46,
+   "rate": 0.065
+  },
+  {
+   "take": "concise-k03-2-zh",
+   "ref": "间距：左边那块的右边，到右边那块的左边，是边到边的水平距离。",
+   "hyp": "间距左边内块的右边到右边内块的左边是边道边的水平距离。",
+   "errors": 3,
+   "len": 26,
+   "rate": 0.115
+  },
+  {
+   "take": "concise-k03-3-zh",
+   "ref": "违规：间距严格小于限值。等于限值是允许的。",
+   "hyp": "違規,兼具嚴格小於限制,等於限制是允許的。",
+   "errors": 4,
+   "len": 18,
+   "rate": 0.222
+  },
+  {
+   "take": "concise-k04-1-zh",
+   "ref": "先检查输入，准备一个空的违规列表。",
+   "hyp": "先检查輸入,準備一個空的違規列表。",
+   "errors": 0,
+   "len": 15,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k04-2-zh",
+   "ref": "对每条 space 规则，取出它那一层的形状；再对其中每一对 i 小于 j，只比较一次。",
+   "hyp": "对每条Space规则取出它那一层的形状,再对其中每一对i小于j只比较一次。",
+   "errors": 0,
+   "len": 35,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k04-3-zh",
+   "ref": "y 不重叠就跳过；否则算间距，小于限值就追加一条记录。最后返回列表。",
+   "hyp": "Y 不重叠就跳过否则算坚具小鱼限职就追加一条记录最后返回列表",
+   "errors": 4,
+   "len": 29,
+   "rate": 0.138
+  },
+  {
+   "take": "concise-k05-1-zh",
+   "ref": "手算例子：M1 上三块，A 从零到四，B 从五到八，C 从十到十三，y 都是零到二。规则 S M1，限值二。",
+   "hyp": "首算例子,M1賞,3,快A從0到4,B從5到8,C從10到13,Y都是0到2,規則SM1限制2。",
+   "errors": 7,
+   "len": 39,
+   "rate": 0.179
+  },
+  {
+   "take": "concise-k05-2-zh",
+   "ref": "A 和 B：零小于二，零小于二，y 重叠。A 在左边，间距等于五减四，等于一。",
+   "hyp": "A和B,0小于2,0小于2,Y,重叠。A在左边,间距等于5-4,等于1。",
+   "errors": 1,
+   "len": 28,
+   "rate": 0.036
+  },
+  {
+   "take": "concise-k05-3-zh",
+   "ref": "一小于二：违规。记下 S M1、M1、A 和 B、间距一、限值二。",
+   "hyp": "1.校语2。违规。计下 SM1、MEA 和B。减举1。限制2。",
+   "errors": 7,
+   "len": 22,
+   "rate": 0.318
+  },
+  {
+   "take": "concise-k06-1-zh",
+   "ref": "A 和 C：y 重叠，间距等于十减四，等于六，不小于二，允许。",
+   "hyp": "A和C,Y重叠,兼具等于10-4等于6,不小于2,允许",
+   "errors": 4,
+   "len": 22,
+   "rate": 0.182
+  },
+  {
+   "take": "concise-k06-2-zh",
+   "ref": "B 和 C：间距等于十减八，等于二，正好等于限值。二小于二不成立，所以允许。",
+   "hyp": "D和C,兼具等于10-8等于2,正好等于限制。2,小于2,不成立,所以允许。",
+   "errors": 6,
+   "len": 30,
+   "rate": 0.2
+  },
+  {
+   "take": "concise-k07-1-zh",
+   "ref": "三个形状，三选二，一共三对，全部比完。",
+   "hyp": "三個形狀三選二一共三隊全部比完",
+   "errors": 1,
+   "len": 15,
+   "rate": 0.067
+  },
+  {
+   "take": "concise-k07-2-zh",
+   "ref": "结果只有一条违规：A B，间距一，限值二。",
+   "hyp": "結果只有一條違規。AB,間距1,限制2。",
+   "errors": 1,
+   "len": 16,
+   "rate": 0.062
+  },
+  {
+   "take": "concise-k08-1-zh",
+   "ref": "源课程的例子：M1 上有 A、B、D，M2 上只有 C。",
+   "hyp": "原课程的例子,M1上有A,B,D,M2上只有C。",
+   "errors": 1,
+   "len": 19,
+   "rate": 0.053
+  },
+  {
+   "take": "concise-k08-2-zh",
+   "ref": "S M1 限值二：A B 间距一，A D 间距八，B D 间距三。只有 A B 违规。",
+   "hyp": "SM1限制2AB兼具1AD兼具8BD兼具3只有AB為規",
+   "errors": 8,
+   "len": 27,
+   "rate": 0.296
+  },
+  {
+   "take": "concise-k08-3-zh",
+   "ref": "M2 上只有一个形状，一对都没有，这条规则什么也不返回。",
+   "hyp": "M2上只有一個形狀,一對都沒有。這條規則什麼也不返回。",
+   "errors": 0,
+   "len": 24,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k09-1-zh",
+   "ref": "在 B 上方加一个 E，y 从三到五。它和 A、B、C 的 y 区间都不重叠。",
+   "hyp": "在B,上方加一个E外从3到5。它和ABC的Y区间都不重叠。",
+   "errors": 1,
+   "len": 26,
+   "rate": 0.038
+  },
+  {
+   "take": "concise-k09-2-zh",
+   "ref": "这三对被跳过，不是“间距为 0”，也不是“已经合格”：这条规则根本不量它们。",
+   "hyp": "這三對被跳過,不是兼具為靈,也不是以經合格。這條規則根本不良他們。",
+   "errors": 6,
+   "len": 29,
+   "rate": 0.207
+  },
+  {
+   "take": "concise-k10-1-zh",
+   "ref": "每条规则下，每个无序对恰好枚举一次，没有漏掉，也没有重复。",
+   "hyp": "每条规则下,每个无须对恰好美举一次,没有漏掉,也没有重复。",
+   "errors": 2,
+   "len": 25,
+   "rate": 0.08
+  },
+  {
+   "take": "concise-k10-2-zh",
+   "ref": "三个分支正好给出两段 x 区间之间的距离；重叠或相接时是 0。",
+   "hyp": "3 个分支正好给出两段 x 区间之间的距离。重叠或相接时,适应。",
+   "errors": 2,
+   "len": 26,
+   "rate": 0.077
+  },
+  {
+   "take": "concise-k10-3-zh",
+   "ref": "所以严格小于的判断，输出的正好是这个模型下所有违规的对。",
+   "hyp": "所以嚴格小魚的判斷輸出的正好是這個模型下所有違規的。對。",
+   "errors": 1,
+   "len": 26,
+   "rate": 0.038
+  },
+  {
+   "take": "concise-k11-1-zh",
+   "ref": "R 条规则、N 个形状：每条规则筛一遍层，是 O R 乘 N；比较的对数，是每层 n 选二的和。",
+   "hyp": "二条规则,N个形状,每条规则杀一遍层,是O2乘N,比较的对数是每层N选二的核。",
+   "errors": 4,
+   "len": 34,
+   "rate": 0.118
+  },
+  {
+   "take": "concise-k11-2-zh",
+   "ref": "合起来是 O R 乘 N，加上每层 n 平方的和。输出 V 条记录要 O V 的空间；记下完整的逐对过程，还要 O P。",
+   "hyp": "合起來是O2乘N加上每層N平方的核輸出微調記錄要OV的空間,記下完整的逐堆過程還要OP",
+   "errors": 5,
+   "len": 42,
+   "rate": 0.119
+  },
+  {
+   "take": "concise-k11-3-zh",
+   "ref": "这里没有扫描线，也没有空间索引：这正是两两枚举的代价。",
+   "hyp": "这里没有扫描线,也没有空间索引。这正是两枚举的代价。",
+   "errors": 1,
+   "len": 24,
+   "rate": 0.042
+  },
+  {
+   "take": "concise-k12-1-zh",
+   "ref": "间距等于限值：允许。y 区间只在边界相接：跳过。",
+   "hyp": "兼具等於限職允許。外區間只在邊界相接,跳過。",
+   "errors": 4,
+   "len": 19,
+   "rate": 0.211
+  },
+  {
+   "take": "concise-k12-2-zh",
+   "ref": "斜对角挨得很近、或者上下排列：这个模型也跳过。不同层的近邻：不比较。",
+   "hyp": "邪對腳挨得很近或者上下排列這個模型也跳過不同層的近鄰不比較",
+   "errors": 2,
+   "len": 29,
+   "rate": 0.069
+  },
+  {
+   "take": "concise-k12-3-zh",
+   "ref": "所以结论只能说“在这个参考模型里没有违规”，不能说“芯片一定能制造”。",
+   "hyp": "所以結論只能說在這個參考模型裡沒有違規,不能說芯片一定能製造",
+   "errors": 0,
+   "len": 29,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k13-1-zh",
+   "ref": "两块面积重叠时，x 区间重叠，间距是零。限值为二时，它会被报出来。",
+   "hyp": "两块面积重叠时,X区间重叠,间距是0。限制为20,它会被爆出来。",
+   "errors": 3,
+   "len": 27,
+   "rate": 0.111
+  },
+  {
+   "take": "concise-k13-2-zh",
+   "ref": "但限值为零的规则不会报它：零小于零不成立。重叠要另做诊断，不能混进间距结果。",
+   "hyp": "但限職為靈的規則不會保他,頂小於靈不成立,重疊要另做診斷,不能混進兼具結果。",
+   "errors": 8,
+   "len": 34,
+   "rate": 0.235
+  },
+  {
+   "take": "concise-k14-1-zh",
+   "ref": "按规则选层，每对只比一次；y 严格重叠才量，量边到边的水平间距。",
+   "hyp": "按规則,選擇每對只比一次。外嚴格重疊才涼,涼邊倒邊的水平間距。",
+   "errors": 5,
+   "len": 27,
+   "rate": 0.185
+  },
+  {
+   "take": "concise-k14-2-zh",
+   "ref": "严格小于限值才是违规；空列表是有效的结果，不等于芯片安全。",
+   "hyp": "嚴格小於限值才是違規,空列表是有效的結果,不等於晶片安全。",
+   "errors": 1,
+   "len": 26,
+   "rate": 0.038
+  },
+  {
+   "take": "concise-k14-3-zh",
+   "ref": "去实验台一对一对地走一遍，再用 Python 写出你自己的检查器。",
+   "hyp": "去实验台一对一对地走一遍,再用拍照写出你自己的检查器。",
+   "errors": 6,
+   "len": 29,
+   "rate": 0.207
+  },
+  {
+   "take": "lab-w01-1-zh",
+   "ref": "这是实验台。左边是手算例子 A、B、C，右边是规则、逐对比较表和违规列表。",
+   "hyp": "這是實驗台,左邊是手算例子ABC,右邊是規則逐對比較表和違規列表。",
+   "errors": 0,
+   "len": 30,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w02-1-zh",
+   "ref": "按“从头”，再按“单步：一对”：每按一次比较一对，伪代码高亮当前一行，表里写出 y 判断和间距。",
+   "hyp": "按從頭,再按單部,一對,每按一次比較一對,維戴馬高量當前一行,錶裡寫出歪判斷和監聚。",
+   "errors": 8,
+   "len": 36,
+   "rate": 0.222
+  },
+  {
+   "take": "lab-w03-1-zh",
+   "ref": "换成“一行加一个上方的形状”：E 和下面三块的 y 不重叠，表里标成“跳过”，不是间距 0。",
+   "hyp": "換成一行家一個上方的形狀,一和下面三塊的外部重疊,錶裡、錶成、跳過,不是間距零。",
+   "errors": 5,
+   "len": 34,
+   "rate": 0.147
+  },
+  {
+   "take": "lab-w04-1-zh",
+   "ref": "选中 B，按右移一：A B 变成二，修好了；可 B C 变成一，说明栏写出了每一对的变化。",
+   "hyp": "選中B,按右移1,AB變成2,修好了,可BC變成1,說明欄寫出了每一對的變化。",
+   "errors": 0,
+   "len": 33,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w05-1-zh",
+   "ref": "把限值从二改成一：违规没了，但说明栏标明这是改了规则，不是修好了几何。",
+   "hyp": "把限值從2蓋成1。違規沒了,但說明欄標明這是改了規則,不是修好了幾何。",
+   "errors": 1,
+   "len": 31,
+   "rate": 0.032
+  },
+  {
+   "take": "lab-w06-1-zh",
+   "ref": "把 B 的 x1 改成和 x0 一样，按“应用坐标”：宽度为 0，修改被拒绝，原来的版图保留。",
+   "hyp": "把B的X1改成和X0一樣按應用坐標。寬度為0,修改被拒絕,原來的版圖保留。",
+   "errors": 0,
+   "len": 33,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w07-1-zh",
+   "ref": "按“在手机上继续”：二维码里是这一刻的快照，手机打开后是同样的图形、规则、选中和步数。",
+   "hyp": "按在手机上继续,二维码里是这一刻的快照。手机打开后是同样的图形、规则、选中和部数。",
+   "errors": 1,
+   "len": 36,
+   "rate": 0.028
+  },
+  {
+   "take": "lab-w08-1-zh",
+   "ref": "最后是在线 Python：你的 check spacing 返回的记录会被画出来，和参考答案按集合逐条比较。",
+   "hyp": "最后是在线Person。你的CheckSpacing返回的记录会被画出来,和参考答案按集合逐条比较。",
+   "errors": 3,
+   "len": 47,
+   "rate": 0.064
+  },
+  {
+   "take": "concise-k01-1-en",
+   "ref": "This lesson: same-layer horizontal spacing. Given rectangles and spacing rules, find every pair that is too close.",
+   "hyp": "This lesson, same-layer horizontal spacing. Given rectangles and spacing rules, find every pair that is too close.",
+   "errors": 0,
+   "len": 93,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k01-2-en",
+   "ref": "It is the most basic rule in layout checking: two pieces of metal on one layer that are too close may join when the chip is made.",
+   "hyp": "It is the most basic rule in layout checking. Two pieces of metal on one layer that are too close may join when the chip is made.",
+   "errors": 0,
+   "len": 97,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k02-1-en",
+   "ref": "Input: rectangles, each with a unique I D, a layer and integer coordinates, plus a rule deck whose space rules name a layer and a limit.",
+   "hyp": "Input, rectangles, each with a unique ID, a layer and integer coordinates, plus a rule deck whose space rules name, a layer and a limit.",
+   "errors": 0,
+   "len": 106,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k02-2-en",
+   "ref": "Output: a list of violation records, each naming the rule, the layer, the two shapes, the gap and the limit.",
+   "hyp": "Output, a list of violation records, each naming the rule, the layer, the two shapes, the gap and the limit.",
+   "errors": 0,
+   "len": 81,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k02-3-en",
+   "ref": "Reversed bounds, fractions, duplicate I Ds, a negative limit: all are errors, never silently fixed.",
+   "hyp": "Reversed bounds, fractions, duplicate IDS, a negative limit. All are errors never silently fixed.",
+   "errors": 0,
+   "len": 79,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k03-1-en",
+   "ref": "y overlap: the two y intervals overlap strictly, that is, a's y zero is less than b's y one, and b's y zero is less than a's y one. Only touching does not count.",
+   "hyp": "Y overlap. The two Y intervals overlap strictly, that is, A's Y0 is less than B's Y1, and B's Y0 is less than A's Y1. Only touching does not count.",
+   "errors": 0,
+   "len": 110,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k03-2-en",
+   "ref": "Gap: the horizontal edge-to-edge distance, from the right side of the left shape to the left side of the right shape.",
+   "hyp": "gap, the horizontal edge-to-edge distance from the right side of the left shape to the left side of the right shape.",
+   "errors": 0,
+   "len": 92,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k03-3-en",
+   "ref": "Violation: the gap is strictly less than the limit. Equal to the limit is allowed.",
+   "hyp": "Violation. The gap is strictly less than the limit. Equal to the limit is allowed.",
+   "errors": 0,
+   "len": 65,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k04-1-en",
+   "ref": "First validate the input and start an empty list of violations.",
+   "hyp": "First validate the input and start an empty list of violations.",
+   "errors": 0,
+   "len": 52,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k04-2-en",
+   "ref": "For each space rule, take the shapes on its layer, and compare each pair with i less than j exactly once.",
+   "hyp": "For each space rule, take the shapes on its layer and compare each pair with i less than j exactly once.",
+   "errors": 0,
+   "len": 82,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k04-3-en",
+   "ref": "If y does not overlap, skip; otherwise compute the gap, and if it is below the limit append a record. Finally return the list.",
+   "hyp": "If I does not overlap, skip. Otherwise compute the gap, and if it is below the limit append a record, finally return the list.",
+   "errors": 1,
+   "len": 98,
+   "rate": 0.01
+  },
+  {
+   "take": "concise-k05-1-en",
+   "ref": "The hand example: three shapes on M one. A runs from zero to four, B from five to eight, C from ten to thirteen, all with y from zero to two. Rule S dot M one, limit two.",
+   "hyp": "The hand example, three shapes on M1. A runs from 0 to 4, B from 5 to 8, C from 10 to 13, all with Y from 0 to 2. Rule S.M1, Limit 2.",
+   "errors": 11,
+   "len": 96,
+   "rate": 0.115
+  },
+  {
+   "take": "concise-k05-2-en",
+   "ref": "A and B: zero is less than two, and zero is less than two, so y overlaps. A is on the left, so the gap is five minus four, which is one.",
+   "hyp": "A and B, 0 is less than 2, and 0 is less than 2. So, y overlaps. A is on the left, so the gap is 5 minus 4, which is 1.",
+   "errors": 0,
+   "len": 80,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k05-3-en",
+   "ref": "One is less than two: a violation. Record S dot M one, M one, A and B, gap one, limit two.",
+   "hyp": "One is less than two, a violation, record, s.m1, m1, a and b, gap one, limit two.",
+   "errors": 3,
+   "len": 51,
+   "rate": 0.059
+  },
+  {
+   "take": "concise-k06-1-en",
+   "ref": "A and C: y overlaps, the gap is ten minus four, six, not below two, allowed.",
+   "hyp": "A and C, Y overlaps, the gap is 10 minus 4, 6, not below 2, allowed.",
+   "errors": 0,
+   "len": 47,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k06-2-en",
+   "ref": "B and C: the gap is ten minus eight, two, exactly the limit. Two less than two is false, so it is allowed.",
+   "hyp": "B and C. The gap is 10 minus 8, 2. Exactly the limit. 2 less than 2 is false, so it is allowed.",
+   "errors": 0,
+   "len": 67,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k07-1-en",
+   "ref": "Three shapes give three choose two, three pairs, and all of them are compared.",
+   "hyp": "Three shapes give three chews, two, three pairs, and all of them are compared.",
+   "errors": 3,
+   "len": 48,
+   "rate": 0.062
+  },
+  {
+   "take": "concise-k07-2-en",
+   "ref": "The result is a single violation: A B, gap one, limit two.",
+   "hyp": "The result is a single violation. AB, GAP 1, Limit 2.",
+   "errors": 0,
+   "len": 39,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k08-1-en",
+   "ref": "The source example: A, B and D on M one, and only C on M two.",
+   "hyp": "The source example A, B and D on M1 and only C on M2.",
+   "errors": 0,
+   "len": 38,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k08-2-en",
+   "ref": "S dot M one, limit two: A B has gap one, A D gap eight, B D gap three. Only A B violates.",
+   "hyp": "s.m1 limit 2. AB has gap 1. AD gap 8, BD gap 3. Only AB violates.",
+   "errors": 3,
+   "len": 47,
+   "rate": 0.064
+  },
+  {
+   "take": "concise-k08-3-en",
+   "ref": "M two has a single shape, so there is no pair at all, and that rule returns nothing.",
+   "hyp": "M2 has a single shape, so there is no pair at all, and that rule returns nothing.",
+   "errors": 0,
+   "len": 62,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k09-1-en",
+   "ref": "Add E above B, with y from three to five. Its y interval overlaps none of A, B and C.",
+   "hyp": "Add E above B with Y from 3 to 5. Its Y interval overlaps none of A, B and C.",
+   "errors": 0,
+   "len": 55,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k09-2-en",
+   "ref": "Those three pairs are skipped: not a gap of zero, and not a pass. This rule does not measure them at all.",
+   "hyp": "Those three pairs are skipped, not a gap of zero and not a pass. This rule does not measure them at all.",
+   "errors": 0,
+   "len": 73,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k10-1-en",
+   "ref": "Under each rule, every unordered pair is enumerated exactly once: none missed, none repeated.",
+   "hyp": "Under each rule, every unordered pair is enumerated exactly once, none missed, none repeated.",
+   "errors": 0,
+   "len": 76,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k10-2-en",
+   "ref": "The three branches give exactly the distance between the two x intervals, and zero when they overlap or touch.",
+   "hyp": "The three branches give exactly the distance between the two X intervals and zero when they overlap or touch.",
+   "errors": 0,
+   "len": 81,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k10-3-en",
+   "ref": "So the strict comparison outputs exactly the violating pairs under this model.",
+   "hyp": "So the strict comparison outputs exactly the violating pairs under this model.",
+   "errors": 0,
+   "len": 66,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k11-1-en",
+   "ref": "R rules and N shapes: filtering per rule is O of R times N, and the number of pair checks is the sum of n choose two over the rules.",
+   "hyp": "R rules and N shapes. Filtering per rule is O of R times N, and the number of pair checks is the sum of N choose 2 over the rules.",
+   "errors": 0,
+   "len": 98,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k11-2-en",
+   "ref": "Together that is O of R times N, plus the sum of n squared. V output records need O of V space, and a full pair-by-pair trace needs O of P more.",
+   "hyp": "Together that is O of r times n plus the sum of n squared. V output records need O of v space and a full pair by pair trace needs O of p more.",
+   "errors": 0,
+   "len": 107,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k11-3-en",
+   "ref": "There is no sweep line and no spatial index here: that is the price of comparing every pair.",
+   "hyp": "There is no sweep line and no spatial index here. That is the price of comparing every pair.",
+   "errors": 0,
+   "len": 73,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k12-1-en",
+   "ref": "A gap equal to the limit: allowed. y intervals that only touch: skipped.",
+   "hyp": "A gap equal to the limit allowed Y intervals that only touch skipped.",
+   "errors": 0,
+   "len": 56,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k12-2-en",
+   "ref": "Close diagonal neighbours, or one shape above another: this model skips them too. Neighbours on different layers: not compared.",
+   "hyp": "close diagonal neighbors, or one shape above another. This model skips them too. Neighbors on different layers, not compared.",
+   "errors": 2,
+   "len": 102,
+   "rate": 0.02
+  },
+  {
+   "take": "concise-k12-3-en",
+   "ref": "So the conclusion can only be \"no violations in this reference model\", never \"the chip is safe to make\".",
+   "hyp": "so the conclusion can only be no violations in this reference model. Never the chip is safe to make.",
+   "errors": 0,
+   "len": 80,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k13-1-en",
+   "ref": "When two shapes overlap in area, their x intervals overlap and the gap is zero. With a limit of two it is reported.",
+   "hyp": "When two shapes overlap in area, their X intervals overlap and the gap is zero. With a limit of two it is reported.",
+   "errors": 0,
+   "len": 83,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k13-2-en",
+   "ref": "But a rule with limit zero does not report it, because zero less than zero is false. Overlap needs its own diagnostic, kept apart from the spacing results.",
+   "hyp": "but a rule with limit zero does not report it, because zero less than zero is false. Overlap needs its own diagnostic, kept apart from the spacing result.",
+   "errors": 1,
+   "len": 115,
+   "rate": 0.009
+  },
+  {
+   "take": "concise-k14-1-en",
+   "ref": "Pick the layer by the rule and compare each pair once; measure only when y overlaps strictly, edge to edge, horizontally.",
+   "hyp": "Pick the layer by the rule and compare each pair once. Measure only when Y overlaps strictly, edge to edge horizontally.",
+   "errors": 0,
+   "len": 97,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k14-2-en",
+   "ref": "Only strictly below the limit is a violation; an empty list is a valid result, not a promise of safety.",
+   "hyp": "Only strictly below the limit is a violation. An empty list is a valid result, not a promise of safety.",
+   "errors": 0,
+   "len": 81,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k14-3-en",
+   "ref": "Step through the pairs in the lab, then write your own checker in Python.",
+   "hyp": "Step through the pairs in the lab, then write your own checker in Python.",
+   "errors": 0,
+   "len": 58,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w01-1-en",
+   "ref": "This is the lab. On the left, the hand example A, B, C; on the right, the rule, the pair table and the violation list.",
+   "hyp": "This is the lab. On the left, the hand example A, B, C. On the right, the rule, the pair table, and the violation list.",
+   "errors": 0,
+   "len": 86,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w02-1-en",
+   "ref": "Press Restart, then Step: one pair. Each press compares one pair; the pseudocode highlights the current line, and the table shows the y test and the gap.",
+   "hyp": "Press Restart, then Step, 1 pair. Each press compares 1 pair. The pseudocode highlights the current line, and the table shows the Y-test and the gap.",
+   "errors": 0,
+   "len": 117,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w03-1-en",
+   "ref": "Switch to the row with a shape above it: E's y interval overlaps none of the three below, so the table marks those pairs skipped, not gap 0.",
+   "hyp": "Switch to the row with a shape above it. Ease. Y interval overlaps none of the three below, so the table marks those pairs skipped, not gap zero.",
+   "errors": 2,
+   "len": 105,
+   "rate": 0.019
+  },
+  {
+   "take": "lab-w04-1-en",
+   "ref": "Select B and press Right one: A B becomes two and is fixed, but B C becomes one, and the note lists the change for every pair.",
+   "hyp": "Select B and press write 1. A, B becomes 2 and is fixed, but B, C becomes 1. And the note lists the change for every pair.",
+   "errors": 4,
+   "len": 90,
+   "rate": 0.044
+  },
+  {
+   "take": "lab-w05-1-en",
+   "ref": "Change the limit from two to one: the violation disappears, but the note says the rule changed; the geometry was not repaired.",
+   "hyp": "changed the limit from 2 to 1. The violation disappears. But the note says the rule changed. The geometry was not repaired.",
+   "errors": 1,
+   "len": 97,
+   "rate": 0.01
+  },
+  {
+   "take": "lab-w06-1-en",
+   "ref": "Set B's x one equal to its x zero and press Apply: zero width, so the edit is rejected and the layout is kept.",
+   "hyp": "Set B's x1 equal to its x0 and press Apply, 0 Width, so the edit is rejected and the layout is kept.",
+   "errors": 0,
+   "len": 76,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w07-1-en",
+   "ref": "Press Continue on a phone: the QR code holds a snapshot of this moment, and the phone opens the same shapes, rule, selection and step.",
+   "hyp": "Press Continue on a phone. The QR code holds a snapshot of this moment, and the phone opens the same shapes, rule, selection, and steps.",
+   "errors": 1,
+   "len": 105,
+   "rate": 0.01
+  },
+  {
+   "take": "lab-w08-1-en",
+   "ref": "Finally, online Python: the records your check spacing function returns are drawn and compared with the reference as a set, record by record.",
+   "hyp": "Finally, online Python, the records your check spacing function returns are drawn and compared with the reference as a set, record by record.",
+   "errors": 0,
+   "len": 115,
+   "rate": 0.0
+  }
+ ]
+}

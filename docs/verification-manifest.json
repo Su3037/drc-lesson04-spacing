@@ -1,0 +1,191 @@
+{
+ "generated": "2026-12-28T19:04:00.556Z",
+ "commit_before_this_file": "504cbf55b650ec7280e3408a866d42a4f245857e",
+ "tools": {
+  "node": "v22.24.0",
+  "python": "Python 3.13.18",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+ },
+ "tests": {
+  "unit_node": {
+   "command": "node --test tests/*.test.mjs",
+   "pass": 28,
+   "fail": 0
+  },
+  "unit_python": {
+   "command": "python3 -m pytest -q tests/",
+   "pass": 14,
+   "fail": 0
+  },
+  "browser": {
+   "command": "node tests/browser.mjs",
+   "base": "http://127.0.0.1:33861/drc-lesson04-spacing/",
+   "when": "2026-12-28T19:03:39.332Z",
+   "pass": 31,
+   "total": 31,
+   "names": [
+    "PASS zh@1440: loads with no errors",
+    "PASS zh@1440: ten sections in order",
+    "PASS zh@1440: no horizontal page overflow",
+    "PASS lab: hand example has one violation, A–B gap 1 < 2",
+    "PASS lab: B right 1 trades A–B for B–C and explains why; undo restores",
+    "PASS lab: changing the limit is reported as a rule change",
+    "PASS lab: a zero-width edit is rejected and the layout kept",
+    "PASS lab: shape above B is skipped (no y overlap); tiny_drc gives A–B 1, A–D 8, B–D 3",
+    "PASS lab: stepping shows a partial check and highlights a pseudocode line",
+    "PASS challenge c6: move only C to get exactly two violations",
+    "PASS challenge c5: B right 1 alone fails; A left 1 passes",
+    "PASS QR: both codes decode (jsQR) to the exact public URLs; bench link carries a valid state",
+    "PASS QR: the bench card is marked stale after the lab changes",
+    "PASS film checkpoint: stops at the question, resumes only after a correct answer",
+    "PASS film: try this frame hands the frame to the lab, and back returns",
+    "PASS language switch keeps the lab state",
+    "PASS en@1024: loads with no errors",
+    "PASS en@1024: ten sections in order",
+    "PASS en@1024: no horizontal page overflow",
+    "PASS zh@390: loads with no errors",
+    "PASS zh@390: ten sections in order",
+    "PASS zh@390: no horizontal page overflow",
+    "PASS phone 360: course link (QR A) opens the mobile view without overflow",
+    "PASS phone 360: bench link from the QR restores the state and recomputes",
+    "PASS phone 360: a damaged or oversized state is refused with a clear message",
+    "PASS phone 390: course link (QR A) opens the mobile view without overflow",
+    "PASS phone 390: bench link from the QR restores the state and recomputes",
+    "PASS phone 390: a damaged or oversized state is refused with a clear message",
+    "PASS phone 430: course link (QR A) opens the mobile view without overflow",
+    "PASS phone 430: bench link from the QR restores the state and recomputes",
+    "PASS phone 430: a damaged or oversized state is refused with a clear message"
+   ]
+  },
+  "browser_python": {
+   "command": "node tests/browser-python.mjs",
+   "base": "http://127.0.0.1:39077/drc-lesson04-spacing/",
+   "pass": 6,
+   "total": 6,
+   "names": [
+    "PASS starter: every case is TODO",
+    "PASS gap <= limit: tests fail and the picture shows the extra record",
+    "PASS reference: all 38 pass and the picture matches",
+    "PASS traceback is shown for a runtime error",
+    "PASS infinite loop is stopped by the timeout and Python recovers",
+    "PASS draft survives a reload and a language switch"
+   ]
+  },
+  "media": {
+   "command": "node scripts/check-media.mjs",
+   "pass": 151,
+   "total": 151
+  },
+  "frames": {
+   "command": "node scripts/check-frames.mjs",
+   "frames": 98,
+   "with_issues": 0
+  },
+  "asr": {
+   "command": "python3 scripts/voice/asr_check.py",
+   "recogniser": "openai/whisper-small",
+   "cer": {
+    "zh": 0.1045,
+    "en": 0.0088
+   },
+   "takes": 90,
+   "note": "automatic screen, not a listening test"
+  }
+ },
+ "files": [
+  {
+   "path": "site/media/advanced.en.mp4",
+   "bytes": 13068154,
+   "sha256": "7baa068344493a96623a88d268ecc20b10d1df37ac94bccb54bb00d0b28822df",
+   "frames": 5581,
+   "fps": 30,
+   "seconds": 186.033
+  },
+  {
+   "path": "site/media/advanced.zh.mp4",
+   "bytes": 13128145,
+   "sha256": "4bacaf0706769142b5792eee22d629df316acdbfdc8b13de3a782e9ca2af5b88",
+   "frames": 5581,
+   "fps": 30,
+   "seconds": 186.033
+  },
+  {
+   "path": "site/media/concise.en.mp4",
+   "bytes": 22543267,
+   "sha256": "76a502ae0acf7afc12446693fb4943e55d78dce06c535404c876a064dcf86c0a",
+   "frames": 9437,
+   "fps": 30,
+   "seconds": 314.567
+  },
+  {
+   "path": "site/media/concise.zh.mp4",
+   "bytes": 24577727,
+   "sha256": "ea14c849707e602f2b4bdfce7fc62be753cff63bdc4596879add159a49d5b20b",
+   "frames": 10288,
+   "fps": 30,
+   "seconds": 342.933
+  },
+  {
+   "path": "site/media/lab.en.mp4",
+   "bytes": 8979524,
+   "sha256": "c9a2965f38430dc0a609dd2978e7239a022214158c20cb5e4117c0f6e2f94d16",
+   "frames": 2565,
+   "fps": 30,
+   "seconds": 85.5
+  },
+  {
+   "path": "site/media/lab.zh.mp4",
+   "bytes": 10146205,
+   "sha256": "45905353cf809d2c8fc8f6a5c5a182045a7fba77031c56c0eaf341b6c6ea6e80",
+   "frames": 2991,
+   "fps": 30,
+   "seconds": 99.7
+  },
+  {
+   "path": "site/media/story.en.mp4",
+   "bytes": 10644450,
+   "sha256": "bec9ccfbc5baf2fd6ce5f8322c828a8d61e3c00d061f19de64f852e55620a465",
+   "frames": 5695,
+   "fps": 30,
+   "seconds": 189.833
+  },
+  {
+   "path": "site/media/story.zh.mp4",
+   "bytes": 10382278,
+   "sha256": "49529025305feb41afc6c593c488f03bc7d811b899880c66228b98665faf9533",
+   "frames": 5695,
+   "fps": 30,
+   "seconds": 189.833
+  },
+  {
+   "path": "site/slides/spacing-slides.en.pdf",
+   "bytes": 171732,
+   "sha256": "f1db84e14167a525a3cda3e91693694008a8a3563d056b31034a2d5e067da5e1"
+  },
+  {
+   "path": "site/slides/spacing-slides.en.pptx",
+   "bytes": 614886,
+   "sha256": "9c51dea92089af7ceb1895056cc1d763bcd7a1061ef5ce7308aac4d3d013bc08"
+  },
+  {
+   "path": "site/slides/spacing-slides.zh.pdf",
+   "bytes": 264546,
+   "sha256": "1d09f60cdb2222b3fdd0203c6d5c0b38686a668356589bc7a073d91111e68576"
+  },
+  {
+   "path": "site/slides/spacing-slides.zh.pptx",
+   "bytes": 617689,
+   "sha256": "c72287725b58e9cabcf27980fdba156979e2c1e15167cc088b6cfba85313ef52"
+  },
+  {
+   "path": "site/downloads/edges-python.zip",
+   "bytes": 10232,
+   "sha256": "2d5960c270ffce8759d32ae9d988f6edc2ece239754e368e2217f50fc7497d1b"
+  },
+  {
+   "path": "site/downloads/spacing-python.zip",
+   "bytes": 8696,
+   "sha256": "ce2717adce7ed5c933ffbf16904881708f25380868fc359663279ab166e56000"
+  }
+ ]
+}

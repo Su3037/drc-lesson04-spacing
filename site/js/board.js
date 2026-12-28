@@ -203,7 +203,7 @@ export function Board(view, {width = 840, height = 600, lang = 'zh', compact = f
       g.push(`<line x1="${n1(pa.x)}" y1="${n1(pa.y)}" x2="${n1(pb.x)}" y2="${n1(pb.y)}" stroke="${THEME.muted}" stroke-width="${compact ? 1.5 : 2.5}" stroke-dasharray="4 6"/><circle cx="${n1(pa.x)}" cy="${n1(pa.y)}" r="${compact ? 3 : 6}" fill="${THEME.muted}"/><circle cx="${n1(pb.x)}" cy="${n1(pb.y)}" r="${compact ? 3 : 6}" fill="${THEME.muted}"/>`);
       const mx = (pa.x + pb.x) / 2, my = (pa.y + pb.y) / 2, r = compact ? 6 : 12;
       g.push(`<path d="M${n1(mx - r)} ${n1(my - r)} L${n1(mx + r)} ${n1(my + r)} M${n1(mx + r)} ${n1(my - r)} L${n1(mx - r)} ${n1(my + r)}" stroke="${THEME.rose}" stroke-width="${compact ? 2 : 3.5}"/>`);
-      tag(mx, my + (compact ? 18 : 40), t.centre(Math.abs((a.x0 + a.x1) / 2 - (b.x0 + b.x1) / 2)), THEME.muted, {weight: 400});
+      tag(mx, P(0, Math.min(a.y0, b.y0)).y + (compact ? 32 : 76), t.centre(Math.abs((a.x0 + a.x1) / 2 - (b.x0 + b.x1) / 2)), THEME.muted, {weight: 400});
     }
   }
   // dimensions of one shape
@@ -219,7 +219,7 @@ export function Board(view, {width = 840, height = 600, lang = 'zh', compact = f
   parts.push(`<g clip-path="url(#${E(clipId)})">${g.join('')}</g>`);
   // axes
   if (view.coords !== false) {
-    const af = compact ? 10 : Math.max(16, Math.round(fs * 0.7));
+    const af = compact ? 10 : Math.max(17, Math.round(fs * 0.7));
     for (let x = Math.ceil(c.x0 / major) * major; x <= c.x1 + 1e-9; x += major) { const p = P(x, c.y0); parts.push(`<text x="${n1(p.x)}" y="${n1(p.y + af + (compact ? 4 : 8))}" font-family="JetBrains Mono" font-size="${af}" fill="${THEME.tick}" text-anchor="middle">${x}</text>`); }
     for (let y = Math.ceil(c.y0 / major) * major; y <= c.y1 + 1e-9; y += major) { const p = P(c.x0, y); parts.push(`<text x="${n1(p.x - (compact ? 5 : 10))}" y="${n1(p.y + af * 0.36)}" font-family="JetBrains Mono" font-size="${af}" fill="${THEME.tick}" text-anchor="end">${y}</text>`); }
     if (!compact) { const p = P(c.x1, c.y0); parts.push(`<text x="${n1(p.x)}" y="${n1(p.y + af * 2 + 14)}" font-family="JetBrains Mono" font-size="${af}" fill="${THEME.axis}" text-anchor="end">x →</text>`); }
@@ -245,6 +245,8 @@ export function Board(view, {width = 840, height = 600, lang = 'zh', compact = f
       for (const [u, v] of [...cuts, [sh.x1, sh.x1]]) { if (u - cur > (best ? best[1] - best[0] : 0)) best = [cur, u]; cur = Math.max(cur, v); }
       if (best) { const pa = P(best[0], 0), pb = P(best[1], 0); if (pb.x - pa.x >= textWidth(sh.id, sf, false) + 6) lx = (pa.x + pb.x) / 2; }
     }
+    // the centre-to-centre comparison line runs through the middle: lift the label off it when there is room
+    if (view.centres && (view.centres.a === sh.id || view.centres.b === sh.id) && hpx >= sf * 3) ly -= sf * 0.95;
     if (wpx < tw + 6 || hpx < sf + 4) { ly = a.y - (compact ? 5 : 9); }
     let guard = 0;
     while (collide(lx, ly - sf * 0.35, tw, sf) && guard++ < 6) ly -= sf * 1.15;
@@ -263,7 +265,14 @@ export function Board(view, {width = 840, height = 600, lang = 'zh', compact = f
     const onShape = (cx, cy) => boxes.some(r => cx + w / 2 > r.x0 && cx - w / 2 < r.x1 && cy + lb.size * 0.4 > r.y0 && cy - lb.size * 0.8 < r.y1);
     let guard = 0;
     while ((collide(x, y - lb.size * 0.35, w, lb.size) || (lb.avoid !== false && onShape(x, y))) && guard++ < 8) y -= lb.size * 1.25;
-    if (guard > 8) { y = Math.max(lb.size + 2, Math.min(height - 4, lb.y)); }
+    if (guard > 8) {
+      // no clear spot above: slide sideways at the original height instead
+      const y0 = Math.max(lb.size + 2, Math.min(height - 4, lb.y));
+      const xs = [];
+      for (let k = 1; k <= 8; k++) xs.push(x - k * w / 6, x + k * w / 6);
+      const hit = xs.map(v => Math.max(w / 2 + 4, Math.min(width - w / 2 - 4, v))).find(v => !onShape(v, y0) && !collide(v, y0 - lb.size * 0.35, w, lb.size));
+      y = y0; if (hit !== undefined) x = hit;
+    }
     placed.push({x, y: y - lb.size * 0.35, w, h: lb.size});
     parts.push(`<text x="${n1(x)}" y="${n1(y)}" font-family="${lb.mono ? 'JetBrains Mono' : 'Noto Sans SC'}" font-size="${lb.size}" font-weight="${lb.weight}" fill="${lb.color}" text-anchor="middle" stroke="${THEME.bg}" stroke-width="${compact ? 3 : 6}" paint-order="stroke">${E(lb.txt)}</text>`);
   }
