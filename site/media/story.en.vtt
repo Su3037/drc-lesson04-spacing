@@ -1,0 +1,146 @@
+WEBVTT
+
+s01-1
+00:00:00.400 --> 00:00:05.200
+A chip layout: layers of metal, drawn as rectangles.
+
+s01-2
+00:00:05.200 --> 00:00:10.000
+The gaps between them matter as much as the shapes.
+
+s02-1
+00:00:11.050 --> 00:00:16.550
+Two shapes on one layer that are too close may join when made.
+
+s03-1
+00:00:17.710 --> 00:00:21.621
+So each layer has a spacing rule:
+
+s03-2
+00:00:21.621 --> 00:00:26.121
+for example S.M1: spacing on M1 must not be less than 2.
+
+s03-3
+00:00:26.121 --> 00:00:30.121
+a checker must find every pair that is too close.
+
+s05-1
+00:00:40.900 --> 00:00:45.256
+It measures edge to edge: from A's right side to B's left side.
+
+s05-2
+00:00:45.256 --> 00:00:48.756
+Not the distance between the centres.
+
+s06-1
+00:00:49.360 --> 00:00:52.760
+A and B: gap 1, less than 2.
+
+s07-1
+00:00:53.600 --> 00:00:56.511
+A and C: gap 6, allowed.
+
+s07-2
+00:00:56.511 --> 00:00:59.867
+B and C: gap 2, equal to the limit,
+
+s07-3
+00:00:59.867 --> 00:01:02.267
+allowed too.
+
+s08-1
+00:01:03.450 --> 00:01:07.450
+Three pairs, one violation: A–B.
+
+s09-1
+00:01:08.500 --> 00:01:12.000
+E sits right above B.
+
+s09-2
+00:01:12.000 --> 00:01:15.500
+Their y intervals do not overlap,
+
+s09-3
+00:01:15.500 --> 00:01:19.000
+so this rule does not measure them.
+
+s10-1
+00:01:20.460 --> 00:01:23.960
+Two shapes close on a diagonal
+
+s10-2
+00:01:23.960 --> 00:01:27.460
+are skipped by this model too.
+
+s10-3
+00:01:27.460 --> 00:01:30.960
+"No violation found"
+
+s10-4
+00:01:30.960 --> 00:01:34.460
+does not mean "safe to make".
+
+s11-1
+00:01:37.490 --> 00:01:41.490
+Gap equal to the limit: allowed.
+
+s12-1
+00:01:42.800 --> 00:01:45.800
+Move B right by 1:
+
+s12-2
+00:01:45.800 --> 00:01:49.300
+A–B becomes 2, fixed,
+
+s12-3
+00:01:49.300 --> 00:01:53.300
+but B–C becomes 1.
+
+s12-4
+00:01:53.300 --> 00:01:57.300
+After every edit, recheck every pair.
+
+s13-1
+00:01:59.570 --> 00:02:03.070
+Move B and C together:
+
+s13-2
+00:02:03.070 --> 00:02:06.570
+no pair is below 2,
+
+s13-3
+00:02:06.570 --> 00:02:10.570
+the rule unchanged, only the geometry.
+
+s14-1
+00:02:14.460 --> 00:02:17.960
+That is the spacing checker:
+
+s14-2
+00:02:17.960 --> 00:02:21.460
+pick the layer by the rule,
+
+s14-3
+00:02:21.460 --> 00:02:24.960
+compare each pair once,
+
+s14-4
+00:02:24.960 --> 00:02:28.460
+measure only when y overlaps,
+
+s14-5
+00:02:28.460 --> 00:02:31.960
+edge to edge, strictly less to count.
+
+s14-6
+00:02:31.960 --> 00:02:35.960
+An empty list is an answer too.
+
+s15-1
+00:02:50.900 --> 00:02:55.033
+Go to the lab and measure your own layout.
+
+s15-2
+00:02:55.033 --> 00:03:00.833
+Music: We Never (Remix) · Hi Noise / Qiucheng
+

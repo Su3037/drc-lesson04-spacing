@@ -1,0 +1,417 @@
+{
+ "id": "story",
+ "kind": "music",
+ "music": "wenever",
+ "title": {
+  "zh": "科普 · 两块金属之间",
+  "en": "Popular science · Between two wires"
+ },
+ "chapters": {
+  "00": {
+   "zh": "版图上的空隙",
+   "en": "Gaps in a layout"
+  },
+  "01": {
+   "zh": "一 · 一把尺子",
+   "en": "I · A ruler"
+  },
+  "02": {
+   "zh": "二 · 一对一对地量",
+   "en": "II · Pair by pair"
+  },
+  "03": {
+   "zh": "三 · 量不到的",
+   "en": "III · What it cannot see"
+  },
+  "04": {
+   "zh": "四 · 修一修",
+   "en": "IV · A repair"
+  },
+  "05": {
+   "zh": "五 · 下一步",
+   "en": "V · Next"
+  }
+ },
+ "cues": [
+  {
+   "id": "s01",
+   "scene": "layout_story",
+   "chapter": "00",
+   "layout": "wide",
+   "title": {
+    "zh": "版图上的空隙",
+    "en": "Gaps in a layout"
+   },
+   "lines": [
+    {
+     "zh": "芯片版图：一层层金属，画成许多矩形。",
+     "en": "A chip layout: layers of metal, drawn as rectangles.",
+     "hold": 4
+    },
+    {
+     "zh": "矩形之间的空隙，和矩形本身一样重要。",
+     "en": "The gaps between them matter as much as the shapes.",
+     "hold": 4
+    }
+   ],
+   "at": 0
+  },
+  {
+   "id": "s02",
+   "scene": "bridge_story",
+   "chapter": "00",
+   "layout": "wide",
+   "title": {
+    "zh": "太近会连上",
+    "en": "Too close, and they join"
+   },
+   "lines": [
+    {
+     "zh": "同一层的两块离得太近，制造时可能连在一起。",
+     "en": "Two shapes on one layer that are too close may join when made.",
+     "hold": 5.5
+    }
+   ],
+   "at": 10.75
+  },
+  {
+   "id": "s03",
+   "scene": "rule_story",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "间距规则",
+    "en": "A spacing rule"
+   },
+   "lines": [
+    {
+     "zh": "所以每一层都有一条间距规则，",
+     "en": "So each layer has a spacing rule:",
+     "hold": 3.5
+    },
+    {
+     "zh": "比如 S.M1：M1 上的间距不能小于 2。",
+     "en": "for example S.M1: spacing on M1 must not be less than 2.",
+     "hold": 4.5
+    },
+    {
+     "zh": "检查器要找出所有太近的一对。",
+     "en": "a checker must find every pair that is too close.",
+     "hold": 4
+    }
+   ],
+   "at": 17.41
+  },
+  {
+   "id": "s04",
+   "scene": "title_story",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "间距检查",
+    "en": "Spacing checker"
+   },
+   "lines": [
+    {
+     "zh": "",
+     "en": "",
+     "hold": 6
+    }
+   ],
+   "at": 32.03
+  },
+  {
+   "id": "s05",
+   "scene": "ruler_story",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "边到边",
+    "en": "Edge to edge"
+   },
+   "lines": [
+    {
+     "zh": "量的是边到边：A 的右边到 B 的左边。",
+     "en": "It measures edge to edge: from A's right side to B's left side.",
+     "hold": 4
+    },
+    {
+     "zh": "不是两个中心之间的距离。",
+     "en": "Not the distance between the centres.",
+     "hold": 3.5
+    }
+   ],
+   "at": 40.6
+  },
+  {
+   "id": "s06",
+   "scene": "first_story",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "第一对",
+    "en": "The first pair"
+   },
+   "lines": [
+    {
+     "zh": "A 和 B：间距 1，小于 2。",
+     "en": "A and B: gap 1, less than 2.",
+     "hold": 3.4
+    }
+   ],
+   "at": 49.06
+  },
+  {
+   "id": "s07",
+   "scene": "pairs_story",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "每一对都量",
+    "en": "Every pair"
+   },
+   "lines": [
+    {
+     "zh": "A 和 C：间距 6，允许。",
+     "en": "A and C: gap 6, allowed.",
+     "hold": 2.8
+    },
+    {
+     "zh": "B 和 C：间距 2，等于限值，",
+     "en": "B and C: gap 2, equal to the limit,",
+     "hold": 3
+    },
+    {
+     "zh": "也允许。",
+     "en": "allowed too.",
+     "hold": 2.4
+    }
+   ],
+   "at": 53.3
+  },
+  {
+   "id": "s08",
+   "scene": "result_story",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "结果",
+    "en": "The result"
+   },
+   "lines": [
+    {
+     "zh": "三对，一条违规：A–B。",
+     "en": "Three pairs, one violation: A–B.",
+     "hold": 4
+    }
+   ],
+   "at": 63.15
+  },
+  {
+   "id": "s09",
+   "scene": "skip_story",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "上下相邻",
+    "en": "One above the other"
+   },
+   "lines": [
+    {
+     "zh": "E 在 B 的正上方。",
+     "en": "E sits right above B.",
+     "hold": 3.5
+    },
+    {
+     "zh": "它们的 y 区间不重叠，",
+     "en": "Their y intervals do not overlap,",
+     "hold": 3.5
+    },
+    {
+     "zh": "这条规则不量它们。",
+     "en": "so this rule does not measure them.",
+     "hold": 3.5
+    }
+   ],
+   "at": 68.2
+  },
+  {
+   "id": "s10",
+   "scene": "diagonal_story",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "斜着挨近",
+    "en": "Diagonal neighbours"
+   },
+   "lines": [
+    {
+     "zh": "斜着挨近的两块，",
+     "en": "Two shapes close on a diagonal",
+     "hold": 3.5
+    },
+    {
+     "zh": "这个模型也跳过。",
+     "en": "are skipped by this model too.",
+     "hold": 3.5
+    },
+    {
+     "zh": "“没找到违规”，",
+     "en": "\"No violation found\"",
+     "hold": 3.5
+    },
+    {
+     "zh": "不等于“芯片一定能做”。",
+     "en": "does not mean \"safe to make\".",
+     "hold": 3.5
+    }
+   ],
+   "at": 80.16
+  },
+  {
+   "id": "s11",
+   "scene": "equal_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "正好等于",
+    "en": "Exactly equal"
+   },
+   "lines": [
+    {
+     "zh": "间距等于限值：允许。",
+     "en": "Gap equal to the limit: allowed.",
+     "hold": 4
+    }
+   ],
+   "at": 97.19
+  },
+  {
+   "id": "s12",
+   "scene": "repair_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "挪一挪 B",
+    "en": "Move B"
+   },
+   "lines": [
+    {
+     "zh": "把 B 右移 1，",
+     "en": "Move B right by 1:",
+     "hold": 3
+    },
+    {
+     "zh": "A–B 变成 2，修好了，",
+     "en": "A–B becomes 2, fixed,",
+     "hold": 3.5
+    },
+    {
+     "zh": "可 B–C 变成了 1。",
+     "en": "but B–C becomes 1.",
+     "hold": 4
+    },
+    {
+     "zh": "每次改动，所有的对都要重查。",
+     "en": "After every edit, recheck every pair.",
+     "hold": 4
+    }
+   ],
+   "at": 102.5
+  },
+  {
+   "id": "s13",
+   "scene": "fix_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "一起挪",
+    "en": "Move them together"
+   },
+   "lines": [
+    {
+     "zh": "B 和 C 一起右移：",
+     "en": "Move B and C together:",
+     "hold": 3.5
+    },
+    {
+     "zh": "三对都不小于 2，",
+     "en": "no pair is below 2,",
+     "hold": 3.5
+    },
+    {
+     "zh": "规则没改，只改了几何。",
+     "en": "the rule unchanged, only the geometry.",
+     "hold": 4
+    }
+   ],
+   "at": 119.27
+  },
+  {
+   "id": "s14",
+   "scene": "next_story",
+   "chapter": "05",
+   "layout": "wide",
+   "title": {
+    "zh": "下一步",
+    "en": "Next"
+   },
+   "lines": [
+    {
+     "zh": "这就是间距检查：",
+     "en": "That is the spacing checker:",
+     "hold": 3.5
+    },
+    {
+     "zh": "按规则选层，",
+     "en": "pick the layer by the rule,",
+     "hold": 3.5
+    },
+    {
+     "zh": "每一对比一次，",
+     "en": "compare each pair once,",
+     "hold": 3.5
+    },
+    {
+     "zh": "y 重叠才量，",
+     "en": "measure only when y overlaps,",
+     "hold": 3.5
+    },
+    {
+     "zh": "边到边，严格小于才算。",
+     "en": "edge to edge, strictly less to count.",
+     "hold": 3.5
+    },
+    {
+     "zh": "空列表也是答案。",
+     "en": "An empty list is an answer too.",
+     "hold": 4
+    }
+   ],
+   "at": 134.16
+  },
+  {
+   "id": "s15",
+   "scene": "end_story",
+   "chapter": "05",
+   "layout": "title",
+   "title": {
+    "zh": "去实验台",
+    "en": "To the lab"
+   },
+   "lines": [
+    {
+     "zh": "去实验台，量一量你自己的版图。",
+     "en": "Go to the lab and measure your own layout.",
+     "hold": 3.5
+    },
+    {
+     "zh": "音乐：We Never (Remix)（若如初见）· Hi Noise / 秋成",
+     "en": "Music: We Never (Remix) · Hi Noise / Qiucheng",
+     "hold": 4
+    }
+   ],
+   "at": 170.6
+  }
+ ]
+}

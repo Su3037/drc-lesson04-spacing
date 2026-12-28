@@ -1,0 +1,50 @@
+WEBVTT
+
+a01
+00:00:00.000 --> 00:00:13.222
+The comparison · Advanced: edge cases
+
+a02
+00:00:13.222 --> 00:00:28.867
+The comparison · < or ≤
+
+a03
+00:00:28.867 --> 00:00:40.933
+The comparison · Touching sides
+
+a04
+00:00:40.933 --> 00:00:57.467
+What the model skips · y only touches
+
+a05
+00:00:57.467 --> 00:01:13.089
+What the model skips · Diagonal
+
+a06
+00:01:13.089 --> 00:01:29.156
+What the model skips · Stacked
+
+a07
+00:01:29.156 --> 00:01:40.256
+Rules and order · Different layers
+
+a08
+00:01:40.256 --> 00:01:56.011
+Rules and order · Input order
+
+a09
+00:01:56.011 --> 00:02:10.656
+Rules and order · Two rules
+
+a10
+00:02:10.656 --> 00:02:23.389
+Source and cost · Overlap and a zero limit
+
+a11
+00:02:23.389 --> 00:02:45.033
+Source and cost · Two things in the source
+
+a12
+00:02:45.033 --> 00:03:06.044
+Source and cost · The full cost
+

@@ -1,0 +1,332 @@
+{
+ "id": "advanced",
+ "kind": "reading",
+ "title": {
+  "zh": "进阶 · 边界情况、规则与代价",
+  "en": "Advanced · Edge cases, rules and cost"
+ },
+ "chapters": {
+  "01": {
+   "zh": "比较的边界",
+   "en": "The comparison"
+  },
+  "02": {
+   "zh": "模型看不到的",
+   "en": "What the model skips"
+  },
+  "03": {
+   "zh": "规则与顺序",
+   "en": "Rules and order"
+  },
+  "04": {
+   "zh": "源代码与代价",
+   "en": "Source and cost"
+  }
+ },
+ "cues": [
+  {
+   "id": "a01",
+   "scene": "title",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "进阶：边界情况",
+    "en": "Advanced: edge cases"
+   },
+   "lines": [
+    {
+     "zh": "精讲片给出了算法。这一片问：哪些说法会被一个小例子推翻？",
+     "en": "The concise film gave the algorithm. This one asks: which claims does one small example overturn?",
+     "hold": 3
+    },
+    {
+     "zh": "每一节都用能手算的两三个矩形回答。",
+     "en": "Each section answers with two or three rectangles you can check by hand.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "scene": "equal",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "< 还是 ≤",
+    "en": "< or ≤"
+   },
+   "lines": [
+    {
+     "zh": "A 到 4 为止，B 从 6 开始：间距 2，限值 2。",
+     "en": "A ends at 4 and B starts at 6: gap 2, limit 2.",
+     "hold": 4
+    },
+    {
+     "zh": "用 < 比较：允许。错写成 ≤，就多报一条。",
+     "en": "With <: allowed. Written as ≤ by mistake, one extra record appears.",
+     "hold": 4.5
+    },
+    {
+     "zh": "限值是“至少要有的间距”，等于它就满足了。",
+     "en": "A limit is the spacing you must have at least; meeting it exactly is enough.",
+     "hold": 4
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "scene": "xtouch",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "左右贴住",
+    "en": "Touching sides"
+   },
+   "lines": [
+    {
+     "zh": "A 的右边和 B 的左边都在 x = 4：间距 0，小于 2，违规。",
+     "en": "A's right side and B's left side are both at x = 4: gap 0, below 2, a violation.",
+     "hold": 4.5
+    },
+    {
+     "zh": "这是 x 区间相接的分支：间距按 0 算，不是负数。",
+     "en": "This is the branch where the x intervals touch: the gap counts as 0, never negative.",
+     "hold": 4.5
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "scene": "ytouch",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "y 只相接",
+    "en": "y only touches"
+   },
+   "lines": [
+    {
+     "zh": "A 的 y 是 [0, 2]，B 的 y 是 [2, 4]：只在 y = 2 相接。",
+     "en": "A's y is [0, 2] and B's is [2, 4]: they meet only at y = 2.",
+     "hold": 4.5
+    },
+    {
+     "zh": "严格判断 0 < 4 且 2 < 2：第二个不成立，跳过。",
+     "en": "The strict test 0 < 4 and 2 < 2: the second fails, so the pair is skipped.",
+     "hold": 4.5
+    },
+    {
+     "zh": "若把 < 写成 ≤，这一对会被量出间距 1，报成违规。",
+     "en": "Written with ≤, this pair would be measured at gap 1 and reported.",
+     "hold": 4.5
+    }
+   ]
+  },
+  {
+   "id": "a05",
+   "scene": "diagonal",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "斜对角",
+    "en": "Diagonal"
+   },
+   "lines": [
+    {
+     "zh": "B 在 A 的右上方：x 差 1，y 也差 1。",
+     "en": "B is up and to the right of A: 1 apart in x and 1 in y.",
+     "hold": 4
+    },
+    {
+     "zh": "二维距离约 1.41，小于 2，可这个模型跳过它。",
+     "en": "The 2-D distance is about 1.41, below 2, yet this model skips it.",
+     "hold": 4.5
+    },
+    {
+     "zh": "真实的规则检查会量角到角的距离；这里不会。",
+     "en": "Real rule checking measures corner to corner; this model does not.",
+     "hold": 4
+    }
+   ]
+  },
+  {
+   "id": "a06",
+   "scene": "vertical",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "上下排列",
+    "en": "Stacked"
+   },
+   "lines": [
+    {
+     "zh": "B 在 A 正上方 1 处：竖直间距 1。",
+     "en": "B sits 1 above A: a vertical gap of 1.",
+     "hold": 4
+    },
+    {
+     "zh": "y 不重叠，水平规则跳过它。竖直间距是另一个方向的规则。",
+     "en": "y does not overlap, so the horizontal rule skips it. Vertical spacing is a rule in the other direction.",
+     "hold": 5
+    },
+    {
+     "zh": "所以只能说“这个模型里没有违规”。",
+     "en": "So all you can say is \"no violations in this model\".",
+     "hold": 4
+    }
+   ]
+  },
+  {
+   "id": "a07",
+   "scene": "layers",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "不同层",
+    "en": "Different layers"
+   },
+   "lines": [
+    {
+     "zh": "A 在 M1，B 在 M2，相距 1。",
+     "en": "A on M1 and B on M2, 1 apart.",
+     "hold": 3.5
+    },
+    {
+     "zh": "S.M1 只看 M1，S.M2 只看 M2：每层都只有一个形状，没有一对。",
+     "en": "S.M1 looks at M1 only and S.M2 at M2 only: each layer has one shape, so there is no pair.",
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "id": "a08",
+   "scene": "reversed",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "输入顺序",
+    "en": "Input order"
+   },
+   "lines": [
+    {
+     "zh": "把输入顺序反过来：C、B、A。",
+     "en": "Reverse the input order: C, B, A.",
+     "hold": 3.5
+    },
+    {
+     "zh": "比较的顺序变了，违规的集合不变：仍是 A–B。",
+     "en": "The comparison order changes; the set of violations does not: still A–B.",
+     "hold": 4.5
+    },
+    {
+     "zh": "记录里写成 [A, B]：x0 小的在前。评分按集合比较。",
+     "en": "The record says [A, B]: smaller x0 first. Grading compares sets.",
+     "hold": 4.5
+    }
+   ]
+  },
+  {
+   "id": "a09",
+   "scene": "multi",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "两条规则",
+    "en": "Two rules"
+   },
+   "lines": [
+    {
+     "zh": "M1 上加第二条规则 S2.M1，限值 3。",
+     "en": "Add a second rule on M1, S2.M1 with limit 3.",
+     "hold": 3.5
+    },
+    {
+     "zh": "S.M1 报 A–B；S2.M1 报 A–B 和 B–C：一共 3 条。",
+     "en": "S.M1 reports A–B; S2.M1 reports A–B and B–C: 3 records in all.",
+     "hold": 4.5
+    },
+    {
+     "zh": "同一对在两条规则下各记一条，不合并。",
+     "en": "The same pair is recorded once under each rule; nothing is merged.",
+     "hold": 4
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "scene": "overlap0",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "重叠与 0 限值",
+    "en": "Overlap and a zero limit"
+   },
+   "lines": [
+    {
+     "zh": "A、B 面积重叠，间距 0。限值 0 时 0 < 0 不成立：不报。",
+     "en": "A and B overlap in area: gap 0. With limit 0, 0 < 0 is false: nothing reported.",
+     "hold": 4.5
+    },
+    {
+     "zh": "重叠要另外诊断，图上用斜线标出，不放进间距记录。",
+     "en": "Overlap needs a separate diagnostic, hatched on the board and kept out of the spacing records.",
+     "hold": 4.5
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "scene": "audit",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "源代码里的两处",
+    "en": "Two things in the source"
+   },
+   "lines": [
+    {
+     "zh": "源 Python 的辅助函数叫 projects_overlap_x，实际比较的是 y。",
+     "en": "The source Python helper is called projects_overlap_x, but it compares y.",
+     "hold": 4.5
+    },
+    {
+     "zh": "它还对间距做 int()：2.6 会变成 2。JavaScript 版没有这一步。",
+     "en": "It also applies int() to the gap: 2.6 becomes 2. The JavaScript version does not.",
+     "hold": 4.5
+    },
+    {
+     "zh": "所以这里规定整数坐标：两种实现结果一致，也不会悄悄截断。",
+     "en": "So this lesson requires integer coordinates: both implementations agree and nothing is truncated.",
+     "hold": 4.5
+    }
+   ]
+  },
+  {
+   "id": "a12",
+   "scene": "cost",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "完整的代价",
+    "en": "The full cost"
+   },
+   "lines": [
+    {
+     "zh": "更大的例子：12 个形状、2 条规则、34 对比较、7 条违规。",
+     "en": "A larger example: 12 shapes, 2 rules, 34 pair checks, 7 violations.",
+     "hold": 4.5
+    },
+    {
+     "zh": "核心是 Σ n_r(n_r − 1)/2 次比较；筛层另算 O(R·N)。",
+     "en": "The core is Σ n_r(n_r − 1)/2 pair checks; filtering adds O(R·N).",
+     "hold": 4.5
+    },
+    {
+     "zh": "检查输入、排序输出、记录过程、画图，都是另外的代价。",
+     "en": "Validation, sorting the output, keeping a trace and drawing are extra costs.",
+     "hold": 4.5
+    }
+   ]
+  }
+ ]
+}

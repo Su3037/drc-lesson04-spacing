@@ -1,0 +1,424 @@
+{
+ "id": "concise",
+ "kind": "voice",
+ "title": {
+  "zh": "精讲 · 同层水平间距检查",
+  "en": "Concise · The same-layer spacing checker"
+ },
+ "chapters": {
+  "01": {
+   "zh": "问题",
+   "en": "The problem"
+  },
+  "02": {
+   "zh": "算法",
+   "en": "The algorithm"
+  },
+  "03": {
+   "zh": "完整例子",
+   "en": "A complete example"
+  },
+  "04": {
+   "zh": "为什么对",
+   "en": "Why it works"
+  },
+  "05": {
+   "zh": "反例与边界",
+   "en": "Counterexamples and limits"
+  },
+  "06": {
+   "zh": "小结",
+   "en": "Summary"
+  }
+ },
+ "cues": [
+  {
+   "id": "k01",
+   "scene": "title",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "开场",
+    "en": "Opening"
+   },
+   "lines": [
+    {
+     "zh": "这一讲：同一层上的水平间距检查。给定矩形和间距规则，找出所有离得太近的一对。",
+     "en": "This lesson: same-layer horizontal spacing. Given rectangles and spacing rules, find every pair that is too close.",
+     "hold": 3
+    },
+    {
+     "zh": "它是版图规则检查里最基本的一条：同一层的两块金属太近，制造时可能连在一起。",
+     "en": "It is the most basic rule in layout checking: two pieces of metal on one layer that are too close may join when the chip is made.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "scene": "problem",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "输入与输出",
+    "en": "Input and output"
+   },
+   "lines": [
+    {
+     "zh": "输入：一组矩形，每个有唯一 ID、层名和整数坐标；还有一张规则表，space 规则写明层和限值。",
+     "en": "Input: rectangles, each with a unique id, a layer and integer coordinates, plus a rule deck whose space rules name a layer and a limit.",
+     "hold": 3,
+     "speak_zh": "输入：一组矩形，每个有唯一的 ID、层名和整数坐标；还有一张规则表，space 规则写明层和限值。",
+     "speak_en": "Input: rectangles, each with a unique I D, a layer and integer coordinates, plus a rule deck whose space rules name a layer and a limit."
+    },
+    {
+     "zh": "输出：违规记录的列表，每条写明规则、层、两个形状、间距和限值。",
+     "en": "Output: a list of violation records, each naming the rule, the layer, the two shapes, the gap and the limit.",
+     "hold": 3
+    },
+    {
+     "zh": "坐标颠倒、小数、重复 ID、负的限值：都要报错，不能悄悄修改。",
+     "en": "Reversed bounds, fractions, duplicate ids, a negative limit: all are errors, never silently fixed.",
+     "hold": 3,
+     "speak_en": "Reversed bounds, fractions, duplicate I Ds, a negative limit: all are errors, never silently fixed."
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "scene": "terms",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "三个词",
+    "en": "Three terms"
+   },
+   "lines": [
+    {
+     "zh": "y 重叠：两块的 y 区间严格重叠，也就是 a.y0 < b.y1 且 b.y0 < a.y1。只在边界相接不算。",
+     "en": "y overlap: the two y intervals overlap strictly, that is a.y0 < b.y1 and b.y0 < a.y1. Only touching does not count.",
+     "hold": 3,
+     "speak_zh": "y 重叠：两块的 y 区间严格重叠，也就是 a 的 y 零小于 b 的 y 一，并且 b 的 y 零小于 a 的 y 一。只在边界相接不算。",
+     "speak_en": "y overlap: the two y intervals overlap strictly, that is, a's y zero is less than b's y one, and b's y zero is less than a's y one. Only touching does not count."
+    },
+    {
+     "zh": "间距：左边那块的右边，到右边那块的左边，是边到边的水平距离。",
+     "en": "Gap: the horizontal edge-to-edge distance, from the right side of the left shape to the left side of the right shape.",
+     "hold": 3
+    },
+    {
+     "zh": "违规：间距严格小于限值。等于限值是允许的。",
+     "en": "Violation: the gap is strictly less than the limit. Equal to the limit is allowed.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "scene": "code",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "伪代码",
+    "en": "Pseudocode"
+   },
+   "lines": [
+    {
+     "zh": "先检查输入，准备一个空的违规列表。",
+     "en": "First validate the input and start an empty list of violations.",
+     "hold": 3
+    },
+    {
+     "zh": "对每条 space 规则，取出它那一层的形状；再对其中每一对 i 小于 j，只比较一次。",
+     "en": "For each space rule, take the shapes on its layer, and compare each pair with i less than j exactly once.",
+     "hold": 3
+    },
+    {
+     "zh": "y 不重叠就跳过；否则算间距，小于限值就追加一条记录。最后返回列表。",
+     "en": "If y does not overlap, skip; otherwise compute the gap, and if it is below the limit append a record. Finally return the list.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "scene": "pair_ab",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "第一对：A–B",
+    "en": "First pair: A–B"
+   },
+   "lines": [
+    {
+     "zh": "手算例子：M1 上三块，A 从 0 到 4，B 从 5 到 8，C 从 10 到 13，y 都是 0 到 2。规则 S.M1，限值 2。",
+     "en": "The hand example: three shapes on M1. A runs from 0 to 4, B from 5 to 8, C from 10 to 13, all with y from 0 to 2. Rule S.M1, limit 2.",
+     "hold": 3,
+     "speak_zh": "手算例子：M1 上三块，A 从零到四，B 从五到八，C 从十到十三，y 都是零到二。规则 S M1，限值二。",
+     "speak_en": "The hand example: three shapes on M one. A runs from zero to four, B from five to eight, C from ten to thirteen, all with y from zero to two. Rule S dot M one, limit two."
+    },
+    {
+     "zh": "A 和 B：0 < 2 且 0 < 2，y 重叠。A 在左，间距 = 5 − 4 = 1。",
+     "en": "A and B: 0 < 2 and 0 < 2, so y overlaps. A is on the left, so the gap is 5 − 4 = 1.",
+     "hold": 3,
+     "speak_zh": "A 和 B：零小于二，零小于二，y 重叠。A 在左边，间距等于五减四，等于一。",
+     "speak_en": "A and B: zero is less than two, and zero is less than two, so y overlaps. A is on the left, so the gap is five minus four, which is one."
+    },
+    {
+     "zh": "1 小于 2：违规。记录 S.M1、M1、A 和 B、间距 1、限值 2。",
+     "en": "1 is less than 2: a violation. Record S.M1, M1, A and B, gap 1, limit 2.",
+     "hold": 3,
+     "speak_zh": "一小于二：违规。记下 S M1、M1、A 和 B、间距一、限值二。",
+     "speak_en": "One is less than two: a violation. Record S dot M one, M one, A and B, gap one, limit two."
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "scene": "pair_rest",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "另外两对",
+    "en": "The other two pairs"
+   },
+   "lines": [
+    {
+     "zh": "A 和 C：y 重叠，间距 = 10 − 4 = 6，不小于 2，允许。",
+     "en": "A and C: y overlaps, the gap is 10 − 4 = 6, not below 2, allowed.",
+     "hold": 3,
+     "speak_zh": "A 和 C：y 重叠，间距等于十减四，等于六，不小于二，允许。",
+     "speak_en": "A and C: y overlaps, the gap is ten minus four, six, not below two, allowed."
+    },
+    {
+     "zh": "B 和 C：间距 = 10 − 8 = 2，正好等于限值。2 < 2 不成立，所以允许。",
+     "en": "B and C: the gap is 10 − 8 = 2, exactly the limit. 2 < 2 is false, so it is allowed.",
+     "hold": 3,
+     "speak_zh": "B 和 C：间距等于十减八，等于二，正好等于限值。二小于二不成立，所以允许。",
+     "speak_en": "B and C: the gap is ten minus eight, two, exactly the limit. Two less than two is false, so it is allowed."
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "scene": "table",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "执行表",
+    "en": "The execution table"
+   },
+   "lines": [
+    {
+     "zh": "三个形状，C(3, 2) = 3 对，全部比完。",
+     "en": "Three shapes give C(3, 2) = 3 pairs, and all of them are compared.",
+     "hold": 3,
+     "speak_zh": "三个形状，三选二，一共三对，全部比完。",
+     "speak_en": "Three shapes give three choose two, three pairs, and all of them are compared."
+    },
+    {
+     "zh": "结果只有一条违规：A–B，间距 1，限值 2。",
+     "en": "The result is a single violation: A–B, gap 1, limit 2.",
+     "hold": 3,
+     "speak_zh": "结果只有一条违规：A B，间距一，限值二。",
+     "speak_en": "The result is a single violation: A B, gap one, limit two."
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "scene": "source",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "源课程的例子",
+    "en": "The source example"
+   },
+   "lines": [
+    {
+     "zh": "源课程的例子：M1 上有 A、B、D，M2 上只有 C。",
+     "en": "The source example: A, B and D on M1, and only C on M2.",
+     "hold": 3,
+     "speak_zh": "源课程的例子：M1 上有 A、B、D，M2 上只有 C。",
+     "speak_en": "The source example: A, B and D on M one, and only C on M two."
+    },
+    {
+     "zh": "S.M1 限值 2：A–B 间距 1，A–D 间距 8，B–D 间距 3。只有 A–B 违规。",
+     "en": "S.M1, limit 2: A–B has gap 1, A–D gap 8, B–D gap 3. Only A–B violates.",
+     "hold": 3,
+     "speak_zh": "S M1 限值二：A B 间距一，A D 间距八，B D 间距三。只有 A B 违规。",
+     "speak_en": "S dot M one, limit two: A B has gap one, A D gap eight, B D gap three. Only A B violates."
+    },
+    {
+     "zh": "M2 上只有一个形状，一对都没有，这条规则返回空列表。",
+     "en": "M2 has a single shape, so there is no pair at all, and that rule returns nothing.",
+     "hold": 3,
+     "speak_zh": "M2 上只有一个形状，一对都没有，这条规则什么也不返回。",
+     "speak_en": "M two has a single shape, so there is no pair at all, and that rule returns nothing."
+    }
+   ]
+  },
+  {
+   "id": "k09",
+   "scene": "skip",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "被跳过的一对",
+    "en": "A skipped pair"
+   },
+   "lines": [
+    {
+     "zh": "在 B 上方加一个 E，y 从 3 到 5。它和 A、B、C 的 y 区间都不重叠。",
+     "en": "Add E above B, with y from 3 to 5. Its y interval overlaps none of A, B and C.",
+     "hold": 3,
+     "speak_zh": "在 B 上方加一个 E，y 从三到五。它和 A、B、C 的 y 区间都不重叠。",
+     "speak_en": "Add E above B, with y from three to five. Its y interval overlaps none of A, B and C."
+    },
+    {
+     "zh": "这三对被跳过，不是“间距为 0”，也不是“已经合格”：这条规则根本不量它们。",
+     "en": "Those three pairs are skipped: not a gap of zero, and not a pass. This rule does not measure them at all.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k10",
+   "scene": "proof",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "为什么对",
+    "en": "Why it works"
+   },
+   "lines": [
+    {
+     "zh": "每条规则下，每个无序对恰好枚举一次，没有漏掉，也没有重复。",
+     "en": "Under each rule, every unordered pair is enumerated exactly once: none missed, none repeated.",
+     "hold": 3
+    },
+    {
+     "zh": "三个分支正好给出两段 x 区间之间的距离；重叠或相接时是 0。",
+     "en": "The three branches give exactly the distance between the two x intervals, and zero when they overlap or touch.",
+     "hold": 3
+    },
+    {
+     "zh": "所以严格小于的判断，输出的正好是这个模型下所有违规的对。",
+     "en": "So the strict comparison outputs exactly the violating pairs under this model.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k11",
+   "scene": "complexity",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "复杂度",
+    "en": "Complexity"
+   },
+   "lines": [
+    {
+     "zh": "R 条规则、N 个形状：每条规则筛一遍层是 O(R·N)，比较的对数是每层 n 选 2 之和。",
+     "en": "R rules and N shapes: filtering per rule is O(R·N), and the number of pair checks is the sum of n choose 2 over the rules.",
+     "hold": 3,
+     "speak_zh": "R 条规则、N 个形状：每条规则筛一遍层，是 O R 乘 N；比较的对数，是每层 n 选二的和。",
+     "speak_en": "R rules and N shapes: filtering per rule is O of R times N, and the number of pair checks is the sum of n choose two over the rules."
+    },
+    {
+     "zh": "合起来 O(R·N + Σ n_r²)。输出 V 条记录要 O(V) 空间；记下完整的逐对过程还要 O(P)。",
+     "en": "Together that is O(R·N + Σ n_r²). V output records need O(V) space, and a full pair-by-pair trace needs O(P) more.",
+     "hold": 3,
+     "speak_zh": "合起来是 O R 乘 N，加上每层 n 平方的和。输出 V 条记录要 O V 的空间；记下完整的逐对过程，还要 O P。",
+     "speak_en": "Together that is O of R times N, plus the sum of n squared. V output records need O of V space, and a full pair-by-pair trace needs O of P more."
+    },
+    {
+     "zh": "这里没有扫描线，也没有空间索引：这正是两两枚举的代价。",
+     "en": "There is no sweep line and no spatial index here: that is the price of comparing every pair.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k12",
+   "scene": "counter",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "反例",
+    "en": "Counterexamples"
+   },
+   "lines": [
+    {
+     "zh": "间距等于限值：允许。y 区间只在边界相接：跳过。",
+     "en": "A gap equal to the limit: allowed. y intervals that only touch: skipped.",
+     "hold": 3
+    },
+    {
+     "zh": "斜对角挨得很近、或者上下排列：这个模型也跳过。不同层的近邻：不比较。",
+     "en": "Close diagonal neighbours, or one shape above another: this model skips them too. Neighbours on different layers: not compared.",
+     "hold": 3
+    },
+    {
+     "zh": "所以结论只能说“在这个参考模型里没有违规”，不能说“芯片一定能制造”。",
+     "en": "So the conclusion can only be \"no violations in this reference model\", never \"the chip is safe to make\".",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k13",
+   "scene": "overlap",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "面积重叠",
+    "en": "Area overlap"
+   },
+   "lines": [
+    {
+     "zh": "两块面积重叠时，x 区间重叠，间距是 0。限值为 2 时它会被报出来。",
+     "en": "When two shapes overlap in area, their x intervals overlap and the gap is 0. With a limit of 2 it is reported.",
+     "hold": 3,
+     "speak_zh": "两块面积重叠时，x 区间重叠，间距是零。限值为二时，它会被报出来。",
+     "speak_en": "When two shapes overlap in area, their x intervals overlap and the gap is zero. With a limit of two it is reported."
+    },
+    {
+     "zh": "但限值为 0 的规则不会报它：0 < 0 不成立。重叠要另做诊断，不能混进间距结果。",
+     "en": "But a rule with limit 0 does not report it, because 0 < 0 is false. Overlap needs its own diagnostic, kept apart from the spacing results.",
+     "hold": 3,
+     "speak_zh": "但限值为零的规则不会报它：零小于零不成立。重叠要另做诊断，不能混进间距结果。",
+     "speak_en": "But a rule with limit zero does not report it, because zero less than zero is false. Overlap needs its own diagnostic, kept apart from the spacing results."
+    }
+   ]
+  },
+  {
+   "id": "k14",
+   "scene": "takeaway",
+   "chapter": "06",
+   "layout": "board",
+   "title": {
+    "zh": "小结",
+    "en": "Summary"
+   },
+   "lines": [
+    {
+     "zh": "按规则选层，每对只比一次；y 严格重叠才量，量边到边的水平间距。",
+     "en": "Pick the layer by the rule and compare each pair once; measure only when y overlaps strictly, edge to edge, horizontally.",
+     "hold": 3
+    },
+    {
+     "zh": "严格小于限值才是违规；空列表是有效的结果，不等于芯片安全。",
+     "en": "Only strictly below the limit is a violation; an empty list is a valid result, not a promise of safety.",
+     "hold": 3
+    },
+    {
+     "zh": "去实验台一对一对地走一遍，再用 Python 写出你自己的检查器。",
+     "en": "Step through the pairs in the lab, then write your own checker in Python.",
+     "hold": 3
+    }
+   ]
+  }
+ ]
+}

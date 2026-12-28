@@ -1,0 +1,295 @@
+{
+ "id": "concise.en",
+ "film": "concise",
+ "lang": "en",
+ "provisional": true,
+ "scriptSha256": "8867ad89b326bde2f45f73e5432bebc4ecad6f5d5388e708c2020de5e2ffd657",
+ "kind": "voice",
+ "rule": {
+  "pause": 0.55,
+  "offset": 0.2,
+  "minLine": 1.6,
+  "lead": 0.6,
+  "tail": 0.8,
+  "lastTail": 2.5
+ },
+ "duration": 282.344,
+ "segments": [
+  {
+   "id": "k01",
+   "chapter": "01",
+   "start": 0,
+   "end": 18.867,
+   "sceneEnd": 19.667,
+   "lines": [
+    {
+     "start": 0.6,
+     "end": 9.844
+    },
+    {
+     "start": 9.844,
+     "end": 18.867
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "chapter": "01",
+   "start": 19.667,
+   "end": 44.844,
+   "sceneEnd": 45.644,
+   "lines": [
+    {
+     "start": 19.667,
+     "end": 29.911
+    },
+    {
+     "start": 29.911,
+     "end": 37.6
+    },
+    {
+     "start": 37.6,
+     "end": 44.844
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "chapter": "01",
+   "start": 45.644,
+   "end": 67.6,
+   "sceneEnd": 68.4,
+   "lines": [
+    {
+     "start": 45.644,
+     "end": 54.667
+    },
+    {
+     "start": 54.667,
+     "end": 62.133
+    },
+    {
+     "start": 62.133,
+     "end": 67.6
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "chapter": "02",
+   "start": 68.4,
+   "end": 89.689,
+   "sceneEnd": 90.489,
+   "lines": [
+    {
+     "start": 68.4,
+     "end": 72.978
+    },
+    {
+     "start": 72.978,
+     "end": 81.667
+    },
+    {
+     "start": 81.667,
+     "end": 89.689
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "chapter": "03",
+   "start": 90.489,
+   "end": 111.444,
+   "sceneEnd": 112.244,
+   "lines": [
+    {
+     "start": 90.489,
+     "end": 99.844
+    },
+    {
+     "start": 99.844,
+     "end": 105.311
+    },
+    {
+     "start": 105.311,
+     "end": 111.444
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "chapter": "03",
+   "start": 112.244,
+   "end": 124.4,
+   "sceneEnd": 125.2,
+   "lines": [
+    {
+     "start": 112.244,
+     "end": 117.6
+    },
+    {
+     "start": 117.6,
+     "end": 124.4
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "chapter": "03",
+   "start": 125.2,
+   "end": 134.467,
+   "sceneEnd": 135.267,
+   "lines": [
+    {
+     "start": 125.2,
+     "end": 129.556
+    },
+    {
+     "start": 129.556,
+     "end": 134.467
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "chapter": "03",
+   "start": 135.267,
+   "end": 153.667,
+   "sceneEnd": 154.467,
+   "lines": [
+    {
+     "start": 135.267,
+     "end": 140.511
+    },
+    {
+     "start": 140.511,
+     "end": 147.311
+    },
+    {
+     "start": 147.311,
+     "end": 153.667
+    }
+   ]
+  },
+  {
+   "id": "k09",
+   "chapter": "03",
+   "start": 154.467,
+   "end": 170.067,
+   "sceneEnd": 170.867,
+   "lines": [
+    {
+     "start": 154.467,
+     "end": 161.156
+    },
+    {
+     "start": 161.156,
+     "end": 170.067
+    }
+   ]
+  },
+  {
+   "id": "k10",
+   "chapter": "04",
+   "start": 170.867,
+   "end": 192.067,
+   "sceneEnd": 192.867,
+   "lines": [
+    {
+     "start": 170.867,
+     "end": 178.111
+    },
+    {
+     "start": 178.111,
+     "end": 185.044
+    },
+    {
+     "start": 185.044,
+     "end": 192.067
+    }
+   ]
+  },
+  {
+   "id": "k11",
+   "chapter": "04",
+   "start": 192.867,
+   "end": 216.933,
+   "sceneEnd": 217.733,
+   "lines": [
+    {
+     "start": 192.867,
+     "end": 201.444
+    },
+    {
+     "start": 201.444,
+     "end": 210.133
+    },
+    {
+     "start": 210.133,
+     "end": 216.933
+    }
+   ]
+  },
+  {
+   "id": "k12",
+   "chapter": "05",
+   "start": 217.733,
+   "end": 240.467,
+   "sceneEnd": 241.267,
+   "lines": [
+    {
+     "start": 217.733,
+     "end": 223.533
+    },
+    {
+     "start": 223.533,
+     "end": 231.889
+    },
+    {
+     "start": 231.889,
+     "end": 240.467
+    }
+   ]
+  },
+  {
+   "id": "k13",
+   "chapter": "05",
+   "start": 241.267,
+   "end": 257.2,
+   "sceneEnd": 258,
+   "lines": [
+    {
+     "start": 241.267,
+     "end": 248.622
+    },
+    {
+     "start": 248.622,
+     "end": 257.2
+    }
+   ]
+  },
+  {
+   "id": "k14",
+   "chapter": "06",
+   "start": 258,
+   "end": 279.844,
+   "sceneEnd": 282.344,
+   "lines": [
+    {
+     "start": 258,
+     "end": 265.578
+    },
+    {
+     "start": 265.578,
+     "end": 272.822
+    },
+    {
+     "start": 272.822,
+     "end": 279.844
+    }
+   ]
+  }
+ ],
+ "violations": [],
+ "missingTakes": 37
+}

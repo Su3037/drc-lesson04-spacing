@@ -1,0 +1,164 @@
+{
+ "concise-k01-1-zh": {
+  "text": "这一讲：同一层上的水平间距检查。给定矩形和间距规则，找出所有离得太近的一对。",
+  "sha256": "1816d02eb25a1c5662b843fba20272c91b4a673581afa228b5a0960cef4d824a",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k01-2-zh": {
+  "text": "它是版图规则检查里最基本的一条：同一层的两块金属太近，制造时可能连在一起。",
+  "sha256": "bab4606e6635aec5280d7e5168525809e34eb702f9e3dc2232c7b63789c29448",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k02-1-zh": {
+  "text": "输入：一组矩形，每个有唯一的 ID、层名和整数坐标；还有一张规则表，space 规则写明层和限值。",
+  "sha256": "123e940d5c41cdc0f7c84026d1ee6923e4af009f46a7739eade660053af9c6a7",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k02-2-zh": {
+  "text": "输出：违规记录的列表，每条写明规则、层、两个形状、间距和限值。",
+  "sha256": "5431f8d5d38789044416c508313d0e46eead25f47e2d88537ce2feb3d1fb7c7c",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k02-3-zh": {
+  "text": "坐标颠倒、小数、重复 ID、负的限值：都要报错，不能悄悄修改。",
+  "sha256": "68eec76883090d4334bb667eb26596b0b129d3d98a4cca41ff34e80709c79329",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k03-1-zh": {
+  "text": "y 重叠：两块的 y 区间严格重叠，也就是 a 的 y 零小于 b 的 y 一，并且 b 的 y 零小于 a 的 y 一。只在边界相接不算。",
+  "sha256": "21d62565800eee6f5b36b4910ed52af4788f31948e6b30091eba1760e5ff6598",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k03-2-zh": {
+  "text": "间距：左边那块的右边，到右边那块的左边，是边到边的水平距离。",
+  "sha256": "aeb90918abcb57633666cd7c96288f2d72bd684df69ddc887b50345cab1f2df6",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k03-3-zh": {
+  "text": "违规：间距严格小于限值。等于限值是允许的。",
+  "sha256": "89b9f252e7e50e5270633feea148d4ef56c372d31fbbb68e5d481c57f1597147",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k04-1-zh": {
+  "text": "先检查输入，准备一个空的违规列表。",
+  "sha256": "740b88355117da8abd77b4d5b4299f1c84d021c5ffbf33ee09940360fe248264",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k04-2-zh": {
+  "text": "对每条 space 规则，取出它那一层的形状；再对其中每一对 i 小于 j，只比较一次。",
+  "sha256": "b89c01d4bebf80567a5af168c921f3fe88a77bcd9c7dfcdb2a584879f8169eed",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k04-3-zh": {
+  "text": "y 不重叠就跳过；否则算间距，小于限值就追加一条记录。最后返回列表。",
+  "sha256": "0a5e7af3d41a1e6654e9c2b51c4f0c85aa7da2877ab0c3d2fcf87977391641ae",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k05-1-zh": {
+  "text": "手算例子：M1 上三块，A 从零到四，B 从五到八，C 从十到十三，y 都是零到二。规则 S M1，限值二。",
+  "sha256": "6d06b1cb97e6c15cbbf1189be67e398a05cb95889a7552c0ddbc888b531766cb",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k05-2-zh": {
+  "text": "A 和 B：零小于二，零小于二，y 重叠。A 在左边，间距等于五减四，等于一。",
+  "sha256": "2cb6056f580fa61e34f34079fe8211ef69d10607ed00b3618456980a466bb844",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k05-3-zh": {
+  "text": "一小于二：违规。记下 S M1、M1、A 和 B、间距一、限值二。",
+  "sha256": "f4c16981bfb4be0d86a7a3c5ddd7b0ffdcf1efbb4e5720e46c7dd82f177387ef",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k06-1-zh": {
+  "text": "A 和 C：y 重叠，间距等于十减四，等于六，不小于二，允许。",
+  "sha256": "86d3d916b17820d0d61aa7a502fa8372bf1f45c0332b15bc2256d9f451a2d739",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k06-2-zh": {
+  "text": "B 和 C：间距等于十减八，等于二，正好等于限值。二小于二不成立，所以允许。",
+  "sha256": "ceb515e249dbcf010acc24c4c03a2c50408271c1a8c4b2abcbee0e5d748bd99f",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k07-1-zh": {
+  "text": "三个形状，三选二，一共三对，全部比完。",
+  "sha256": "fb7a54e4fc67106e1c3c2d3050bb153a67904e6116c8fe254def30e8b6320601",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k07-2-zh": {
+  "text": "结果只有一条违规：A B，间距一，限值二。",
+  "sha256": "59ecf3434238380531c492ae08bbc59e1540b46b2ba0f89552c90e996ff7b234",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k08-1-zh": {
+  "text": "源课程的例子：M1 上有 A、B、D，M2 上只有 C。",
+  "sha256": "f1c620e898c56a7049e281dc10fa2ad06db409f23eb2ada1583c1736956a45d8",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k08-2-zh": {
+  "text": "S M1 限值二：A B 间距一，A D 间距八，B D 间距三。只有 A B 违规。",
+  "sha256": "76264d0a8163cd9db38c45d454e658cb4db7d299ab9a917d9ced5492a1106db7",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k08-3-zh": {
+  "text": "M2 上只有一个形状，一对都没有，这条规则什么也不返回。",
+  "sha256": "fd05ad6608de721c693cd6ad3e3370f12c47463c83647c17d25318116cb87f46",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k09-1-zh": {
+  "text": "在 B 上方加一个 E，y 从三到五。它和 A、B、C 的 y 区间都不重叠。",
+  "sha256": "053bcacb023b9335f11e06ccf3264243149993b175d20c2722f6bf13f9d16097",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k09-2-zh": {
+  "text": "这三对被跳过，不是“间距为 0”，也不是“已经合格”：这条规则根本不量它们。",
+  "sha256": "e9f5da8f756534f2484675c7230803538631bd2e4a1871fcedfa6a3fbe8e5c24",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k10-1-zh": {
+  "text": "每条规则下，每个无序对恰好枚举一次，没有漏掉，也没有重复。",
+  "sha256": "dee1cfeec8b902a81beb8131f03282af8ef945b4925cc958ba39d268c16be1df",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k10-2-zh": {
+  "text": "三个分支正好给出两段 x 区间之间的距离；重叠或相接时是 0。",
+  "sha256": "04cf79288a9838140f77caffcfff8b0e03da1fe9b2e3c571aa2a1edfe03c610e",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k10-3-zh": {
+  "text": "所以严格小于的判断，输出的正好是这个模型下所有违规的对。",
+  "sha256": "e8128bc41bf9864ac1f1d1e1c5eacbd4c0e1726fb1417179d315165d0e7882c8",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k11-1-zh": {
+  "text": "R 条规则、N 个形状：每条规则筛一遍层，是 O R 乘 N；比较的对数，是每层 n 选二的和。",
+  "sha256": "ab97b27c2a37050edc668a69d356f59d8f920d961a4061f1a238208f46c3fd58",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "id": "lab.zh",
+ "film": "lab",
+ "lang": "zh",
+ "provisional": true,
+ "scriptSha256": "d552c1b0adcee0e683f4e5ac7b3682641051ec0288665807b12d5253d53cd2f8",
+ "kind": "voice",
+ "rule": {
+  "pause": 0.55,
+  "offset": 0.2,
+  "minLine": 1.6,
+  "lead": 0.6,
+  "tail": 0.8,
+  "lastTail": 2.5
+ },
+ "duration": 84.878,
+ "segments": [
+  {
+   "id": "w01",
+   "chapter": "01",
+   "start": 0,
+   "end": 9.067,
+   "sceneEnd": 9.867,
+   "lines": [
+    {
+     "start": 0.6,
+     "end": 9.067
+    }
+   ]
+  },
+  {
+   "id": "w02",
+   "chapter": "02",
+   "start": 9.867,
+   "end": 20.778,
+   "sceneEnd": 21.578,
+   "lines": [
+    {
+     "start": 9.867,
+     "end": 20.778
+    }
+   ]
+  },
+  {
+   "id": "w03",
+   "chapter": "02",
+   "start": 21.578,
+   "end": 31.378,
+   "sceneEnd": 32.178,
+   "lines": [
+    {
+     "start": 21.578,
+     "end": 31.378
+    }
+   ]
+  },
+  {
+   "id": "w04",
+   "chapter": "03",
+   "start": 32.178,
+   "end": 41.422,
+   "sceneEnd": 42.222,
+   "lines": [
+    {
+     "start": 32.178,
+     "end": 41.422
+    }
+   ]
+  },
+  {
+   "id": "w05",
+   "chapter": "03",
+   "start": 42.222,
+   "end": 50.578,
+   "sceneEnd": 51.378,
+   "lines": [
+    {
+     "start": 42.222,
+     "end": 50.578
+    }
+   ]
+  },
+  {
+   "id": "w06",
+   "chapter": "03",
+   "start": 51.378,
+   "end": 60.4,
+   "sceneEnd": 61.2,
+   "lines": [
+    {
+     "start": 51.378,
+     "end": 60.4
+    }
+   ]
+  },
+  {
+   "id": "w07",
+   "chapter": "04",
+   "start": 61.2,
+   "end": 71.556,
+   "sceneEnd": 72.356,
+   "lines": [
+    {
+     "start": 61.2,
+     "end": 71.556
+    }
+   ]
+  },
+  {
+   "id": "w08",
+   "chapter": "04",
+   "start": 72.356,
+   "end": 82.378,
+   "sceneEnd": 84.878,
+   "lines": [
+    {
+     "start": 72.356,
+     "end": 82.378
+    }
+   ]
+  }
+ ],
+ "violations": [],
+ "missingTakes": 8
+}

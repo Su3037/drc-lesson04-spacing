@@ -1,0 +1,163 @@
+{
+ "id": "lab",
+ "kind": "voice",
+ "title": {
+  "zh": "实验演示 · 间距检查实验台",
+  "en": "Lab walkthrough · The spacing lab"
+ },
+ "chapters": {
+  "01": {
+   "zh": "实验台",
+   "en": "The lab"
+  },
+  "02": {
+   "zh": "一对一对",
+   "en": "Pair by pair"
+  },
+  "03": {
+   "zh": "改几何、改规则",
+   "en": "Geometry and rules"
+  },
+  "04": {
+   "zh": "手机与练习",
+   "en": "Phone and practice"
+  }
+ },
+ "cues": [
+  {
+   "id": "w01",
+   "chapter": "01",
+   "title": {
+    "zh": "打开实验台",
+    "en": "Open the lab"
+   },
+   "lines": [
+    {
+     "zh": "这是实验台。左边是手算例子 A、B、C，右边是规则、逐对比较表和违规列表。",
+     "en": "This is the lab. On the left, the hand example A, B, C; on the right, the rule, the pair table and the violation list.",
+     "hold": 3
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w02",
+   "chapter": "02",
+   "title": {
+    "zh": "单步：一对",
+    "en": "Step: one pair"
+   },
+   "lines": [
+    {
+     "zh": "按“从头”，再按“单步：一对”：每按一次比较一对，伪代码高亮当前一行，表里写出 y 判断和间距。",
+     "en": "Press Restart, then Step: one pair. Each press compares one pair; the pseudocode highlights the current line, and the table shows the y test and the gap.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w03",
+   "chapter": "02",
+   "title": {
+    "zh": "被跳过的对",
+    "en": "Skipped pairs"
+   },
+   "lines": [
+    {
+     "zh": "换成“一行加一个上方的形状”：E 和下面三块的 y 不重叠，表里标成“跳过”，不是间距 0。",
+     "en": "Switch to the row with a shape above it: E's y interval overlaps none of the three below, so the table marks those pairs skipped, not gap 0.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w04",
+   "chapter": "03",
+   "title": {
+    "zh": "挪动 B",
+    "en": "Move B"
+   },
+   "lines": [
+    {
+     "zh": "选中 B，按“右移 1”：A–B 变成 2，修好了；可 B–C 变成 1，说明栏写出了每一对的变化。",
+     "en": "Select B and press Right 1: A–B becomes 2 and is fixed, but B–C becomes 1, and the note lists the change for every pair.",
+     "hold": 4,
+     "speak_zh": "选中 B，按右移一：A B 变成二，修好了；可 B C 变成一，说明栏写出了每一对的变化。",
+     "speak_en": "Select B and press Right one: A B becomes two and is fixed, but B C becomes one, and the note lists the change for every pair."
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w05",
+   "chapter": "03",
+   "title": {
+    "zh": "改规则不是修复",
+    "en": "A rule change is not a repair"
+   },
+   "lines": [
+    {
+     "zh": "把限值从 2 改成 1：违规没了，但说明栏标明这是改了规则，不是修好了几何。",
+     "en": "Change the limit from 2 to 1: the violation disappears, but the note says the rule changed; the geometry was not repaired.",
+     "hold": 4,
+     "speak_zh": "把限值从二改成一：违规没了，但说明栏标明这是改了规则，不是修好了几何。",
+     "speak_en": "Change the limit from two to one: the violation disappears, but the note says the rule changed; the geometry was not repaired."
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w06",
+   "chapter": "03",
+   "title": {
+    "zh": "非法的修改",
+    "en": "An invalid edit"
+   },
+   "lines": [
+    {
+     "zh": "把 B 的 x1 改成和 x0 一样，按“应用坐标”：宽度为 0，修改被拒绝，原来的版图保留。",
+     "en": "Set B's x1 equal to its x0 and press Apply: zero width, so the edit is rejected and the layout is kept.",
+     "hold": 4,
+     "speak_en": "Set B's x one equal to its x zero and press Apply: zero width, so the edit is rejected and the layout is kept."
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w07",
+   "chapter": "04",
+   "title": {
+    "zh": "手机实验台",
+    "en": "The phone bench"
+   },
+   "lines": [
+    {
+     "zh": "按“在手机上继续”：二维码里是这一刻的快照，手机打开后是同样的图形、规则、选中和步数。",
+     "en": "Press Continue on a phone: the QR code holds a snapshot of this moment, and the phone opens the same shapes, rule, selection and step.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w08",
+   "chapter": "04",
+   "title": {
+    "zh": "在线 Python",
+    "en": "Online Python"
+   },
+   "lines": [
+    {
+     "zh": "最后是在线 Python：你的 check_spacing 返回的记录会被画出来，和参考答案按集合逐条比较。",
+     "en": "Finally, online Python: the records your check_spacing returns are drawn and compared with the reference as a set, record by record.",
+     "hold": 4,
+     "speak_zh": "最后是在线 Python：你的 check spacing 返回的记录会被画出来，和参考答案按集合逐条比较。",
+     "speak_en": "Finally, online Python: the records your check spacing function returns are drawn and compared with the reference as a set, record by record."
+    }
+   ],
+   "scene": "walk"
+  }
+ ]
+}

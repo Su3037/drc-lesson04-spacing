@@ -1,0 +1,1955 @@
+{
+  "id": "drc04",
+  "filename": "spacing_starter.py",
+  "starter": "\"\"\"DRC Lesson 04 · Python practice: a same-layer horizontal spacing checker.\n\nFill in every TODO, then run:  python3 check.py\n\nModel (the same as the lesson page):\n  * a layout is {\"shapes\": [...], \"deck\": [...]}\n  * a shape is {\"id\", \"layer\", \"x0\", \"y0\", \"x1\", \"y1\"}: integer DBU, x0 < x1 and y0 < y1\n  * a space rule is {\"id\", \"type\": \"space\", \"layer\", \"limit\"}: a nonnegative integer limit\n  * for each space rule (deck order), compare every unordered pair i < j of the shapes on its layer (input order)\n  * a pair is measured only if its y intervals overlap STRICTLY: a.y0 < b.y1 and b.y0 < a.y1\n  * gap = b.x0 - a.x1 if a is wholly left, a.x0 - b.x1 if b is wholly left, else 0\n  * violation iff gap < limit (equal is allowed)\n  * record: {\"rule_id\", \"type\": \"space\", \"layer\", \"shapes\": [left_id, right_id], \"value\": gap, \"limit\"}\n    left = smaller x0; if x0 is equal, the shape that comes first in the input\nOther rule types (width, enclosure, ...) are context only: ignore them.\n\"\"\"\nfrom __future__ import annotations\n\n\ndef y_overlap(a, b):\n    \"\"\"True when the y intervals of rectangles a and b overlap strictly (touching is NOT overlap).\"\"\"\n    # TODO: one line\n    raise NotImplementedError\n\n\ndef horiz_gap(a, b):\n    \"\"\"Horizontal edge-to-edge gap of a and b: never negative, 0 when the x intervals overlap or touch.\"\"\"\n    # TODO: three cases (a on the left, b on the left, x intervals overlap)\n    raise NotImplementedError\n\n\ndef validate(layout):\n    \"\"\"Raise ValueError when the layout is malformed. Already written for you; read it.\"\"\"\n    shapes, deck = layout.get(\"shapes\"), layout.get(\"deck\")\n    if not isinstance(shapes, list) or not isinstance(deck, list):\n        raise ValueError(\"shapes and deck must be lists\")\n    seen = set()\n    for s in shapes:\n        if not isinstance(s, dict) or not isinstance(s.get(\"id\"), str) or not s[\"id\"] or s[\"id\"] in seen:\n            raise ValueError(f\"bad or duplicate id: {s!r}\")\n        seen.add(s[\"id\"])\n        if not isinstance(s.get(\"layer\"), str) or not s[\"layer\"]:\n            raise ValueError(f\"{s['id']}: no layer\")\n        for k in (\"x0\", \"y0\", \"x1\", \"y1\"):\n            if not isinstance(s.get(k), int) or isinstance(s.get(k), bool):\n                raise ValueError(f\"{s['id']}: {k} must be an integer DBU\")\n        if not (s[\"x0\"] < s[\"x1\"] and s[\"y0\"] < s[\"y1\"]):\n            raise ValueError(f\"{s['id']}: needs x0 < x1 and y0 < y1\")\n    for r in deck:\n        if isinstance(r, dict) and r.get(\"type\") == \"space\":\n            lim = r.get(\"limit\")\n            if not isinstance(lim, int) or isinstance(lim, bool) or lim < 0:\n                raise ValueError(f\"{r.get('id')}: limit must be a nonnegative integer\")\n\n\ndef check_spacing(layout):\n    \"\"\"Return the list of violation records (see the module docstring). Raise ValueError on malformed input.\"\"\"\n    validate(layout)\n    out = []\n    # TODO: for each space rule, take the shapes on its layer, compare each pair i < j once,\n    #       skip pairs without strict y overlap, append a record when gap < limit.\n    raise NotImplementedError\n    return out\n\n\n# Optional: uncomment and fill in to have your per-pair trace checked too.\n# def trace_spacing(layout):\n#     \"\"\"One row per pair operation: {\"rule\", \"a\", \"b\", \"verdict\": \"skip\" | \"allowed\" | \"violation\", \"gap\": int | None}.\"\"\"\n#     ...\n\n\nif __name__ == \"__main__\":\n    hand = {\"shapes\": [\n        {\"id\": \"A\", \"layer\": \"M1\", \"x0\": 0, \"y0\": 0, \"x1\": 4, \"y1\": 2},\n        {\"id\": \"B\", \"layer\": \"M1\", \"x0\": 5, \"y0\": 0, \"x1\": 8, \"y1\": 2},\n        {\"id\": \"C\", \"layer\": \"M1\", \"x0\": 10, \"y0\": 0, \"x1\": 13, \"y1\": 2}],\n        \"deck\": [{\"id\": \"S.M1\", \"type\": \"space\", \"layer\": \"M1\", \"limit\": 2}]}\n    print(check_spacing(hand))\n",
+  "reference": "\"\"\"Reference solution for the DRC Lesson 04 Python practice: the same-layer horizontal spacing checker.\n\nWritten independently of the page's JavaScript model (site/js/domain.js): the gap is computed here as\nmax(0, b.x0 - a.x1, a.x0 - b.x1) and the pairs come from itertools.combinations, so the two implementations do not\nshare a formula. tests/crosslang.test.mjs compares them on hundreds of random layouts.\n\nModel (docs/model-spec.md): integer rectangles {id, layer, x0, y0, x1, y1} with x0 < x1, y0 < y1; a deck of rules.\nFor every rule of type \"space\" (in deck order) the shapes on its layer (input order) are compared as unordered pairs\ni < j. A pair is eligible only if its y intervals overlap strictly. Its horizontal edge-to-edge gap is reported as a\nviolation when gap < limit (equality is allowed). Left/right: smaller x0 first, ties keep input order.\n\"\"\"\nfrom __future__ import annotations\n\nimport math\nfrom itertools import combinations\n\nCOORDS = (\"x0\", \"y0\", \"x1\", \"y1\")\n\n\ndef _is_int(v):\n    return isinstance(v, int) and not isinstance(v, bool)\n\n\ndef validate_layout(layout):\n    \"\"\"Return a list of problems ({code, index?, ...}); [] means valid. Nothing is fixed silently.\"\"\"\n    probs = []\n    shapes = layout.get(\"shapes\") if isinstance(layout, dict) else None\n    deck = layout.get(\"deck\") if isinstance(layout, dict) else None\n    if not isinstance(shapes, list):\n        return [{\"code\": \"shapes-not-list\"}]\n    if not isinstance(deck, list):\n        return [{\"code\": \"deck-not-list\"}]\n    ids = set()\n    for i, s in enumerate(shapes):\n        if not isinstance(s, dict):\n            probs.append({\"code\": \"not-a-shape\", \"index\": i})\n            continue\n        sid = s.get(\"id\")\n        if not isinstance(sid, str) or not sid.strip():\n            probs.append({\"code\": \"id\", \"index\": i})\n        elif sid in ids:\n            probs.append({\"code\": \"dup-id\", \"index\": i})\n        else:\n            ids.add(sid)\n        if not isinstance(s.get(\"layer\"), str) or not s[\"layer\"].strip():\n            probs.append({\"code\": \"layer\", \"index\": i})\n        bad = False\n        for k in COORDS:\n            v = s.get(k)\n            if v is None:\n                probs.append({\"code\": \"missing\", \"index\": i, \"field\": k})\n                bad = True\n            elif isinstance(v, bool) or not isinstance(v, (int, float)) or (isinstance(v, float) and not math.isfinite(v)):\n                probs.append({\"code\": \"not-finite\", \"index\": i, \"field\": k})\n                bad = True\n            elif isinstance(v, float):\n                probs.append({\"code\": \"not-integer\", \"index\": i, \"field\": k})\n                bad = True\n        if bad:\n            continue\n        if s[\"x0\"] == s[\"x1\"]:\n            probs.append({\"code\": \"zero-width\", \"index\": i})\n        elif s[\"x0\"] > s[\"x1\"]:\n            probs.append({\"code\": \"reversed-x\", \"index\": i})\n        if s[\"y0\"] == s[\"y1\"]:\n            probs.append({\"code\": \"zero-height\", \"index\": i})\n        elif s[\"y0\"] > s[\"y1\"]:\n            probs.append({\"code\": \"reversed-y\", \"index\": i})\n    rids = set()\n    for i, r in enumerate(deck):\n        if not isinstance(r, dict):\n            probs.append({\"code\": \"not-a-rule\", \"index\": i})\n            continue\n        rid = r.get(\"id\")\n        if not isinstance(rid, str) or not rid.strip():\n            probs.append({\"code\": \"rule-id\", \"index\": i})\n        elif rid in rids:\n            probs.append({\"code\": \"dup-rule\", \"index\": i})\n        else:\n            rids.add(rid)\n        if r.get(\"type\") != \"space\":\n            continue\n        if not isinstance(r.get(\"layer\"), str) or not r[\"layer\"].strip():\n            probs.append({\"code\": \"rule-layer\", \"index\": i})\n        lim = r.get(\"limit\")\n        if lim is None:\n            probs.append({\"code\": \"limit-missing\", \"index\": i})\n        elif isinstance(lim, bool) or not isinstance(lim, (int, float)) or (isinstance(lim, float) and not math.isfinite(lim)):\n            probs.append({\"code\": \"limit-not-finite\", \"index\": i})\n        elif isinstance(lim, float):\n            probs.append({\"code\": \"limit-not-integer\", \"index\": i})\n        elif lim < 0:\n            probs.append({\"code\": \"limit-negative\", \"index\": i})\n    return probs\n\n\ndef y_overlap(a, b):\n    \"\"\"True when the y intervals share more than a point.\"\"\"\n    return max(a[\"y0\"], b[\"y0\"]) < min(a[\"y1\"], b[\"y1\"])\n\n\ndef horiz_gap(a, b):\n    \"\"\"Edge-to-edge horizontal distance of two rectangles (0 when their x intervals overlap or touch).\"\"\"\n    return max(0, b[\"x0\"] - a[\"x1\"], a[\"x0\"] - b[\"x1\"])\n\n\ndef check_spacing(layout):\n    \"\"\"List of violation records, in loop order. Raises ValueError on malformed input.\"\"\"\n    probs = validate_layout(layout)\n    if probs:\n        raise ValueError(f\"invalid layout: {probs[:3]}\")\n    out = []\n    for rule in (r for r in layout[\"deck\"] if r.get(\"type\") == \"space\"):\n        same = [s for s in layout[\"shapes\"] if s[\"layer\"] == rule[\"layer\"]]\n        for a, b in combinations(same, 2):\n            if not y_overlap(a, b):\n                continue\n            gap = horiz_gap(a, b)\n            if gap < rule[\"limit\"]:\n                left, right = (a, b) if a[\"x0\"] <= b[\"x0\"] else (b, a)\n                out.append({\"rule_id\": rule[\"id\"], \"type\": \"space\", \"layer\": rule[\"layer\"],\n                            \"shapes\": [left[\"id\"], right[\"id\"]], \"value\": gap, \"limit\": rule[\"limit\"]})\n    return out\n\n\ndef trace_spacing(layout):\n    \"\"\"Optional instrumentation: one row per pair operation {rule, a, b, verdict, gap}. Bounded by the pair count.\"\"\"\n    rows = []\n    for rule in (r for r in layout[\"deck\"] if r.get(\"type\") == \"space\"):\n        same = [s for s in layout[\"shapes\"] if s[\"layer\"] == rule[\"layer\"]]\n        for a, b in combinations(same, 2):\n            if not y_overlap(a, b):\n                rows.append({\"rule\": rule[\"id\"], \"a\": a[\"id\"], \"b\": b[\"id\"], \"verdict\": \"skip\", \"gap\": None})\n                continue\n            g = horiz_gap(a, b)\n            rows.append({\"rule\": rule[\"id\"], \"a\": a[\"id\"], \"b\": b[\"id\"], \"verdict\": \"violation\" if g < rule[\"limit\"] else \"allowed\", \"gap\": g})\n    return rows\n",
+  "grader": "\"\"\"Checker for the DRC Lesson 04 Python practice (same-layer horizontal spacing).\n\n  python3 check.py                                          # checks spacing_starter.py\n  python3 check.py --module reference/spacing_reference.py  # checks the reference\n\nExit code 0 only when every case passes. Expected values in fixtures/cases.json were computed by the lesson's\nJavaScript model (site/js/domain.js) and the small ones were checked by hand (tools/py_cases.mjs).\nViolation records are compared as a set (the list order is not graded), but every record must have the right\nrule, layer, pair, left/right order, gap and limit, so a right COUNT with a wrong record still fails.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport importlib.util\nimport json\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nREC_KEYS = (\"rule_id\", \"type\", \"layer\", \"shapes\", \"value\", \"limit\")\n\n\ndef load(path: Path):\n    spec = importlib.util.spec_from_file_location(\"student_spacing\", path)\n    mod = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(mod)\n    return mod\n\n\ndef plain(v):\n    \"\"\"Tuples -> lists, integral floats -> int, recursively, so results compare with the JSON expectations.\"\"\"\n    if isinstance(v, (list, tuple)):\n        return [plain(x) for x in v]\n    if isinstance(v, dict):\n        return {str(k): plain(x) for k, x in v.items()}\n    if isinstance(v, float) and v.is_integer():\n        return int(v)\n    return v\n\n\ndef key(r):\n    return (r[\"rule_id\"], tuple(sorted(map(str, r[\"shapes\"]))))\n\n\ndef record_problem(got, exp):\n    \"\"\"None when the returned records equal the expected ones (as a set), else the first difference in words.\"\"\"\n    if not isinstance(got, list):\n        return f\"check_spacing must return a list, got {type(got).__name__}\"\n    for i, r in enumerate(got):\n        if not isinstance(r, dict):\n            return f\"record {i} is not a dict: {r!r}\"\n        missing = [k for k in REC_KEYS if k not in r]\n        if missing:\n            return f\"record {i} has no {', '.join(missing)}\"\n        if not isinstance(r[\"shapes\"], list) or len(r[\"shapes\"]) != 2:\n            return f\"record {i}: shapes must be [left_id, right_id]\"\n        if r[\"shapes\"][0] == r[\"shapes\"][1]:\n            return f\"record {i}: a shape paired with itself\"\n    keys = [key(r) for r in got]\n    dup = sorted({k for k in keys if keys.count(k) > 1})\n    if dup:\n        return f\"duplicate records {dup[:3]}: each pair once per rule (j starts at i + 1)\"\n    want = {key(e): e for e in exp}\n    lost = [k for k in want if k not in keys]\n    if lost:\n        return f\"missing violations {lost[:3]} (got {len(got)}, expected {len(exp)})\"\n    extra = [k for k in keys if k not in want]\n    if extra:\n        return f\"unexpected violations {extra[:3]} (got {len(got)}, expected {len(exp)}): check the y test, < vs <= and the layer filter\"\n    for r in got:\n        e = want[key(r)]\n        for k in (\"type\", \"layer\", \"value\", \"limit\"):\n            if r[k] != e[k]:\n                return f\"{e['rule_id']} {e['shapes']}: {k} is {r[k]!r}, expected {e[k]!r}\"\n        if r[\"shapes\"] != e[\"shapes\"]:\n            return f\"{e['rule_id']} {e['shapes']}: left/right order is {r['shapes']}; left is the smaller x0 (ties: input order)\"\n    return None\n\n\ndef trace_problem(got, exp):\n    if not isinstance(got, list):\n        return \"trace_spacing must return a list\"\n    if len(got) != len(exp):\n        return f\"{len(got)} trace rows, expected {len(exp)} (one per pair operation)\"\n    for i, (g, e) in enumerate(zip(got, exp)):\n        if not isinstance(g, dict):\n            return f\"row {i} is not a dict\"\n        for k in (\"rule\", \"a\", \"b\", \"verdict\", \"gap\"):\n            if g.get(k) != e[k]:\n                return f\"row {i} ({e['rule']} {e['a']}-{e['b']}): {k} is {g.get(k)!r}, expected {e[k]!r}\"\n    return None\n\n\ndef run_case(mod, case, data=None):\n    fn, exp, args = case[\"fn\"], case.get(\"expect\"), case.get(\"args\", {})\n    try:\n        f = getattr(mod, fn, None)\n        if f is None:\n            if case.get(\"optional\"):\n                return True, \"optional: not provided\"\n            return False, f\"function {fn} is missing\"\n        if case.get(\"raises\"):\n            try:\n                f(args[\"layout\"])\n            except NotImplementedError:\n                raise\n            except ValueError:\n                return True, \"ValueError raised as expected\"\n            except Exception as e:  # noqa: BLE001\n                return False, f\"expected ValueError, got {type(e).__name__}: {e}\"\n            return False, \"expected ValueError, nothing was raised (invalid input must not be fixed silently)\"\n        if fn in (\"y_overlap\", \"horiz_gap\"):\n            got = plain(f(dict(args[\"a\"]), dict(args[\"b\"])))\n            if fn == \"y_overlap\" and not isinstance(got, bool):\n                return False, f\"y_overlap must return True or False, got {got!r}\"\n            return (got == exp, \"ok\" if got == exp else f\"got {got!r}, expected {exp!r}\")\n        if fn == \"check_spacing\":\n            bad = record_problem(plain(f(json.loads(json.dumps(args[\"layout\"])))), exp)\n            return (bad is None, bad or \"ok\")\n        if fn == \"trace_spacing\":\n            bad = trace_problem(plain(f(json.loads(json.dumps(args[\"layout\"])))), exp)\n            return (bad is None, bad or \"ok\")\n        return False, f\"unknown function {fn}\"\n    except NotImplementedError:\n        return False, \"not implemented yet\"\n    except Exception as e:  # noqa: BLE001\n        return False, f\"{type(e).__name__}: {e}\"\n\n\ndef main(argv=None):\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--module\", default=str(HERE / \"spacing_starter.py\"))\n    args = ap.parse_args(argv)\n    mod = load(Path(args.module))\n    data = json.loads((HERE / \"fixtures/cases.json\").read_text(encoding=\"utf-8\"))\n    ok_all = True\n    for case in data[\"cases\"]:\n        ok, info = run_case(mod, case, data)\n        ok_all &= ok\n        tag = \"PASS\" if ok else (\"TODO\" if info == \"not implemented yet\" else \"FAIL\")\n        print(f\"{tag}  {case['name']}\" + (\"\" if ok else f\"  ({info})\"))\n    print(\"All tests passed.\" if ok_all else \"Some tests did not pass.\")\n    return 0 if ok_all else 1\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+  "fixtures": {
+    "cases": [
+      {
+        "name": "y_overlap · Hand example: A, B, C A–B",
+        "fn": "y_overlap",
+        "args": {
+          "a": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 4,
+            "y1": 2
+          },
+          "b": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 5,
+            "y0": 0,
+            "x1": 8,
+            "y1": 2
+          }
+        },
+        "expect": true
+      },
+      {
+        "name": "y_overlap · y intervals only touch A–B",
+        "fn": "y_overlap",
+        "args": {
+          "a": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 4,
+            "y1": 2
+          },
+          "b": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 5,
+            "y0": 2,
+            "x1": 8,
+            "y1": 4
+          }
+        },
+        "expect": false
+      },
+      {
+        "name": "y_overlap · Stacked (vertical spacing only) A–B",
+        "fn": "y_overlap",
+        "args": {
+          "a": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 4,
+            "y1": 2
+          },
+          "b": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 1,
+            "y0": 3,
+            "x1": 5,
+            "y1": 5
+          }
+        },
+        "expect": false
+      },
+      {
+        "name": "y_overlap · Diagonal neighbours A–B",
+        "fn": "y_overlap",
+        "args": {
+          "a": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 4,
+            "y1": 2
+          },
+          "b": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 5,
+            "y0": 3,
+            "x1": 8,
+            "y1": 5
+          }
+        },
+        "expect": false
+      },
+      {
+        "name": "y_overlap · Area overlap A–B",
+        "fn": "y_overlap",
+        "args": {
+          "a": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 5,
+            "y1": 2
+          },
+          "b": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 3,
+            "y0": 1,
+            "x1": 8,
+            "y1": 3
+          }
+        },
+        "expect": true
+      },
+      {
+        "name": "y_overlap · A row plus a shape above it B–E",
+        "fn": "y_overlap",
+        "args": {
+          "a": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 5,
+            "y0": 0,
+            "x1": 8,
+            "y1": 2
+          },
+          "b": {
+            "id": "E",
+            "layer": "M1",
+            "x0": 5,
+            "y0": 3,
+            "x1": 9,
+            "y1": 5
+          }
+        },
+        "expect": false
+      },
+      {
+        "name": "horiz_gap · Hand example: A, B, C A–B",
+        "fn": "horiz_gap",
+        "args": {
+          "a": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 4,
+            "y1": 2
+          },
+          "b": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 5,
+            "y0": 0,
+            "x1": 8,
+            "y1": 2
+          }
+        },
+        "expect": 1
+      },
+      {
+        "name": "horiz_gap · Hand example: A, B, C B–A",
+        "fn": "horiz_gap",
+        "args": {
+          "a": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 5,
+            "y0": 0,
+            "x1": 8,
+            "y1": 2
+          },
+          "b": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 4,
+            "y1": 2
+          }
+        },
+        "expect": 1
+      },
+      {
+        "name": "horiz_gap · Hand example: A, B, C A–C",
+        "fn": "horiz_gap",
+        "args": {
+          "a": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 4,
+            "y1": 2
+          },
+          "b": {
+            "id": "C",
+            "layer": "M1",
+            "x0": 10,
+            "y0": 0,
+            "x1": 13,
+            "y1": 2
+          }
+        },
+        "expect": 6
+      },
+      {
+        "name": "horiz_gap · Touching sides (gap 0) A–B",
+        "fn": "horiz_gap",
+        "args": {
+          "a": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 4,
+            "y1": 2
+          },
+          "b": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 4,
+            "y0": 0,
+            "x1": 8,
+            "y1": 2
+          }
+        },
+        "expect": 0
+      },
+      {
+        "name": "horiz_gap · Area overlap A–B",
+        "fn": "horiz_gap",
+        "args": {
+          "a": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 5,
+            "y1": 2
+          },
+          "b": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 3,
+            "y0": 1,
+            "x1": 8,
+            "y1": 3
+          }
+        },
+        "expect": 0
+      },
+      {
+        "name": "horiz_gap · Gap exactly equal to the limit A–B",
+        "fn": "horiz_gap",
+        "args": {
+          "a": {
+            "id": "A",
+            "layer": "M1",
+            "x0": 0,
+            "y0": 0,
+            "x1": 4,
+            "y1": 2
+          },
+          "b": {
+            "id": "B",
+            "layer": "M1",
+            "x0": 6,
+            "y0": 0,
+            "x1": 9,
+            "y1": 2
+          }
+        },
+        "expect": 2
+      },
+      {
+        "name": "check_spacing · Hand example: A, B, C",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              },
+              {
+                "id": "C",
+                "layer": "M1",
+                "x0": 10,
+                "y0": 0,
+                "x1": 13,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 1,
+            "limit": 2
+          }
+        ]
+      },
+      {
+        "name": "check_spacing · Source example tiny_drc",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 2,
+                "y0": 2,
+                "x1": 10,
+                "y1": 6
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 11,
+                "y0": 2,
+                "x1": 15,
+                "y1": 5
+              },
+              {
+                "id": "D",
+                "layer": "M1",
+                "x0": 18,
+                "y0": 2,
+                "x1": 19,
+                "y1": 8
+              },
+              {
+                "id": "C",
+                "layer": "M2",
+                "x0": 4,
+                "y0": 8,
+                "x1": 14,
+                "y1": 12
+              },
+              {
+                "id": "V",
+                "layer": "VIA",
+                "x0": 5,
+                "y0": 3,
+                "x1": 7,
+                "y1": 5
+              }
+            ],
+            "deck": [
+              {
+                "id": "W.M1",
+                "type": "width",
+                "layer": "M1",
+                "limit": 3
+              },
+              {
+                "id": "W.M2",
+                "type": "width",
+                "layer": "M2",
+                "limit": 3
+              },
+              {
+                "id": "W.VIA",
+                "type": "width",
+                "layer": "VIA",
+                "limit": 2
+              },
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              },
+              {
+                "id": "S.M2",
+                "type": "space",
+                "layer": "M2",
+                "limit": 2
+              },
+              {
+                "id": "E.VIA_M1",
+                "type": "enclosure",
+                "inner": "VIA",
+                "outer": "M1",
+                "limit": 1
+              },
+              {
+                "id": "E.VIA_M2",
+                "type": "enclosure",
+                "inner": "VIA",
+                "outer": "M2",
+                "limit": 1
+              },
+              {
+                "id": "B.VIA_M1_not_M2",
+                "type": "boolean",
+                "mode": "and_not",
+                "inner": "VIA",
+                "must": "M1",
+                "must_not": "M2"
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 1,
+            "limit": 2
+          }
+        ]
+      },
+      {
+        "name": "check_spacing · A row plus a shape above it",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              },
+              {
+                "id": "C",
+                "layer": "M1",
+                "x0": 10,
+                "y0": 0,
+                "x1": 13,
+                "y1": 2
+              },
+              {
+                "id": "E",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 3,
+                "x1": 9,
+                "y1": 5
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 1,
+            "limit": 2
+          }
+        ]
+      },
+      {
+        "name": "check_spacing · Gap exactly equal to the limit",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 6,
+                "y0": 0,
+                "x1": 9,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": []
+      },
+      {
+        "name": "check_spacing · Same example, input order reversed",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "C",
+                "layer": "M1",
+                "x0": 10,
+                "y0": 0,
+                "x1": 13,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              },
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 1,
+            "limit": 2
+          }
+        ]
+      },
+      {
+        "name": "check_spacing · Stacked (vertical spacing only)",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 1,
+                "y0": 3,
+                "x1": 5,
+                "y1": 5
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": []
+      },
+      {
+        "name": "check_spacing · y intervals only touch",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 2,
+                "x1": 8,
+                "y1": 4
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": []
+      },
+      {
+        "name": "check_spacing · Diagonal neighbours",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 3,
+                "x1": 8,
+                "y1": 5
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": []
+      },
+      {
+        "name": "check_spacing · Touching sides (gap 0)",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 4,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 0,
+            "limit": 2
+          }
+        ]
+      },
+      {
+        "name": "check_spacing · Area overlap",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 5,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 3,
+                "y0": 1,
+                "x1": 8,
+                "y1": 3
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 0,
+            "limit": 2
+          }
+        ]
+      },
+      {
+        "name": "check_spacing · Area overlap, limit 0",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 5,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 3,
+                "y0": 1,
+                "x1": 8,
+                "y1": 3
+              }
+            ],
+            "deck": [
+              {
+                "id": "S0.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 0
+              }
+            ]
+          }
+        },
+        "expect": []
+      },
+      {
+        "name": "check_spacing · Near neighbours on different layers",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M2",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              },
+              {
+                "id": "S.M2",
+                "type": "space",
+                "layer": "M2",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": []
+      },
+      {
+        "name": "check_spacing · One shape on the layer",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M2",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": []
+      },
+      {
+        "name": "check_spacing · No shapes on the rule's layer",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "B",
+                "layer": "M2",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": []
+      },
+      {
+        "name": "check_spacing · Two rules on one layer",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              },
+              {
+                "id": "C",
+                "layer": "M1",
+                "x0": 10,
+                "y0": 0,
+                "x1": 13,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              },
+              {
+                "id": "S2.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 3
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 1,
+            "limit": 2
+          },
+          {
+            "rule_id": "S2.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 1,
+            "limit": 3
+          },
+          {
+            "rule_id": "S2.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "B",
+              "C"
+            ],
+            "value": 2,
+            "limit": 3
+          }
+        ]
+      },
+      {
+        "name": "check_spacing · A fresh example (transfer)",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "P",
+                "layer": "M2",
+                "x0": 0,
+                "y0": 0,
+                "x1": 3,
+                "y1": 3
+              },
+              {
+                "id": "Q",
+                "layer": "M2",
+                "x0": 5,
+                "y0": 1,
+                "x1": 7,
+                "y1": 4
+              },
+              {
+                "id": "U",
+                "layer": "M1",
+                "x0": 8,
+                "y0": 4,
+                "x1": 10,
+                "y1": 6
+              },
+              {
+                "id": "R",
+                "layer": "M2",
+                "x0": 9,
+                "y0": 0,
+                "x1": 12,
+                "y1": 2
+              },
+              {
+                "id": "T",
+                "layer": "M2",
+                "x0": 4,
+                "y0": 5,
+                "x1": 8,
+                "y1": 7
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M2",
+                "type": "space",
+                "layer": "M2",
+                "limit": 3
+              },
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule_id": "S.M2",
+            "type": "space",
+            "layer": "M2",
+            "shapes": [
+              "P",
+              "Q"
+            ],
+            "value": 2,
+            "limit": 3
+          },
+          {
+            "rule_id": "S.M2",
+            "type": "space",
+            "layer": "M2",
+            "shapes": [
+              "Q",
+              "R"
+            ],
+            "value": 2,
+            "limit": 3
+          }
+        ]
+      },
+      {
+        "name": "check_spacing · A larger example: two layers, two rules",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 1,
+                "y0": 1,
+                "x1": 6,
+                "y1": 4
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 7,
+                "y0": 2,
+                "x1": 10,
+                "y1": 5
+              },
+              {
+                "id": "C",
+                "layer": "M1",
+                "x0": 12,
+                "y0": 1,
+                "x1": 15,
+                "y1": 3
+              },
+              {
+                "id": "D",
+                "layer": "M1",
+                "x0": 16,
+                "y0": 2,
+                "x1": 20,
+                "y1": 6
+              },
+              {
+                "id": "E",
+                "layer": "M1",
+                "x0": 3,
+                "y0": 6,
+                "x1": 9,
+                "y1": 8
+              },
+              {
+                "id": "F",
+                "layer": "M1",
+                "x0": 10,
+                "y0": 7,
+                "x1": 13,
+                "y1": 11
+              },
+              {
+                "id": "G",
+                "layer": "M1",
+                "x0": 21,
+                "y0": 1,
+                "x1": 25,
+                "y1": 3
+              },
+              {
+                "id": "H",
+                "layer": "M1",
+                "x0": 26,
+                "y0": 2,
+                "x1": 29,
+                "y1": 9
+              },
+              {
+                "id": "P",
+                "layer": "M2",
+                "x0": 2,
+                "y0": 10,
+                "x1": 8,
+                "y1": 13
+              },
+              {
+                "id": "Q",
+                "layer": "M2",
+                "x0": 9,
+                "y0": 12,
+                "x1": 14,
+                "y1": 15
+              },
+              {
+                "id": "R",
+                "layer": "M2",
+                "x0": 17,
+                "y0": 9,
+                "x1": 22,
+                "y1": 12
+              },
+              {
+                "id": "S",
+                "layer": "M2",
+                "x0": 24,
+                "y0": 10,
+                "x1": 28,
+                "y1": 14
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              },
+              {
+                "id": "S.M2",
+                "type": "space",
+                "layer": "M2",
+                "limit": 3
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 1,
+            "limit": 2
+          },
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "C",
+              "D"
+            ],
+            "value": 1,
+            "limit": 2
+          },
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "D",
+              "G"
+            ],
+            "value": 1,
+            "limit": 2
+          },
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "E",
+              "F"
+            ],
+            "value": 1,
+            "limit": 2
+          },
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "G",
+              "H"
+            ],
+            "value": 1,
+            "limit": 2
+          },
+          {
+            "rule_id": "S.M2",
+            "type": "space",
+            "layer": "M2",
+            "shapes": [
+              "P",
+              "Q"
+            ],
+            "value": 1,
+            "limit": 3
+          },
+          {
+            "rule_id": "S.M2",
+            "type": "space",
+            "layer": "M2",
+            "shapes": [
+              "R",
+              "S"
+            ],
+            "value": 2,
+            "limit": 3
+          }
+        ]
+      },
+      {
+        "name": "check_spacing rejects zero width",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "Z",
+                "layer": "M1",
+                "x0": 3,
+                "y0": 1,
+                "x1": 3,
+                "y1": 4
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": null,
+        "raises": true
+      },
+      {
+        "name": "check_spacing rejects reversed x",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "R",
+                "layer": "M1",
+                "x0": 6,
+                "y0": 1,
+                "x1": 4,
+                "y1": 3
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": null,
+        "raises": true
+      },
+      {
+        "name": "check_spacing rejects fractional coordinate",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "F",
+                "layer": "M1",
+                "x0": 1,
+                "y0": 1,
+                "x1": 2.5,
+                "y1": 3
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": null,
+        "raises": true
+      },
+      {
+        "name": "check_spacing rejects missing layer",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "G",
+                "x0": 0,
+                "y0": 0,
+                "x1": 2,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": null,
+        "raises": true
+      },
+      {
+        "name": "check_spacing rejects duplicate id",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": null,
+        "raises": true
+      },
+      {
+        "name": "check_spacing rejects negative limit",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              },
+              {
+                "id": "C",
+                "layer": "M1",
+                "x0": 10,
+                "y0": 0,
+                "x1": 13,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": -1
+              }
+            ]
+          }
+        },
+        "expect": null,
+        "raises": true
+      },
+      {
+        "name": "check_spacing rejects fractional limit",
+        "fn": "check_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              },
+              {
+                "id": "C",
+                "layer": "M1",
+                "x0": 10,
+                "y0": 0,
+                "x1": 13,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 1.5
+              }
+            ]
+          }
+        },
+        "expect": null,
+        "raises": true
+      },
+      {
+        "name": "trace_spacing · Hand example: A, B, C (optional)",
+        "fn": "trace_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              },
+              {
+                "id": "C",
+                "layer": "M1",
+                "x0": 10,
+                "y0": 0,
+                "x1": 13,
+                "y1": 2
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule": "S.M1",
+            "a": "A",
+            "b": "B",
+            "verdict": "violation",
+            "gap": 1
+          },
+          {
+            "rule": "S.M1",
+            "a": "A",
+            "b": "C",
+            "verdict": "allowed",
+            "gap": 6
+          },
+          {
+            "rule": "S.M1",
+            "a": "B",
+            "b": "C",
+            "verdict": "allowed",
+            "gap": 2
+          }
+        ],
+        "optional": true
+      },
+      {
+        "name": "trace_spacing · A row plus a shape above it (optional)",
+        "fn": "trace_spacing",
+        "args": {
+          "layout": {
+            "shapes": [
+              {
+                "id": "A",
+                "layer": "M1",
+                "x0": 0,
+                "y0": 0,
+                "x1": 4,
+                "y1": 2
+              },
+              {
+                "id": "B",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 0,
+                "x1": 8,
+                "y1": 2
+              },
+              {
+                "id": "C",
+                "layer": "M1",
+                "x0": 10,
+                "y0": 0,
+                "x1": 13,
+                "y1": 2
+              },
+              {
+                "id": "E",
+                "layer": "M1",
+                "x0": 5,
+                "y0": 3,
+                "x1": 9,
+                "y1": 5
+              }
+            ],
+            "deck": [
+              {
+                "id": "S.M1",
+                "type": "space",
+                "layer": "M1",
+                "limit": 2
+              }
+            ]
+          }
+        },
+        "expect": [
+          {
+            "rule": "S.M1",
+            "a": "A",
+            "b": "B",
+            "verdict": "violation",
+            "gap": 1
+          },
+          {
+            "rule": "S.M1",
+            "a": "A",
+            "b": "C",
+            "verdict": "allowed",
+            "gap": 6
+          },
+          {
+            "rule": "S.M1",
+            "a": "A",
+            "b": "E",
+            "verdict": "skip",
+            "gap": null
+          },
+          {
+            "rule": "S.M1",
+            "a": "B",
+            "b": "C",
+            "verdict": "allowed",
+            "gap": 2
+          },
+          {
+            "rule": "S.M1",
+            "a": "B",
+            "b": "E",
+            "verdict": "skip",
+            "gap": null
+          },
+          {
+            "rule": "S.M1",
+            "a": "C",
+            "b": "E",
+            "verdict": "skip",
+            "gap": null
+          }
+        ],
+        "optional": true
+      }
+    ]
+  },
+  "viz": {
+    "hand": {
+      "shapes": [
+        {
+          "id": "A",
+          "layer": "M1",
+          "x0": 0,
+          "y0": 0,
+          "x1": 4,
+          "y1": 2
+        },
+        {
+          "id": "B",
+          "layer": "M1",
+          "x0": 5,
+          "y0": 0,
+          "x1": 8,
+          "y1": 2
+        },
+        {
+          "id": "C",
+          "layer": "M1",
+          "x0": 10,
+          "y0": 0,
+          "x1": 13,
+          "y1": 2
+        }
+      ],
+      "deck": [
+        {
+          "id": "S.M1",
+          "type": "space",
+          "layer": "M1",
+          "limit": 2
+        }
+      ]
+    },
+    "tiny": {
+      "shapes": [
+        {
+          "id": "A",
+          "layer": "M1",
+          "x0": 2,
+          "y0": 2,
+          "x1": 10,
+          "y1": 6
+        },
+        {
+          "id": "B",
+          "layer": "M1",
+          "x0": 11,
+          "y0": 2,
+          "x1": 15,
+          "y1": 5
+        },
+        {
+          "id": "D",
+          "layer": "M1",
+          "x0": 18,
+          "y0": 2,
+          "x1": 19,
+          "y1": 8
+        },
+        {
+          "id": "C",
+          "layer": "M2",
+          "x0": 4,
+          "y0": 8,
+          "x1": 14,
+          "y1": 12
+        },
+        {
+          "id": "V",
+          "layer": "VIA",
+          "x0": 5,
+          "y0": 3,
+          "x1": 7,
+          "y1": 5
+        }
+      ],
+      "deck": [
+        {
+          "id": "W.M1",
+          "type": "width",
+          "layer": "M1",
+          "limit": 3
+        },
+        {
+          "id": "W.M2",
+          "type": "width",
+          "layer": "M2",
+          "limit": 3
+        },
+        {
+          "id": "W.VIA",
+          "type": "width",
+          "layer": "VIA",
+          "limit": 2
+        },
+        {
+          "id": "S.M1",
+          "type": "space",
+          "layer": "M1",
+          "limit": 2
+        },
+        {
+          "id": "S.M2",
+          "type": "space",
+          "layer": "M2",
+          "limit": 2
+        },
+        {
+          "id": "E.VIA_M1",
+          "type": "enclosure",
+          "inner": "VIA",
+          "outer": "M1",
+          "limit": 1
+        },
+        {
+          "id": "E.VIA_M2",
+          "type": "enclosure",
+          "inner": "VIA",
+          "outer": "M2",
+          "limit": 1
+        },
+        {
+          "id": "B.VIA_M1_not_M2",
+          "type": "boolean",
+          "mode": "and_not",
+          "inner": "VIA",
+          "must": "M1",
+          "must_not": "M2"
+        }
+      ]
+    },
+    "mix": {
+      "shapes": [
+        {
+          "id": "A",
+          "layer": "M1",
+          "x0": 0,
+          "y0": 0,
+          "x1": 4,
+          "y1": 2
+        },
+        {
+          "id": "B",
+          "layer": "M1",
+          "x0": 5,
+          "y0": 0,
+          "x1": 8,
+          "y1": 2
+        },
+        {
+          "id": "C",
+          "layer": "M1",
+          "x0": 10,
+          "y0": 0,
+          "x1": 13,
+          "y1": 2
+        },
+        {
+          "id": "E",
+          "layer": "M1",
+          "x0": 5,
+          "y0": 3,
+          "x1": 9,
+          "y1": 5
+        }
+      ],
+      "deck": [
+        {
+          "id": "S.M1",
+          "type": "space",
+          "layer": "M1",
+          "limit": 2
+        }
+      ]
+    },
+    "transfer": {
+      "shapes": [
+        {
+          "id": "P",
+          "layer": "M2",
+          "x0": 0,
+          "y0": 0,
+          "x1": 3,
+          "y1": 3
+        },
+        {
+          "id": "Q",
+          "layer": "M2",
+          "x0": 5,
+          "y0": 1,
+          "x1": 7,
+          "y1": 4
+        },
+        {
+          "id": "U",
+          "layer": "M1",
+          "x0": 8,
+          "y0": 4,
+          "x1": 10,
+          "y1": 6
+        },
+        {
+          "id": "R",
+          "layer": "M2",
+          "x0": 9,
+          "y0": 0,
+          "x1": 12,
+          "y1": 2
+        },
+        {
+          "id": "T",
+          "layer": "M2",
+          "x0": 4,
+          "y0": 5,
+          "x1": 8,
+          "y1": 7
+        }
+      ],
+      "deck": [
+        {
+          "id": "S.M2",
+          "type": "space",
+          "layer": "M2",
+          "limit": 3
+        },
+        {
+          "id": "S.M1",
+          "type": "space",
+          "layer": "M1",
+          "limit": 2
+        }
+      ]
+    }
+  },
+  "runner": "import json, types\nfrom pathlib import Path\nimport grader\n\n# Scenes whose records are drawn under the editor (same ids as the page's fixtures; shapes are copied in here).\nVIZ = json.loads(Path('fixtures/viz.json').read_text())\n\ndef _viz(mod):\n    out = {}\n    for sid, layout in VIZ.items():\n        try:\n            recs = mod.check_spacing(json.loads(json.dumps(layout)))\n            out[sid] = {'violations': grader.plain(recs)[:200] if isinstance(recs, (list, tuple)) else None}\n        except NotImplementedError:\n            out[sid] = {'error': 'not implemented yet'}\n        except Exception as e:\n            out[sid] = {'error': f'{type(e).__name__}: {e}'}\n    return out\n\ndef execute(source, mode):\n    mod = types.ModuleType('__main__' if mode == 'run' else 'student_solution')\n    mod.__file__ = 'spacing_starter.py'\n    try:\n        exec(compile(source, 'spacing_starter.py', 'exec'), mod.__dict__)\n    except SystemExit as e:\n        if mode != 'run' or e.code not in (None, 0):\n            raise\n    if mode == 'run':\n        return json.dumps({'kind': 'run'})\n    data = json.loads(Path('fixtures/cases.json').read_text())\n    rows = []\n    for case in data['cases']:\n        passed, info = grader.run_case(mod, case, data)\n        status = 'pass' if passed else 'incomplete' if info == 'not implemented yet' else 'fail'\n        rows.append({'name': case['name'], 'status': status, 'detail': info})\n    return json.dumps({'kind': 'tests', 'rows': rows, 'viz': _viz(mod)})\n",
+  "sample": "# The hand example, worked pair by pair (not the exercise: just plain arithmetic to compare with).\nA = {\"id\": \"A\", \"layer\": \"M1\", \"x0\": 0, \"y0\": 0, \"x1\": 4, \"y1\": 2}\nB = {\"id\": \"B\", \"layer\": \"M1\", \"x0\": 5, \"y0\": 0, \"x1\": 8, \"y1\": 2}\nC = {\"id\": \"C\", \"layer\": \"M1\", \"x0\": 10, \"y0\": 0, \"x1\": 13, \"y1\": 2}\nlimit = 2\nfor a, b in [(A, B), (A, C), (B, C)]:\n    y_ok = a[\"y0\"] < b[\"y1\"] and b[\"y0\"] < a[\"y1\"]\n    gap = b[\"x0\"] - a[\"x1\"]  # b is to the right of a in every pair here\n    print(a[\"id\"], b[\"id\"], \"y overlap:\", y_ok, \"gap:\", gap, \"violation\" if gap < limit else \"allowed\")\n"
+}

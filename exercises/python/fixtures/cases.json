@@ -1,0 +1,1708 @@
+{
+ "cases": [
+  {
+   "name": "y_overlap · Hand example: A, B, C A–B",
+   "fn": "y_overlap",
+   "args": {
+    "a": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    "b": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    }
+   },
+   "expect": true
+  },
+  {
+   "name": "y_overlap · y intervals only touch A–B",
+   "fn": "y_overlap",
+   "args": {
+    "a": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    "b": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 2,
+     "x1": 8,
+     "y1": 4
+    }
+   },
+   "expect": false
+  },
+  {
+   "name": "y_overlap · Stacked (vertical spacing only) A–B",
+   "fn": "y_overlap",
+   "args": {
+    "a": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    "b": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 1,
+     "y0": 3,
+     "x1": 5,
+     "y1": 5
+    }
+   },
+   "expect": false
+  },
+  {
+   "name": "y_overlap · Diagonal neighbours A–B",
+   "fn": "y_overlap",
+   "args": {
+    "a": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    "b": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 3,
+     "x1": 8,
+     "y1": 5
+    }
+   },
+   "expect": false
+  },
+  {
+   "name": "y_overlap · Area overlap A–B",
+   "fn": "y_overlap",
+   "args": {
+    "a": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 5,
+     "y1": 2
+    },
+    "b": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 3,
+     "y0": 1,
+     "x1": 8,
+     "y1": 3
+    }
+   },
+   "expect": true
+  },
+  {
+   "name": "y_overlap · A row plus a shape above it B–E",
+   "fn": "y_overlap",
+   "args": {
+    "a": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    },
+    "b": {
+     "id": "E",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 3,
+     "x1": 9,
+     "y1": 5
+    }
+   },
+   "expect": false
+  },
+  {
+   "name": "horiz_gap · Hand example: A, B, C A–B",
+   "fn": "horiz_gap",
+   "args": {
+    "a": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    "b": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    }
+   },
+   "expect": 1
+  },
+  {
+   "name": "horiz_gap · Hand example: A, B, C B–A",
+   "fn": "horiz_gap",
+   "args": {
+    "a": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    },
+    "b": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    }
+   },
+   "expect": 1
+  },
+  {
+   "name": "horiz_gap · Hand example: A, B, C A–C",
+   "fn": "horiz_gap",
+   "args": {
+    "a": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    "b": {
+     "id": "C",
+     "layer": "M1",
+     "x0": 10,
+     "y0": 0,
+     "x1": 13,
+     "y1": 2
+    }
+   },
+   "expect": 6
+  },
+  {
+   "name": "horiz_gap · Touching sides (gap 0) A–B",
+   "fn": "horiz_gap",
+   "args": {
+    "a": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    "b": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 4,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    }
+   },
+   "expect": 0
+  },
+  {
+   "name": "horiz_gap · Area overlap A–B",
+   "fn": "horiz_gap",
+   "args": {
+    "a": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 5,
+     "y1": 2
+    },
+    "b": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 3,
+     "y0": 1,
+     "x1": 8,
+     "y1": 3
+    }
+   },
+   "expect": 0
+  },
+  {
+   "name": "horiz_gap · Gap exactly equal to the limit A–B",
+   "fn": "horiz_gap",
+   "args": {
+    "a": {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    "b": {
+     "id": "B",
+     "layer": "M1",
+     "x0": 6,
+     "y0": 0,
+     "x1": 9,
+     "y1": 2
+    }
+   },
+   "expect": 2
+  },
+  {
+   "name": "check_spacing · Hand example: A, B, C",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      },
+      {
+       "id": "C",
+       "layer": "M1",
+       "x0": 10,
+       "y0": 0,
+       "x1": 13,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "A",
+      "B"
+     ],
+     "value": 1,
+     "limit": 2
+    }
+   ]
+  },
+  {
+   "name": "check_spacing · Source example tiny_drc",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 11,
+       "y0": 2,
+       "x1": 15,
+       "y1": 5
+      },
+      {
+       "id": "D",
+       "layer": "M1",
+       "x0": 18,
+       "y0": 2,
+       "x1": 19,
+       "y1": 8
+      },
+      {
+       "id": "C",
+       "layer": "M2",
+       "x0": 4,
+       "y0": 8,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "V",
+       "layer": "VIA",
+       "x0": 5,
+       "y0": 3,
+       "x1": 7,
+       "y1": 5
+      }
+     ],
+     "deck": [
+      {
+       "id": "W.M1",
+       "type": "width",
+       "layer": "M1",
+       "limit": 3
+      },
+      {
+       "id": "W.M2",
+       "type": "width",
+       "layer": "M2",
+       "limit": 3
+      },
+      {
+       "id": "W.VIA",
+       "type": "width",
+       "layer": "VIA",
+       "limit": 2
+      },
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      },
+      {
+       "id": "S.M2",
+       "type": "space",
+       "layer": "M2",
+       "limit": 2
+      },
+      {
+       "id": "E.VIA_M1",
+       "type": "enclosure",
+       "inner": "VIA",
+       "outer": "M1",
+       "limit": 1
+      },
+      {
+       "id": "E.VIA_M2",
+       "type": "enclosure",
+       "inner": "VIA",
+       "outer": "M2",
+       "limit": 1
+      },
+      {
+       "id": "B.VIA_M1_not_M2",
+       "type": "boolean",
+       "mode": "and_not",
+       "inner": "VIA",
+       "must": "M1",
+       "must_not": "M2"
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "A",
+      "B"
+     ],
+     "value": 1,
+     "limit": 2
+    }
+   ]
+  },
+  {
+   "name": "check_spacing · A row plus a shape above it",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      },
+      {
+       "id": "C",
+       "layer": "M1",
+       "x0": 10,
+       "y0": 0,
+       "x1": 13,
+       "y1": 2
+      },
+      {
+       "id": "E",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 3,
+       "x1": 9,
+       "y1": 5
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "A",
+      "B"
+     ],
+     "value": 1,
+     "limit": 2
+    }
+   ]
+  },
+  {
+   "name": "check_spacing · Gap exactly equal to the limit",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 6,
+       "y0": 0,
+       "x1": 9,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": []
+  },
+  {
+   "name": "check_spacing · Same example, input order reversed",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "C",
+       "layer": "M1",
+       "x0": 10,
+       "y0": 0,
+       "x1": 13,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      },
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "A",
+      "B"
+     ],
+     "value": 1,
+     "limit": 2
+    }
+   ]
+  },
+  {
+   "name": "check_spacing · Stacked (vertical spacing only)",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 1,
+       "y0": 3,
+       "x1": 5,
+       "y1": 5
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": []
+  },
+  {
+   "name": "check_spacing · y intervals only touch",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 2,
+       "x1": 8,
+       "y1": 4
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": []
+  },
+  {
+   "name": "check_spacing · Diagonal neighbours",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 3,
+       "x1": 8,
+       "y1": 5
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": []
+  },
+  {
+   "name": "check_spacing · Touching sides (gap 0)",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 4,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "A",
+      "B"
+     ],
+     "value": 0,
+     "limit": 2
+    }
+   ]
+  },
+  {
+   "name": "check_spacing · Area overlap",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 5,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 3,
+       "y0": 1,
+       "x1": 8,
+       "y1": 3
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "A",
+      "B"
+     ],
+     "value": 0,
+     "limit": 2
+    }
+   ]
+  },
+  {
+   "name": "check_spacing · Area overlap, limit 0",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 5,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 3,
+       "y0": 1,
+       "x1": 8,
+       "y1": 3
+      }
+     ],
+     "deck": [
+      {
+       "id": "S0.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 0
+      }
+     ]
+    }
+   },
+   "expect": []
+  },
+  {
+   "name": "check_spacing · Near neighbours on different layers",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M2",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      },
+      {
+       "id": "S.M2",
+       "type": "space",
+       "layer": "M2",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": []
+  },
+  {
+   "name": "check_spacing · One shape on the layer",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M2",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": []
+  },
+  {
+   "name": "check_spacing · No shapes on the rule's layer",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "B",
+       "layer": "M2",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": []
+  },
+  {
+   "name": "check_spacing · Two rules on one layer",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      },
+      {
+       "id": "C",
+       "layer": "M1",
+       "x0": 10,
+       "y0": 0,
+       "x1": 13,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      },
+      {
+       "id": "S2.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 3
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "A",
+      "B"
+     ],
+     "value": 1,
+     "limit": 2
+    },
+    {
+     "rule_id": "S2.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "A",
+      "B"
+     ],
+     "value": 1,
+     "limit": 3
+    },
+    {
+     "rule_id": "S2.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "B",
+      "C"
+     ],
+     "value": 2,
+     "limit": 3
+    }
+   ]
+  },
+  {
+   "name": "check_spacing · A fresh example (transfer)",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "P",
+       "layer": "M2",
+       "x0": 0,
+       "y0": 0,
+       "x1": 3,
+       "y1": 3
+      },
+      {
+       "id": "Q",
+       "layer": "M2",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 4
+      },
+      {
+       "id": "U",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "R",
+       "layer": "M2",
+       "x0": 9,
+       "y0": 0,
+       "x1": 12,
+       "y1": 2
+      },
+      {
+       "id": "T",
+       "layer": "M2",
+       "x0": 4,
+       "y0": 5,
+       "x1": 8,
+       "y1": 7
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M2",
+       "type": "space",
+       "layer": "M2",
+       "limit": 3
+      },
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule_id": "S.M2",
+     "type": "space",
+     "layer": "M2",
+     "shapes": [
+      "P",
+      "Q"
+     ],
+     "value": 2,
+     "limit": 3
+    },
+    {
+     "rule_id": "S.M2",
+     "type": "space",
+     "layer": "M2",
+     "shapes": [
+      "Q",
+      "R"
+     ],
+     "value": 2,
+     "limit": 3
+    }
+   ]
+  },
+  {
+   "name": "check_spacing · A larger example: two layers, two rules",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 1,
+       "y0": 1,
+       "x1": 6,
+       "y1": 4
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 7,
+       "y0": 2,
+       "x1": 10,
+       "y1": 5
+      },
+      {
+       "id": "C",
+       "layer": "M1",
+       "x0": 12,
+       "y0": 1,
+       "x1": 15,
+       "y1": 3
+      },
+      {
+       "id": "D",
+       "layer": "M1",
+       "x0": 16,
+       "y0": 2,
+       "x1": 20,
+       "y1": 6
+      },
+      {
+       "id": "E",
+       "layer": "M1",
+       "x0": 3,
+       "y0": 6,
+       "x1": 9,
+       "y1": 8
+      },
+      {
+       "id": "F",
+       "layer": "M1",
+       "x0": 10,
+       "y0": 7,
+       "x1": 13,
+       "y1": 11
+      },
+      {
+       "id": "G",
+       "layer": "M1",
+       "x0": 21,
+       "y0": 1,
+       "x1": 25,
+       "y1": 3
+      },
+      {
+       "id": "H",
+       "layer": "M1",
+       "x0": 26,
+       "y0": 2,
+       "x1": 29,
+       "y1": 9
+      },
+      {
+       "id": "P",
+       "layer": "M2",
+       "x0": 2,
+       "y0": 10,
+       "x1": 8,
+       "y1": 13
+      },
+      {
+       "id": "Q",
+       "layer": "M2",
+       "x0": 9,
+       "y0": 12,
+       "x1": 14,
+       "y1": 15
+      },
+      {
+       "id": "R",
+       "layer": "M2",
+       "x0": 17,
+       "y0": 9,
+       "x1": 22,
+       "y1": 12
+      },
+      {
+       "id": "S",
+       "layer": "M2",
+       "x0": 24,
+       "y0": 10,
+       "x1": 28,
+       "y1": 14
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      },
+      {
+       "id": "S.M2",
+       "type": "space",
+       "layer": "M2",
+       "limit": 3
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "A",
+      "B"
+     ],
+     "value": 1,
+     "limit": 2
+    },
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "C",
+      "D"
+     ],
+     "value": 1,
+     "limit": 2
+    },
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "D",
+      "G"
+     ],
+     "value": 1,
+     "limit": 2
+    },
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "E",
+      "F"
+     ],
+     "value": 1,
+     "limit": 2
+    },
+    {
+     "rule_id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "shapes": [
+      "G",
+      "H"
+     ],
+     "value": 1,
+     "limit": 2
+    },
+    {
+     "rule_id": "S.M2",
+     "type": "space",
+     "layer": "M2",
+     "shapes": [
+      "P",
+      "Q"
+     ],
+     "value": 1,
+     "limit": 3
+    },
+    {
+     "rule_id": "S.M2",
+     "type": "space",
+     "layer": "M2",
+     "shapes": [
+      "R",
+      "S"
+     ],
+     "value": 2,
+     "limit": 3
+    }
+   ]
+  },
+  {
+   "name": "check_spacing rejects zero width",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "Z",
+       "layer": "M1",
+       "x0": 3,
+       "y0": 1,
+       "x1": 3,
+       "y1": 4
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": null,
+   "raises": true
+  },
+  {
+   "name": "check_spacing rejects reversed x",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "R",
+       "layer": "M1",
+       "x0": 6,
+       "y0": 1,
+       "x1": 4,
+       "y1": 3
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": null,
+   "raises": true
+  },
+  {
+   "name": "check_spacing rejects fractional coordinate",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "F",
+       "layer": "M1",
+       "x0": 1,
+       "y0": 1,
+       "x1": 2.5,
+       "y1": 3
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": null,
+   "raises": true
+  },
+  {
+   "name": "check_spacing rejects missing layer",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "G",
+       "x0": 0,
+       "y0": 0,
+       "x1": 2,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": null,
+   "raises": true
+  },
+  {
+   "name": "check_spacing rejects duplicate id",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": null,
+   "raises": true
+  },
+  {
+   "name": "check_spacing rejects negative limit",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      },
+      {
+       "id": "C",
+       "layer": "M1",
+       "x0": 10,
+       "y0": 0,
+       "x1": 13,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": -1
+      }
+     ]
+    }
+   },
+   "expect": null,
+   "raises": true
+  },
+  {
+   "name": "check_spacing rejects fractional limit",
+   "fn": "check_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      },
+      {
+       "id": "C",
+       "layer": "M1",
+       "x0": 10,
+       "y0": 0,
+       "x1": 13,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 1.5
+      }
+     ]
+    }
+   },
+   "expect": null,
+   "raises": true
+  },
+  {
+   "name": "trace_spacing · Hand example: A, B, C (optional)",
+   "fn": "trace_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      },
+      {
+       "id": "C",
+       "layer": "M1",
+       "x0": 10,
+       "y0": 0,
+       "x1": 13,
+       "y1": 2
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule": "S.M1",
+     "a": "A",
+     "b": "B",
+     "verdict": "violation",
+     "gap": 1
+    },
+    {
+     "rule": "S.M1",
+     "a": "A",
+     "b": "C",
+     "verdict": "allowed",
+     "gap": 6
+    },
+    {
+     "rule": "S.M1",
+     "a": "B",
+     "b": "C",
+     "verdict": "allowed",
+     "gap": 2
+    }
+   ],
+   "optional": true
+  },
+  {
+   "name": "trace_spacing · A row plus a shape above it (optional)",
+   "fn": "trace_spacing",
+   "args": {
+    "layout": {
+     "shapes": [
+      {
+       "id": "A",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 0,
+       "x1": 4,
+       "y1": 2
+      },
+      {
+       "id": "B",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 0,
+       "x1": 8,
+       "y1": 2
+      },
+      {
+       "id": "C",
+       "layer": "M1",
+       "x0": 10,
+       "y0": 0,
+       "x1": 13,
+       "y1": 2
+      },
+      {
+       "id": "E",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 3,
+       "x1": 9,
+       "y1": 5
+      }
+     ],
+     "deck": [
+      {
+       "id": "S.M1",
+       "type": "space",
+       "layer": "M1",
+       "limit": 2
+      }
+     ]
+    }
+   },
+   "expect": [
+    {
+     "rule": "S.M1",
+     "a": "A",
+     "b": "B",
+     "verdict": "violation",
+     "gap": 1
+    },
+    {
+     "rule": "S.M1",
+     "a": "A",
+     "b": "C",
+     "verdict": "allowed",
+     "gap": 6
+    },
+    {
+     "rule": "S.M1",
+     "a": "A",
+     "b": "E",
+     "verdict": "skip",
+     "gap": null
+    },
+    {
+     "rule": "S.M1",
+     "a": "B",
+     "b": "C",
+     "verdict": "allowed",
+     "gap": 2
+    },
+    {
+     "rule": "S.M1",
+     "a": "B",
+     "b": "E",
+     "verdict": "skip",
+     "gap": null
+    },
+    {
+     "rule": "S.M1",
+     "a": "C",
+     "b": "E",
+     "verdict": "skip",
+     "gap": null
+    }
+   ],
+   "optional": true
+  }
+ ]
+}

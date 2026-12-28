@@ -1,0 +1,1288 @@
+{
+ "version": 1,
+ "model": "drc04-spacing/1",
+ "units": "DBU, integer, +y upwards (world coordinates)",
+ "source": {
+  "repo": "yongfu-li/eda-learning",
+  "commit": "003bcd49e3794e6cfd2680181cdbd347d673ad07",
+  "file": "courses/learn_drc/common/tiny_drc.json",
+  "licence": "CC BY 4.0",
+  "note": "only the two space rules are checked here; width, enclosure and boolean rules are shown as context"
+ },
+ "scenes": {
+  "hand": {
+   "title": {
+    "zh": "手算例子：A、B、C",
+    "en": "Hand example: A, B, C"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 14,
+    "y1": 5
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    },
+    {
+     "id": "C",
+     "layer": "M1",
+     "x0": 10,
+     "y0": 0,
+     "x1": 13,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "tiny": {
+   "title": {
+    "zh": "源课程例子 tiny_drc",
+    "en": "Source example tiny_drc"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 24,
+    "y1": 16
+   },
+   "layers": [
+    "M1",
+    "M2",
+    "VIA"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 2,
+     "y0": 2,
+     "x1": 10,
+     "y1": 6
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 11,
+     "y0": 2,
+     "x1": 15,
+     "y1": 5
+    },
+    {
+     "id": "D",
+     "layer": "M1",
+     "x0": 18,
+     "y0": 2,
+     "x1": 19,
+     "y1": 8
+    },
+    {
+     "id": "C",
+     "layer": "M2",
+     "x0": 4,
+     "y0": 8,
+     "x1": 14,
+     "y1": 12
+    },
+    {
+     "id": "V",
+     "layer": "VIA",
+     "x0": 5,
+     "y0": 3,
+     "x1": 7,
+     "y1": 5
+    }
+   ],
+   "deck": [
+    {
+     "id": "W.M1",
+     "type": "width",
+     "layer": "M1",
+     "limit": 3
+    },
+    {
+     "id": "W.M2",
+     "type": "width",
+     "layer": "M2",
+     "limit": 3
+    },
+    {
+     "id": "W.VIA",
+     "type": "width",
+     "layer": "VIA",
+     "limit": 2
+    },
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    },
+    {
+     "id": "S.M2",
+     "type": "space",
+     "layer": "M2",
+     "limit": 2
+    },
+    {
+     "id": "E.VIA_M1",
+     "type": "enclosure",
+     "inner": "VIA",
+     "outer": "M1",
+     "limit": 1
+    },
+    {
+     "id": "E.VIA_M2",
+     "type": "enclosure",
+     "inner": "VIA",
+     "outer": "M2",
+     "limit": 1
+    },
+    {
+     "id": "B.VIA_M1_not_M2",
+     "type": "boolean",
+     "mode": "and_not",
+     "inner": "VIA",
+     "must": "M1",
+     "must_not": "M2"
+    }
+   ],
+   "source": true
+  },
+  "mix": {
+   "title": {
+    "zh": "一行加一个上方的形状",
+    "en": "A row plus a shape above it"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 14,
+    "y1": 7
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    },
+    {
+     "id": "C",
+     "layer": "M1",
+     "x0": 10,
+     "y0": 0,
+     "x1": 13,
+     "y1": 2
+    },
+    {
+     "id": "E",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 3,
+     "x1": 9,
+     "y1": 5
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "equal": {
+   "title": {
+    "zh": "间距正好等于限值",
+    "en": "Gap exactly equal to the limit"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 10,
+    "y1": 6
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 6,
+     "y0": 0,
+     "x1": 9,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "reversed": {
+   "title": {
+    "zh": "同一例子，输入顺序反过来",
+    "en": "Same example, input order reversed"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 14,
+    "y1": 5
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "C",
+     "layer": "M1",
+     "x0": 10,
+     "y0": 0,
+     "x1": 13,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    },
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "vertical": {
+   "title": {
+    "zh": "上下相邻（只有竖直间距）",
+    "en": "Stacked (vertical spacing only)"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 10,
+    "y1": 6
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 1,
+     "y0": 3,
+     "x1": 5,
+     "y1": 5
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "ytouch": {
+   "title": {
+    "zh": "y 区间只在边界相接",
+    "en": "y intervals only touch"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 10,
+    "y1": 6
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 2,
+     "x1": 8,
+     "y1": 4
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "diagonal": {
+   "title": {
+    "zh": "斜对角相邻",
+    "en": "Diagonal neighbours"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 10,
+    "y1": 6
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 3,
+     "x1": 8,
+     "y1": 5
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "xtouch": {
+   "title": {
+    "zh": "左右贴在一起（间距 0）",
+    "en": "Touching sides (gap 0)"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 10,
+    "y1": 6
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 4,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "overlap": {
+   "title": {
+    "zh": "面积重叠",
+    "en": "Area overlap"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 10,
+    "y1": 6
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 5,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 3,
+     "y0": 1,
+     "x1": 8,
+     "y1": 3
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "overlap0": {
+   "title": {
+    "zh": "面积重叠，限值为 0",
+    "en": "Area overlap, limit 0"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 10,
+    "y1": 6
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 5,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 3,
+     "y0": 1,
+     "x1": 8,
+     "y1": 3
+    }
+   ],
+   "deck": [
+    {
+     "id": "S0.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 0
+    }
+   ]
+  },
+  "layers": {
+   "title": {
+    "zh": "不同层上的近邻",
+    "en": "Near neighbours on different layers"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 10,
+    "y1": 6
+   },
+   "layers": [
+    "M1",
+    "M2"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M2",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    },
+    {
+     "id": "S.M2",
+     "type": "space",
+     "layer": "M2",
+     "limit": 2
+    }
+   ]
+  },
+  "single": {
+   "title": {
+    "zh": "一层只有一个形状",
+    "en": "One shape on the layer"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 10,
+    "y1": 6
+   },
+   "layers": [
+    "M1",
+    "M2"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M2",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "emptyL": {
+   "title": {
+    "zh": "规则所在层没有形状",
+    "en": "No shapes on the rule's layer"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 10,
+    "y1": 6
+   },
+   "layers": [
+    "M1",
+    "M2"
+   ],
+   "shapes": [
+    {
+     "id": "B",
+     "layer": "M2",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "multi": {
+   "title": {
+    "zh": "同一层的两条规则",
+    "en": "Two rules on one layer"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 14,
+    "y1": 5
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    },
+    {
+     "id": "C",
+     "layer": "M1",
+     "x0": 10,
+     "y0": 0,
+     "x1": 13,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    },
+    {
+     "id": "S2.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 3
+    }
+   ]
+  },
+  "repair": {
+   "title": {
+    "zh": "修复 A–B：只动几何",
+    "en": "Repair A–B: geometry only"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 14,
+    "y1": 5
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    },
+    {
+     "id": "C",
+     "layer": "M1",
+     "x0": 10,
+     "y0": 0,
+     "x1": 13,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ],
+   "repair": {
+    "fixed": [
+     "S.M1"
+    ],
+    "keepSize": true
+   }
+  },
+  "transfer": {
+   "title": {
+    "zh": "新例子（迁移）",
+    "en": "A fresh example (transfer)"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 14,
+    "y1": 9
+   },
+   "layers": [
+    "M1",
+    "M2"
+   ],
+   "shapes": [
+    {
+     "id": "P",
+     "layer": "M2",
+     "x0": 0,
+     "y0": 0,
+     "x1": 3,
+     "y1": 3
+    },
+    {
+     "id": "Q",
+     "layer": "M2",
+     "x0": 5,
+     "y0": 1,
+     "x1": 7,
+     "y1": 4
+    },
+    {
+     "id": "U",
+     "layer": "M1",
+     "x0": 8,
+     "y0": 4,
+     "x1": 10,
+     "y1": 6
+    },
+    {
+     "id": "R",
+     "layer": "M2",
+     "x0": 9,
+     "y0": 0,
+     "x1": 12,
+     "y1": 2
+    },
+    {
+     "id": "T",
+     "layer": "M2",
+     "x0": 4,
+     "y0": 5,
+     "x1": 8,
+     "y1": 7
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M2",
+     "type": "space",
+     "layer": "M2",
+     "limit": 3
+    },
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  },
+  "big": {
+   "title": {
+    "zh": "更大的例子：两层、两条规则",
+    "en": "A larger example: two layers, two rules"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 30,
+    "y1": 16
+   },
+   "layers": [
+    "M1",
+    "M2"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 1,
+     "y0": 1,
+     "x1": 6,
+     "y1": 4
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 7,
+     "y0": 2,
+     "x1": 10,
+     "y1": 5
+    },
+    {
+     "id": "C",
+     "layer": "M1",
+     "x0": 12,
+     "y0": 1,
+     "x1": 15,
+     "y1": 3
+    },
+    {
+     "id": "D",
+     "layer": "M1",
+     "x0": 16,
+     "y0": 2,
+     "x1": 20,
+     "y1": 6
+    },
+    {
+     "id": "E",
+     "layer": "M1",
+     "x0": 3,
+     "y0": 6,
+     "x1": 9,
+     "y1": 8
+    },
+    {
+     "id": "F",
+     "layer": "M1",
+     "x0": 10,
+     "y0": 7,
+     "x1": 13,
+     "y1": 11
+    },
+    {
+     "id": "G",
+     "layer": "M1",
+     "x0": 21,
+     "y0": 1,
+     "x1": 25,
+     "y1": 3
+    },
+    {
+     "id": "H",
+     "layer": "M1",
+     "x0": 26,
+     "y0": 2,
+     "x1": 29,
+     "y1": 9
+    },
+    {
+     "id": "P",
+     "layer": "M2",
+     "x0": 2,
+     "y0": 10,
+     "x1": 8,
+     "y1": 13
+    },
+    {
+     "id": "Q",
+     "layer": "M2",
+     "x0": 9,
+     "y0": 12,
+     "x1": 14,
+     "y1": 15
+    },
+    {
+     "id": "R",
+     "layer": "M2",
+     "x0": 17,
+     "y0": 9,
+     "x1": 22,
+     "y1": 12
+    },
+    {
+     "id": "S",
+     "layer": "M2",
+     "x0": 24,
+     "y0": 10,
+     "x1": 28,
+     "y1": 14
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    },
+    {
+     "id": "S.M2",
+     "type": "space",
+     "layer": "M2",
+     "limit": 3
+    }
+   ]
+  },
+  "play": {
+   "title": {
+    "zh": "实验台：手算例子",
+    "en": "Lab: the hand example"
+   },
+   "units": "DBU",
+   "chip": {
+    "x0": -1,
+    "y0": -2,
+    "x1": 14,
+    "y1": 5
+   },
+   "layers": [
+    "M1"
+   ],
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    },
+    {
+     "id": "C",
+     "layer": "M1",
+     "x0": 10,
+     "y0": 0,
+     "x1": 13,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ]
+  }
+ },
+ "malformed": [
+  {
+   "name": {
+    "zh": "宽度为 0",
+    "en": "zero width"
+   },
+   "shapes": [
+    {
+     "id": "Z",
+     "layer": "M1",
+     "x0": 3,
+     "y0": 1,
+     "x1": 3,
+     "y1": 4
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ],
+   "code": "zero-width"
+  },
+  {
+   "name": {
+    "zh": "左右颠倒",
+    "en": "reversed x"
+   },
+   "shapes": [
+    {
+     "id": "R",
+     "layer": "M1",
+     "x0": 6,
+     "y0": 1,
+     "x1": 4,
+     "y1": 3
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ],
+   "code": "reversed-x"
+  },
+  {
+   "name": {
+    "zh": "小数坐标",
+    "en": "fractional coordinate"
+   },
+   "shapes": [
+    {
+     "id": "F",
+     "layer": "M1",
+     "x0": 1,
+     "y0": 1,
+     "x1": 2.5,
+     "y1": 3
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ],
+   "code": "not-integer"
+  },
+  {
+   "name": {
+    "zh": "缺少层名",
+    "en": "missing layer"
+   },
+   "shapes": [
+    {
+     "id": "G",
+     "x0": 0,
+     "y0": 0,
+     "x1": 2,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ],
+   "code": "layer"
+  },
+  {
+   "name": {
+    "zh": "ID 重复",
+    "en": "duplicate id"
+   },
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 2
+    }
+   ],
+   "code": "dup-id"
+  },
+  {
+   "name": {
+    "zh": "限值为负",
+    "en": "negative limit"
+   },
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    },
+    {
+     "id": "C",
+     "layer": "M1",
+     "x0": 10,
+     "y0": 0,
+     "x1": 13,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": -1
+    }
+   ],
+   "code": "limit-negative"
+  },
+  {
+   "name": {
+    "zh": "限值是小数",
+    "en": "fractional limit"
+   },
+   "shapes": [
+    {
+     "id": "A",
+     "layer": "M1",
+     "x0": 0,
+     "y0": 0,
+     "x1": 4,
+     "y1": 2
+    },
+    {
+     "id": "B",
+     "layer": "M1",
+     "x0": 5,
+     "y0": 0,
+     "x1": 8,
+     "y1": 2
+    },
+    {
+     "id": "C",
+     "layer": "M1",
+     "x0": 10,
+     "y0": 0,
+     "x1": 13,
+     "y1": 2
+    }
+   ],
+   "deck": [
+    {
+     "id": "S.M1",
+     "type": "space",
+     "layer": "M1",
+     "limit": 1.5
+    }
+   ],
+   "code": "limit-not-integer"
+  }
+ ]
+}
