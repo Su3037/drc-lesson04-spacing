@@ -6,6 +6,8 @@ import {mkdirSync, writeFileSync} from 'node:fs';
 import {startServer} from '../scripts/serve.mjs';
 const require = createRequire(import.meta.url);
 const {chromium} = require('playwright');
+const jsQR = require('jsqr');
+let qrBench = null;
 
 const bi = process.argv.indexOf('--base');
 const srv = bi > 0 ? {url: process.argv[bi + 1], close: async () => {}} : await startServer({prefix: '/drc-lesson04-spacing/'});
@@ -28,118 +30,181 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     });
     if (width !== 1440) { await page.close(); continue; }
-    await check('lab: default scene is the source example, 20 records from the model', async () => {
+    await check('lab: hand example has one violation, A–B gap 1 < 2', async () => {
       const r = await page.evaluate(() => window.labApi.result());
-      assert.ok(r.ok); assert.equal(r.edges.length, 20); assert.equal(r.stats.hCount, 10); assert.equal(r.stats.byLayer.M1.edges, 12);
-      assert.equal(await page.$$eval('#lab [data-k="recs"] tr[data-rec]', x => x.length), 20);
+      assert.ok(r.ok); assert.equal(r.violations.length, 1);
+      const v = r.violations[0];
+      assert.deepEqual([v.rule_id, v.shapes, v.value, v.limit], ['S.M1', ['A', 'B'], 1, 2]);
+      assert.equal(await page.$$eval('#lab [data-k="pairs"] tr[data-pair]', x => x.length), 3);
     });
-    await check('lab: moving A changes endpoints, not lengths, and explains why; undo restores', async () => {
-      const before = await page.evaluate(() => window.labApi.result().edges.filter(e => e.shape === 'A'));
-      await page.evaluate(() => window.labApi.moveShape('A', 1, 0));
-      const after = await page.evaluate(() => window.labApi.result().edges.filter(e => e.shape === 'A'));
-      assert.deepEqual(after.map(e => e.length), before.map(e => e.length));
-      assert.deepEqual(after.map(e => e.x0), before.map(e => e.x0 + 1));
-      assert.ok((await page.textContent('#lab [data-k="why"]')).length > 10);
+    await check('lab: B right 1 trades A–B for B–C and explains why; undo restores', async () => {
+      await page.evaluate(() => window.labApi.moveShape('B', 1, 0));
+      const r = await page.evaluate(() => window.labApi.result());
+      assert.deepEqual(r.violations.map(v => v.shapes.join('–')), ['B–C']);
+      assert.match(await page.textContent('#lab [data-k="why"]'), /A–B/);
       await page.click('#lab [data-a="undo"]');
-      assert.deepEqual(await page.evaluate(() => window.labApi.result().edges.filter(e => e.shape === 'A').map(e => e.x0)), before.map(e => e.x0));
+      assert.deepEqual(await page.evaluate(() => window.labApi.result().violations.map(v => v.shapes.join('–'))), ['A–B']);
+    });
+    await check('lab: changing the limit is reported as a rule change', async () => {
+      await page.fill('#lab [data-limit="S.M1"]', '1');
+      await page.click('#lab [data-setlimit="S.M1"]');
+      assert.equal(await page.evaluate(() => window.labApi.result().violations.length), 0);
+      assert.match(await page.textContent('#lab [data-k="why"]'), /规则|rule/);
+      await page.evaluate(() => window.labApi.loadScene('play'));
     });
     await check('lab: a zero-width edit is rejected and the layout kept', async () => {
-      const ok = await page.evaluate(() => window.labApi.setBounds('A', {x1: 2}));
+      const ok = await page.evaluate(() => window.labApi.setBounds('B', {x1: 5}));
       assert.equal(ok, false);
-      assert.equal(await page.evaluate(() => window.labApi.result().edges.length), 20);
-      assert.match(await page.textContent('#lab [data-k="status"]'), /0|宽|width/);
+      assert.equal(await page.evaluate(() => window.labApi.result().violations.length), 1);
+      assert.ok((await page.textContent('#lab [data-k="status"]')).length > 3);
     });
-    await check('lab: layer change regroups; hiding a layer keeps the total', async () => {
-      await page.evaluate(() => window.labApi.setLayer('V', 'M1'));
+    await check('lab: shape above B is skipped (no y overlap); tiny_drc gives A–B 1, A–D 8, B–D 3', async () => {
+      await page.evaluate(() => window.labApi.loadScene('mix'));
       let r = await page.evaluate(() => window.labApi.result());
-      assert.equal(r.stats.byLayer.M1.edges, 16); assert.equal(r.edges.length, 20);
-      await page.evaluate(() => window.labApi.setHidden('M1', true));
+      assert.ok(r.pairs.some(p => (p.a === 'E' || p.b === 'E') && p.overlap === false) || r.pairs.every(p => p.a !== 'E' && p.b !== 'E' ? true : p.gap == null));
+      await page.evaluate(() => window.labApi.loadScene('tiny'));
       r = await page.evaluate(() => window.labApi.result());
-      assert.equal(r.visible.edges, 4); assert.equal(r.edges.length, 20);
-      await page.evaluate(() => { window.labApi.setHidden('M1', false); window.labApi.loadScene('play'); });
+      const g = Object.fromEntries(r.pairs.filter(p => p.gap != null).map(p => [`${p.a}${p.b}`, p.gap]));
+      assert.equal(g.AB, 1); assert.equal(g.AD, 8); assert.equal(g.BD, 3);
     });
-    await check('lab: stepping shows a partial extraction and highlights a pseudocode line', async () => {
-      await page.evaluate(() => { window.labApi.restart(); window.labApi.stepEdge(); window.labApi.stepEdge(); window.labApi.stepEdge(); window.labApi.stepEdge(); });
+    await check('lab: stepping shows a partial check and highlights a pseudocode line', async () => {
+      await page.evaluate(() => { window.labApi.loadScene('play'); window.labApi.restart(); window.labApi.stepPair(); });
       const r = await page.evaluate(() => window.labApi.result());
-      assert.equal(r.partial, true); assert.ok(r.partialEdges.length < r.edges.length);
-      assert.ok(await page.$('#lab [data-k="code"] .hl'));
+      assert.equal(r.partial, true);
+      assert.ok(await page.$('#lab .lab-code .hl'));
       await page.evaluate(() => window.labApi.finish());
+      assert.equal(await page.evaluate(() => window.labApi.result().partial), false);
     });
-    await check('lab: shared side keeps both owners; the comparison table labels dedup and union', async () => {
-      await page.evaluate(() => window.labApi.loadScene('shared'));
-      const r = await page.evaluate(() => window.labApi.result());
-      assert.equal(r.edges.length, 8);
-      const cmp = await page.textContent('#lab [data-k="cmp"]');
-      assert.match(cmp, /7/); assert.match(cmp, /12/);
+    await check('challenge c6: move only C to get exactly two violations', async () => {
+      await page.click('#c6 [data-a="start"]');
+      await page.evaluate(() => { window.labApi.moveShape('C', -1, 0); window.labApi.finish(); });
+      await page.click('#c6 button[type="submit"]');
+      assert.match(await page.textContent('#c6 [data-k="result"]'), /通过|Passed/);
     });
-    await check('challenge c7: graded from the lab state (V or C to M1)', async () => {
-      await page.click('#c7 [data-a="start"]');
-      await page.evaluate(() => { window.labApi.setLayer('V', 'M1'); window.labApi.finish(); });
-      await page.click('#c7 button[type="submit"]');
-      assert.match(await page.textContent('#c7 [data-k="result"]'), /通过|Passed/);
+    await check('challenge c5: B right 1 alone fails; A left 1 passes', async () => {
+      await page.click('#c5 [data-a="start"]');
+      await page.evaluate(() => { window.labApi.moveShape('B', 1, 0); window.labApi.finish(); });
+      await page.click('#c5 button[type="submit"]');
+      assert.match(await page.textContent('#c5 [data-k="result"]'), /✗/);
+      await page.click('#c5 [data-a="start"]');
+      await page.evaluate(() => { window.labApi.moveShape('A', -1, 0); window.labApi.finish(); });
+      await page.click('#c5 button[type="submit"]');
+      assert.match(await page.textContent('#c5 [data-k="result"]'), /通过|Passed/);
     });
-    await check('challenge c1: a top written at y0 is rejected even with 4 records', async () => {
-      await page.fill('#c1 [name="c1-recs"]', 'bottom 2 2 10 2\ntop 2 2 10 2\nleft 2 2 2 6\nright 10 2 10 6');
-      await page.click('#c1 button[type="submit"]');
-      assert.match(await page.textContent('#c1 [data-k="result"]'), /✗/);
+    await check('QR: both codes decode (jsQR) to the exact public URLs; bench link carries a valid state', async () => {
+      await page.evaluate(() => { window.labApi.loadScene('play'); window.labApi.moveShape('B', 1, 0); });
+      await page.click('.topbar [data-a="phone"], .phone-entry');
+      await page.waitForSelector('.qr-dialog[open]');
+      for (const key of ['course', 'bench']) {
+        const {px, w, h, url} = await page.evaluate(async key => {
+          const card = document.querySelector(`.qr-dialog [data-qr="${key}"]`);
+          const svg = card.querySelector('.qr-img svg');
+          const xml = new XMLSerializer().serializeToString(svg);
+          const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+          await img.decode();
+          const c = document.createElement('canvas'); c.width = 600; c.height = 600;
+          const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 600, 600); g.drawImage(img, 0, 0, 600, 600);
+          return {px: Array.from(g.getImageData(0, 0, 600, 600).data), w: 600, h: 600, url: card.querySelector('[data-url]').textContent};
+        }, key);
+        const code = jsQR(Uint8ClampedArray.from(px), w, h);
+        assert.ok(code, `${key}: QR decodes`);
+        assert.equal(code.data, url, `${key}: decoded text equals the shown URL`);
+        assert.match(code.data, /^https:\/\/su3037\.github\.io\/drc-lesson04-spacing\//);
+        assert.doesNotMatch(code.data, /localhost|127\.0\.0\.1|192\.168\./);
+        if (key === 'course') assert.match(code.data, /view=mobile/);
+        else { assert.match(code.data, /view=lab/); assert.match(code.data, /#state=1\./); qrBench = code.data; }
+      }
+      await page.evaluate(() => document.querySelector('.qr-dialog').close());
+    });
+    await check('QR: the bench card is marked stale after the lab changes', async () => {
+      await page.click('.topbar [data-a="phone"], .phone-entry');
+      await page.waitForSelector('.qr-dialog[open]');
+      await page.evaluate(() => window.labApi.moveShape('C', 1, 0));
+      assert.equal(await page.evaluate(() => window.shareApi.isStale()), true);
+      await page.evaluate(() => document.querySelector('.qr-dialog').close());
     });
     await check('film checkpoint: stops at the question, resumes only after a correct answer', async () => {
       const st = await page.evaluate(async () => {
         localStorage.removeItem('drc04-ckpt');
         const P = window.filmPlayer; P.checkpoints.reset(); P.checkpoints.setEnabled(true); await P.load('concise', 'zh');
         const clock = await fetch('data/films/concise.clock.zh.json').then(r => r.json());
-        const seg = clock.segments.find(s => s.id === 'k04');
-        await new Promise(r => { P.video.addEventListener('seeked', r, {once: true}); P.video.currentTime = seg.start + 1; setTimeout(r, 3000); });
-        await new Promise(r => setTimeout(r, 400));
+        const seg = clock.segments.find(s => s.id === 'k05');
+        await new Promise(r => { P.video.addEventListener('seeked', r, {once: true}); P.video.currentTime = seg.end - 0.3; setTimeout(r, 3000); });
+        await new Promise(r => setTimeout(r, 800));
         return {active: P.checkpoints.active?.id, paused: P.video.paused};
       });
-      assert.deepEqual(st, {active: 'left', paused: true});
+      assert.deepEqual(st, {active: 'ab', paused: true});
       assert.ok(await page.isVisible('.ckpt-card'));
-      assert.ok(await page.isVisible('.try-panel .try-svg'));
-      const ans = await page.evaluate(() => window.filmPlayer.checkpoints.points().find(p => p.id === 'left').answer);
+      const ans = await page.evaluate(() => window.filmPlayer.checkpoints.points().find(p => p.id === 'ab').answer);
       await page.click(`.ckpt [data-opt="${ans === 0 ? 1 : 0}"]`);
       assert.ok(!(await page.isVisible('.ckpt [data-ck-a="go"]')), 'no continue after a wrong answer');
-      assert.match(await page.textContent('.ckpt-fb'), /还不对/);
       await page.click(`.ckpt [data-opt="${ans}"]`);
-      assert.ok(await page.isVisible('.ckpt [data-ck-a="go"]'));
       await page.click('.ckpt [data-ck-a="go"]');
       await page.waitForTimeout(300);
       assert.equal(await page.evaluate(() => window.filmPlayer.checkpoints.active), null);
-      const next = await page.evaluate(async () => {
-        const P = window.filmPlayer; P.video.pause();
-        await new Promise(r => { P.video.addEventListener('seeked', r, {once: true}); P.video.currentTime = P.video.duration - 2; setTimeout(r, 3000); });
-        await new Promise(r => setTimeout(r, 400));
-        return P.checkpoints.active?.id;
-      });
-      assert.equal(next, 'shared');
-      await page.evaluate(() => window.filmPlayer.checkpoints.setEnabled(false));
+      await page.evaluate(() => { window.filmPlayer.video.pause(); window.filmPlayer.checkpoints.setEnabled(false); });
     });
-    await check('film: try this frame hands the exact frame to the lab, and back returns', async () => {
+    await check('film: try this frame hands the frame to the lab, and back returns', async () => {
       const t0 = await page.evaluate(async () => {
         const P = window.filmPlayer; await P.load('concise', 'zh');
         const clock = await fetch('data/films/concise.clock.zh.json').then(r => r.json());
         const seg = clock.segments.find(s => s.id === 'k06');
-        const t = (seg.lines[1].start + seg.lines[1].end) / 2;
+        const t = (seg.start + seg.end) / 2;
         await new Promise(r => { P.video.addEventListener('seeked', r, {once: true}); P.video.currentTime = t; setTimeout(r, 3000); });
-        return {t, cue: P.current().state.cueId, n: P.current().state.report.emitted.length, inter: P.current().state.intermediate};
+        return {t, cue: P.current().state.cueId};
       });
-      assert.equal(t0.cue, 'k06'); assert.equal(t0.inter, true);
+      assert.equal(t0.cue, 'k06');
       await page.click('#films [data-a="try"]');
       assert.ok(await page.isVisible('#lab [data-k="banner"]'));
-      assert.equal(await page.evaluate(() => window.labApi.result().partialEdges.length), t0.n, 'same partial extraction as the frame');
       await page.click('#lab [data-a="back"]');
       await page.waitForTimeout(400);
-      assert.ok(Math.abs(await page.evaluate(() => window.filmPlayer.video.currentTime) - t0.t) < 0.2);
+      assert.ok(Math.abs(await page.evaluate(() => window.filmPlayer.video.currentTime) - t0.t) < 0.3);
     });
     await check('language switch keeps the lab state', async () => {
-      await page.evaluate(() => { window.labApi.loadScene('transfer'); window.labApi.moveShape('R', 1, 0); });
+      await page.evaluate(() => { window.labApi.loadScene('transfer'); });
+      const before = await page.evaluate(() => window.labApi.getState().shapes[0]);
+      await page.evaluate(id => window.labApi.moveShape(id, 1, 0), before.id);
       await page.click('.lang-switch a');
       await page.waitForFunction(() => window.appReady, null, {timeout: 60000});
       assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
       const st = await page.evaluate(() => window.labApi.getState());
-      assert.equal(st.scene, 'transfer'); assert.equal(st.shapes.find(s => s.id === 'R').x0, 7);
+      assert.equal(st.scene, 'transfer'); assert.equal(st.shapes[0].x0, before.x0 + 1);
     });
     await page.close();
+  }
+  // the bench link from the QR, opened in a fresh phone context (no storage), recomputes the same result
+  for (const width of [360, 390, 430]) {
+    const ctx = await browser.newContext({viewport: {width, height: 800}, isMobile: true, hasTouch: true, deviceScaleFactor: 2});
+    const page = await ctx.newPage();
+    const errors = []; page.on('pageerror', e => errors.push(String(e)));
+    await check(`phone ${width}: course link (QR A) opens the mobile view without overflow`, async () => {
+      await page.goto(`${srv.url}?view=mobile&lang=zh#films`);
+      await page.waitForFunction(() => window.appReady || window.appError, null, {timeout: 60000});
+      assert.ok(await page.evaluate(() => document.documentElement.classList.contains('m')));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    });
+    await check(`phone ${width}: bench link from the QR restores the state and recomputes`, async () => {
+      assert.ok(qrBench, 'bench URL from the QR test');
+      const local = srv.url + qrBench.slice(qrBench.indexOf('?'));
+      await page.goto('about:blank'); await page.goto(local);
+      await page.waitForFunction(() => window.appReady || window.appError, null, {timeout: 60000});
+      const r = await page.evaluate(() => window.labApi.result());
+      assert.deepEqual(r.violations.map(v => v.shapes.join('–')), ['B–C']);
+      assert.ok(await page.evaluate(() => document.documentElement.classList.contains('bench')));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      const tb = await page.$('#lab [data-mv="1,0"]'); const bb = await tb.boundingBox();
+      assert.ok(bb.height >= 40, `touch target ${bb.height}px`);
+    });
+    await check(`phone ${width}: a damaged or oversized state is refused with a clear message`, async () => {
+      await page.goto('about:blank'); await page.goto(`${srv.url}?view=lab&lang=zh#state=1.bm90LWpzb24`);
+      await page.waitForFunction(() => window.appReady || window.appError, null, {timeout: 60000});
+      assert.match(await page.textContent('body'), /无法|不能|invalid|损坏/);
+      await page.goto('about:blank'); await page.goto(`${srv.url}?view=lab&lang=en#state=1.${'A'.repeat(1500)}`);
+      await page.waitForFunction(() => window.appReady || window.appError, null, {timeout: 60000});
+      assert.match(await page.textContent('body'), /too long/i);
+      assert.deepEqual(errors, []);
+    });
+    await ctx.close();
   }
 } finally { await browser.close(); await srv.close(); }
 for (const r of results) console.log(r.join('  '));

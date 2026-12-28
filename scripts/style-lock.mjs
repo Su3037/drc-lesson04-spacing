@@ -1,6 +1,6 @@
-// Style-lock screenshots: baseline (local checkout of Su3037/buffering-lesson03-slew-budget @ bd29731) vs this lesson,
+// Style-lock screenshots: baseline (local checkout of Su3037/pattern-matching-lesson02-edges @ 3bfacca) vs this lesson,
 // same viewport, sections hero / lesson / films / lab / python, zh, at 1440, 1024 and 390 px; plus measured tokens.
-//   BASELINE=/path/to/buffering-lesson03-slew-budget node scripts/style-lock.mjs  -> docs/style-lock/*.jpg, docs/style-lock/tokens.json
+//   BASELINE=/path/to/pattern-matching-lesson02-edges node scripts/style-lock.mjs  -> docs/style-lock/*.jpg, docs/style-lock/tokens.json
 import {createRequire} from 'node:module';
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -11,7 +11,7 @@ const {chromium} = require('playwright');
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const OUT = join(ROOT, 'docs/style-lock');
 mkdirSync(OUT, {recursive: true});
-const base = await startServer({root: join(process.env.BASELINE ?? '/home/user/su3037/buffering-lesson03-slew-budget', 'site') + '/', prefix: '/b/'});
+const base = await startServer({root: join(process.env.BASELINE ?? '/home/user/pm-base', 'site') + '/', prefix: '/b/'});
 const mine = await startServer({prefix: '/m/'});
 const browser = await chromium.launch();
 const tokens = {};

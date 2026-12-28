@@ -64,7 +64,7 @@ def build(lang):
             slide.shapes.add_picture(str(fig), px(850), px(178), width=px(680))
         foot = slide.shapes.add_textbox(px(76), px(846), px(1448), px(40)).text_frame
         fr = foot.paragraphs[0].add_run()
-        fr.text = f"Pattern Matching Lesson 02 · {'边与多边形' if lang == 'zh' else 'Edges and polygons'}        p{i + 1}/{n}"
+        fr.text = f"DRC Lesson 04 · {'间距检查' if lang == 'zh' else 'Spacing check'}        p{i + 1}/{n}"
         fr.font.size, fr.font.name = Pt(14), font
         fr.font.color.rgb = MUTED
         slide.notes_slide.notes_text_frame.text = t["notes"]

@@ -1,17 +1,17 @@
 {
- "glyphText": 808,
+ "glyphText": 783,
  "fonts": {
   "NotoSansSC-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-sc-0.4.4/package/400Regular/NotoSansSC_400Regular.ttf",
    "sourceSha256": "d45f67f0a7c0ca3f256950777ce6a61cc7ce5f9696d02900cbbaac25f8aa7d16",
-   "sha256": "49b0f17018d0b87e9f9a9053b6ca194bdd83e0e3aa1d09b6b67eecd0e6252973",
-   "bytes": 122000
+   "sha256": "85a83af03fba27477bbcba8f9322200f57763f57465178f4a9b9601baa8e50b4",
+   "bytes": 115620
   },
   "NotoSansSC-Bold.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-sc-0.4.4/package/700Bold/NotoSansSC_700Bold.ttf",
    "sourceSha256": "9a38ae0ab28cd5a256f9ea8e00dedc688aac17f7915fcb000572990afa956b96",
-   "sha256": "aeda5cf08344707204ddef6d8db05e556f2876bd7860e1cdf7a6ba9a753b3614",
-   "bytes": 124612
+   "sha256": "d488b44d4d0006beb0fe8db8a47a63cf94650e6e986c016aa09a6e6028a9c165",
+   "bytes": 118264
   },
   "JetBrainsMono-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-jetbrains-mono-0.4.1/package/400Regular/JetBrainsMono_400Regular.ttf",
@@ -28,14 +28,14 @@
   "NotoSerifSC-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-serif-sc-0.4.4/package/400Regular/NotoSerifSC_400Regular.ttf",
    "sourceSha256": "c358a69de3df5f423a8946a7b03e3126fb6ba116f1130a463455b4e39e1f0742",
-   "sha256": "06c605adad54c58ce797dccdc6db169316072cf84db0697ea2447cbf398623eb",
-   "bytes": 159672
+   "sha256": "371c7a44a293d4d622c3c05120c54cec3aa9ac178249595c5ce020962d6c0be1",
+   "bytes": 153088
   },
   "NotoSerifSC-SemiBold.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-serif-sc-0.4.4/package/600SemiBold/NotoSerifSC_600SemiBold.ttf",
    "sourceSha256": "5d19e0f438d4a30371f584d34a87c9232dba0a85237db63fe5337fe743487def",
-   "sha256": "aa3b066f05ff13a13b72f52ffb8ae10949b16fbc419fb2f10e7022b4aa0f5e8c",
-   "bytes": 162224
+   "sha256": "943cdd4a1397abf53b59fec8db0adadc26d763f9f902a585b1b128c635d60bff",
+   "bytes": 155464
   },
   "Newsreader-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-newsreader-0.4.1/package/400Regular/Newsreader_400Regular.ttf",
@@ -58,20 +58,20 @@
   "NotoSans-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-0.4.2/package/400Regular/NotoSans_400Regular.ttf",
    "sourceSha256": "fe8c022f48d8dd29f17b744d16f9346f4357e16f7d4f7be58b000ae7c291b614",
-   "sha256": "ddcce4657cd8c1ea05e464a1f432f9be3865c431e1a500387e3edcb89093d16f",
-   "bytes": 12740
+   "sha256": "ec15a2630f2a9393ddc36a26825553f9c14ef42250693b33a726cdab6169ff27",
+   "bytes": 12540
   },
   "NotoSans-Italic.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-0.4.2/package/400Regular_Italic/NotoSans_400Regular_Italic.ttf",
    "sourceSha256": "feb3e57888ce3acb604f270c278cfb304c674306518771619ddbdefca42a066b",
-   "sha256": "07c0559253665b4c5baedc1bac0d57c11461f1506a8ac2fe2811eee11c1752e7",
-   "bytes": 13536
+   "sha256": "bce43444caec0a2aa3be3886b0a19ec31196752128d2c07fcc0199a49433e99d",
+   "bytes": 13468
   },
   "NotoSans-SemiBold.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-0.4.2/package/600SemiBold/NotoSans_600SemiBold.ttf",
    "sourceSha256": "e691fe27813ec6ed11d0a5be4c6c1f6739996ed682462eaa3244a6185217dd6c",
-   "sha256": "62ed252a6b2d1711da2bbc3027f9050575ee1470703db20ad2e64db29ff26dc1",
-   "bytes": 12904
+   "sha256": "73e9fa87643455f7cec905c4064843e3a11f89889bddcb485375529403a9788e",
+   "bytes": 12900
   }
  }
 }

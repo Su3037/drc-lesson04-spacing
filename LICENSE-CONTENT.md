@@ -14,13 +14,13 @@ Exceptions and attribution:
   author's permission. It is credited, is not covered by CC BY 4.0, and the recording is not in this repository.
 - The narration in `media-source/voice/` and in the narrated films is synthesised with Qwen3-TTS (zh) and VoxCPM2
   (en), both Apache-2.0; the narration text is this project's CC BY 4.0 content.
-- **Adapted material.** The module structure, the rectangle edge-record idea (`edges_of`, `all_edges`,
-  `geometry_stats`) and the `tiny_patterns` example (24 × 16 chip; A, B, D on M1, C on M2, V on VIA) come from the
-  open course
-  [yongfu-li/eda-learning](https://github.com/yongfu-li/eda-learning/tree/003bcd49e3794e6cfd2680181cdbd347d673ad07/courses/learn_pattern_matching/module01-01-edges-polygons)
+- **Adapted material.** The module structure, the spacing-check algorithm (pair enumeration per `space` rule,
+  strict y overlap, edge-to-edge gap, `gap < limit`, the record fields) and the `tiny_drc` example come from the open
+  course
+  [yongfu-li/eda-learning](https://github.com/yongfu-li/eda-learning/tree/003bcd49e3794e6cfd2680181cdbd347d673ad07/courses/learn_drc/module01-05-spacing-checker)
   by Yongfu Li and contributors, licensed under CC BY 4.0, pinned at commit `003bcd4`. Changes made here: an explicit
-  input/output contract with validation (no silent `int()` truncation), record ids and lengths, the canonical endpoint
-  order stated as such (not a CCW walk), concatenation instead of the pseudocode's ∪, records actually built and
-  counted (not 4 × n), observed vs declared layers, labelled comparison views (unique segments, union perimeter),
-  the L-polygon scope counterexample, new fixtures and all new text, films, slides and code. No file is copied; see
-  `docs/source-audit.md`.
+  integer-grid input contract with validation (no silent `int()` truncation), the eligibility test named by what it
+  checks (y intervals) instead of `projects_overlap_x`, a stated left/right ordering and set-based grading, the
+  overlap and zero-limit limitation stated and kept apart from spacing results, counterexample scenes, new fixtures
+  and all new text, films, slides, exercises and code. No file is copied; see `docs/source-audit.md`.
+- The QR encoder in `site/js/vendor/qrcode-generator/` is MIT (licence beside it).

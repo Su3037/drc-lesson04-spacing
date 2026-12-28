@@ -1,14 +1,22 @@
 // Slide deck renderer: each slide is HTML with a figure drawn by the shared Board() from the fixtures; the figure
 // request is resolved by the same resolveBoard() the films use, so every record on a slide comes from domain.js.
-import {prepareFixtures} from './domain.js';
+import {prepareFixtures, check, sceneLayout} from './domain.js';
 import {Board, escapeText as E} from './board.js';
 import {resolveBoard} from './timeline.js';
 import {PSEUDO} from './pseudo.js';
 import {TEXT} from './content.js';
 
 let figN = 0;
+/** spec.at = [a, b, op] picks the trace step where pair a–b reaches op (pair | ytest | skip | gap | violation | allowed). */
+function resolveSpec(fixtures, spec) {
+  if (!spec.at) return spec;
+  const [a, b, op] = spec.at;
+  const tr = check(sceneLayout(fixtures[spec.scene])).trace;
+  const k = tr.findIndex(x => x.a === a && x.b === b && x.op === op && (!spec.rule || x.rule === spec.rule));
+  return {...spec, step: k < 0 ? undefined : k};
+}
 export function slideFigure(fixtures, spec, lang) {
-  return Board(resolveBoard(fixtures, spec), {width: 680, height: 560, lang, compact: false, font: 18, id: `slide-fig-${spec.scene}-${++figN}`});
+  return Board(resolveBoard(fixtures, resolveSpec(fixtures, spec)), {width: 680, height: 560, lang, compact: false, font: 18, id: `slide-fig-${spec.scene}-${++figN}`});
 }
 
 function codeBlock(kind, lang) {
@@ -22,7 +30,7 @@ export function renderDeck(root, {fixtures, slides, lang}) {
     const t = s[lang];
     const fig = s.fig ? `<div class="s-fig">${slideFigure(fixtures, s.fig, lang)}</div>` : s.code ? codeBlock(s.code, lang) : '';
     return `<section class="slide ${i === 0 ? 'title-slide' : ''}" data-i="${i + 1}"><h1>${E(t.title)}</h1><div class="s-body"><ul>${t.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul>${fig}</div>
-      <footer><span>Pattern Matching Lesson 02 · ${lang === 'zh' ? '边与多边形' : 'Edges and polygons'}</span><span class="pn">p${i + 1}/${n}</span></footer></section>`;
+      <footer><span>DRC Lesson 04 · ${lang === 'zh' ? '间距检查' : 'Spacing check'}</span><span class="pn">p${i + 1}/${n}</span></footer></section>`;
   }).join('');
 }
 

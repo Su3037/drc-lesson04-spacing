@@ -1,34 +1,22 @@
 # Submission draft (not posted)
 
-To be posted on [yongfu-li/eda-learning#86](https://github.com/yongfu-li/eda-learning/issues/86) only when the owner
+To be posted on [yongfu-li/eda-learning#95](https://github.com/yongfu-li/eda-learning/issues/95) only if the owner
 decides to submit. Nothing has been posted, and no other issue was touched.
 
 ---
 
-**Pattern matching - Lesson 2 · Edges and polygons (module01-01-edges-polygons) · 边与多边形**
+**DRC for EDA - Lesson 4 · Spacing checker (`module01-05-spacing-checker`)**
 
-- Site: https://su3037.github.io/pattern-matching-lesson02-edges/ (Chinese first; English at `?lang=en`)
-- Online Python: https://su3037.github.io/pattern-matching-lesson02-edges/#python
-- Code: https://github.com/Su3037/pattern-matching-lesson02-edges
-- Slides: `site/slides/edges-slides.en.pdf` / `edges-slides.zh.pdf` (editable PPTX alongside)
+- Website: https://su3037.github.io/drc-lesson04-spacing/
+- Phone view: https://su3037.github.io/drc-lesson04-spacing/?view=mobile&lang=en#films
+- Repository: https://github.com/Su3037/drc-lesson04-spacing
+- Online Python: https://su3037.github.io/drc-lesson04-spacing/#python
 
-What it covers:
+An open bilingual (zh/en) lesson on the same-layer horizontal spacing check: integer rectangles, unordered pairs per
+rule, strict y-interval overlap, edge-to-edge gap in three branches, `gap < limit`, structured records. It includes
+four films with in-film checkpoints, an illustrated lesson with the algorithm, correctness argument and complexity,
+slides (PDF/PPTX), an interactive lab with phone continuation by QR code, eight challenges, a quiz, and real
+in-browser Python. The reference model is implemented separately in JavaScript and Python and cross-checked. Limits
+(no vertical/corner spacing, overlap needs its own check, not a full DRC) are stated in the lesson.
 
-1. Lesson: input/output contract for axis-aligned rectangles (integer DBU, y up, validation with reasons), the four
-   edge records per rectangle with owner and layer (H left → right, V bottom → top), a worked example (A: 4 records,
-   lengths sum to the perimeter 24), pseudocode with line-by-line notes, the execution table on `tiny_patterns`
-   (5 shapes, 3 layers, 20 records, 10 H / 10 V, M1 12 records, area sum 94, perimeter sum 88), correctness, O(n)
-   complexity, counterexamples and limits.
-2. Four films, each in Chinese and English (story with music, narrated concise, silent advanced, narrated lab
-   walkthrough), with 12 in-film questions and a Try it panel; any frame can be opened in the lab and returned to.
-3. Lab: select, drag and edit rectangles, change layers, hide layers, step the extraction edge by edge with the
-   pseudocode highlighted, per-layer and record tables, labelled comparison views (unique segments, 4 × n, union
-   perimeter), why-panel, snapshots.
-4. 8 challenges, a 7-question quiz, and in-browser Python (`validate_rectangles`, `edges_of`, `all_edges`,
-   `group_by_layer`, `geometry_stats`; 38 tests; returned records are drawn and compared one by one).
-5. Notes on the source (`docs/source-audit.md`): the pseudocode writes ∪ but `all_edges` concatenates (a shared side
-   keeps both owners: 8 records); the browser `geometryStats` only computes 4 × n, which a top-at-y0 bug also passes;
-   the Python `int()` width silently truncates fractions; the module is rectangle-only despite the title (an L has
-   6 edges).
-
-Code MIT, content CC BY 4.0; examples adapted from this course (CC BY 4.0, commit 003bcd4).
+Adapted from the module at commit `003bcd4` under CC BY 4.0, with credit.

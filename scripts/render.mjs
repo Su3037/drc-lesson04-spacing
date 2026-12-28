@@ -1,4 +1,4 @@
-// Deterministic frame renderer for the Pattern Matching Lesson 02 films (adapted from GateUltra/vlsi-course-director render_html.py, MIT;
+// Deterministic frame renderer for the DRC Lesson 04 films (adapted from GateUltra/vlsi-course-director render_html.py, MIT;
 // rewritten in Node because this environment ships Playwright for Node, not Python). See NOTICE.md.
 //
 //   node scripts/render.mjs --film concise --stills [t1,t2,...]   one PNG per time (default: each cue's mid-point) -> build/stills/

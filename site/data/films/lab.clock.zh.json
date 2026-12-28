@@ -13,113 +13,119 @@
   "tail": 0.8,
   "lastTail": 2.5
  },
- "duration": 84.878,
+ "duration": 86.9,
  "segments": [
   {
    "id": "w01",
    "chapter": "01",
    "start": 0,
-   "end": 9.067,
-   "sceneEnd": 9.867,
+   "end": 9.75,
+   "sceneEnd": 10.55,
    "lines": [
     {
      "start": 0.6,
-     "end": 9.067
+     "end": 9.75,
+     "voice": "media-source/voice/lab-w01-1-zh.m4a",
+     "voiceAt": 0.8,
+     "voiceDuration": 8.6
     }
    ]
   },
   {
    "id": "w02",
    "chapter": "02",
-   "start": 9.867,
-   "end": 20.778,
-   "sceneEnd": 21.578,
+   "start": 10.55,
+   "end": 22.8,
+   "sceneEnd": 23.6,
    "lines": [
     {
-     "start": 9.867,
-     "end": 20.778
+     "start": 10.55,
+     "end": 22.8,
+     "voice": "media-source/voice/lab-w02-1-zh.m4a",
+     "voiceAt": 10.75,
+     "voiceDuration": 11.7
     }
    ]
   },
   {
    "id": "w03",
    "chapter": "02",
-   "start": 21.578,
-   "end": 31.378,
-   "sceneEnd": 32.178,
+   "start": 23.6,
+   "end": 33.4,
+   "sceneEnd": 34.2,
    "lines": [
     {
-     "start": 21.578,
-     "end": 31.378
+     "start": 23.6,
+     "end": 33.4
     }
    ]
   },
   {
    "id": "w04",
    "chapter": "03",
-   "start": 32.178,
-   "end": 41.422,
-   "sceneEnd": 42.222,
+   "start": 34.2,
+   "end": 43.444,
+   "sceneEnd": 44.244,
    "lines": [
     {
-     "start": 32.178,
-     "end": 41.422
+     "start": 34.2,
+     "end": 43.444
     }
    ]
   },
   {
    "id": "w05",
    "chapter": "03",
-   "start": 42.222,
-   "end": 50.578,
-   "sceneEnd": 51.378,
+   "start": 44.244,
+   "end": 52.6,
+   "sceneEnd": 53.4,
    "lines": [
     {
-     "start": 42.222,
-     "end": 50.578
+     "start": 44.244,
+     "end": 52.6
     }
    ]
   },
   {
    "id": "w06",
    "chapter": "03",
-   "start": 51.378,
-   "end": 60.4,
-   "sceneEnd": 61.2,
+   "start": 53.4,
+   "end": 62.422,
+   "sceneEnd": 63.222,
    "lines": [
     {
-     "start": 51.378,
-     "end": 60.4
+     "start": 53.4,
+     "end": 62.422
     }
    ]
   },
   {
    "id": "w07",
    "chapter": "04",
-   "start": 61.2,
-   "end": 71.556,
-   "sceneEnd": 72.356,
+   "start": 63.222,
+   "end": 73.578,
+   "sceneEnd": 74.378,
    "lines": [
     {
-     "start": 61.2,
-     "end": 71.556
+     "start": 63.222,
+     "end": 73.578
     }
    ]
   },
   {
    "id": "w08",
    "chapter": "04",
-   "start": 72.356,
-   "end": 82.378,
-   "sceneEnd": 84.878,
+   "start": 74.378,
+   "end": 84.4,
+   "sceneEnd": 86.9,
    "lines": [
     {
-     "start": 72.356,
-     "end": 82.378
+     "start": 74.378,
+     "end": 84.4
     }
    ]
   }
  ],
  "violations": [],
- "missingTakes": 8
+ "missingTakes": 6
 }

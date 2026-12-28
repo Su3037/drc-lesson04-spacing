@@ -1,0 +1,136 @@
+{
+ "zh": [
+  {
+   "img": "slides/zh/slide-01.jpg",
+   "title": "间距检查",
+   "notes": "这一课讲版图检查里最常见的一类规则：间距。我们实现一个确定的参考检查器，每一步都能手算。"
+  },
+  {
+   "img": "slides/zh/slide-02.jpg",
+   "title": "输入与输出",
+   "notes": "输入是一组矩形和一张规则表，只检查 space 规则。输出是结构化的违规记录。非法输入直接报错，不悄悄修正；没有违规时返回空列表。"
+  },
+  {
+   "img": "slides/zh/slide-03.jpg",
+   "title": "严格的 y 测试",
+   "notes": "水平间距只对左右相对的两块有意义，所以先看 y 区间是不是严格重叠。只在端点相接不算，这一对被跳过。"
+  },
+  {
+   "img": "slides/zh/slide-04.jpg",
+   "title": "边到边的 gap",
+   "notes": "间距是左边那块的右边到右边那块的左边。三个分支互斥且覆盖全部情况。"
+  },
+  {
+   "img": "slides/zh/slide-05.jpg",
+   "title": "完整小例子",
+   "notes": "三对各比一次。A–B 的 gap 是 1，小于 2；B–C 正好等于限值，是允许的。"
+  },
+  {
+   "img": "slides/zh/slide-06.jpg",
+   "title": "伪代码",
+   "notes": "伪代码九行，和实验台、影片、Python 练习完全一致。"
+  },
+  {
+   "img": "slides/zh/slide-07.jpg",
+   "title": "执行：源课程例子 tiny_drc",
+   "notes": "源课程例子里只有一对违规。规则表里的 width、enclosure 等规则不在本课检查范围内。"
+  },
+  {
+   "img": "slides/zh/slide-08.jpg",
+   "title": "为什么对",
+   "notes": "枚举完整、谓词正确、间隔正确、比较严格，四点合起来就是正确性。"
+  },
+  {
+   "img": "slides/zh/slide-09.jpg",
+   "title": "代价",
+   "notes": "R 条规则、N 个形状。平方项来自逐对比较，本课没有空间索引。"
+  },
+  {
+   "img": "slides/zh/slide-10.jpg",
+   "title": "反例：边界情况",
+   "notes": "这些边界情况最容易写错，也最能检验实现。"
+  },
+  {
+   "img": "slides/zh/slide-11.jpg",
+   "title": "模型看不到的",
+   "notes": "这个参考模型只看水平方向。斜对角很近也会被跳过；重叠要另外诊断。"
+  },
+  {
+   "img": "slides/zh/slide-12.jpg",
+   "title": "源代码审计与多条规则",
+   "notes": "对照源代码时发现的几处差异，以及规则彼此独立这一点。"
+  },
+  {
+   "img": "slides/zh/slide-13.jpg",
+   "title": "修复与练习",
+   "notes": "修复要守约束，每次改动都重新检查所有受影响的配对。课程页上有实验台、手机实验台、挑战和在线 Python。"
+  }
+ ],
+ "en": [
+  {
+   "img": "slides/en/slide-01.jpg",
+   "title": "Spacing check",
+   "notes": "This lesson covers the most common kind of layout rule: spacing. We build one exact reference checker in which every step can be worked by hand."
+  },
+  {
+   "img": "slides/en/slide-02.jpg",
+   "title": "Input and output",
+   "notes": "The input is a set of rectangles and a rule deck; only space rules are checked. The output is structured violation records. Invalid input is an error, never silently fixed; no violations means an empty list."
+  },
+  {
+   "img": "slides/en/slide-03.jpg",
+   "title": "The strict y test",
+   "notes": "A horizontal spacing only makes sense for shapes that face each other left and right, so the y intervals must overlap strictly first. Touching at an end does not count, and the pair is skipped."
+  },
+  {
+   "img": "slides/en/slide-04.jpg",
+   "title": "The edge-to-edge gap",
+   "notes": "The gap runs from the right side of the left shape to the left side of the right shape. The three branches are exclusive and cover every case."
+  },
+  {
+   "img": "slides/en/slide-05.jpg",
+   "title": "A complete small example",
+   "notes": "Each of the three pairs is compared once. A–B has gap 1, below 2; B–C is exactly at the limit, which is allowed."
+  },
+  {
+   "img": "slides/en/slide-06.jpg",
+   "title": "Pseudocode",
+   "notes": "Nine lines of pseudocode, the same as the lab, the films and the Python exercise."
+  },
+  {
+   "img": "slides/en/slide-07.jpg",
+   "title": "Run on the source example tiny_drc",
+   "notes": "The source example has exactly one violating pair. The width, enclosure and other rules in the deck are outside this lesson."
+  },
+  {
+   "img": "slides/en/slide-08.jpg",
+   "title": "Why it is correct",
+   "notes": "Complete enumeration, the right predicate, the right separation and a strict comparison together give correctness."
+  },
+  {
+   "img": "slides/en/slide-09.jpg",
+   "title": "Cost",
+   "notes": "R rules, N shapes. The quadratic term comes from comparing pairs; there is no spatial index here."
+  },
+  {
+   "img": "slides/en/slide-10.jpg",
+   "title": "Counterexamples: edge cases",
+   "notes": "These edge cases are the easiest to get wrong and the best tests of an implementation."
+  },
+  {
+   "img": "slides/en/slide-11.jpg",
+   "title": "What the model cannot see",
+   "notes": "This reference model looks only horizontally. A close diagonal neighbour is skipped; overlaps need their own diagnostic."
+  },
+  {
+   "img": "slides/en/slide-12.jpg",
+   "title": "Source audit and several rules",
+   "notes": "The differences found against the source code, and the fact that rules are independent."
+  },
+  {
+   "img": "slides/en/slide-13.jpg",
+   "title": "Repair and practice",
+   "notes": "A repair keeps its constraints and rechecks every affected pair. The lesson page has the lab, the phone bench, challenges and online Python."
+  }
+ ]
+}

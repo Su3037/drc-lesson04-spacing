@@ -1,68 +1,60 @@
-# Algorithm · rectangle edge extraction and geometry statistics
+# Algorithm · same-layer horizontal spacing by pair enumeration
 
 ## Contract
-Input: a list of axis-aligned rectangles `{id, layer, x0, y0, x1, y1}` in integer DBU, +y up (`model-spec.md`).
-Output: four attributed edge records per rectangle (bottom, top, left, right; H left → right, V bottom → top),
-per-shape groups, per-layer groups and statistics counted from the records.
+Input: integer rectangles with unique ids and layers, and a deck of `space` rules with non-negative integer limits
+(`model-spec.md`). Output: one record `{rule_id, type, layer, shapes:[left,right], value, limit}` for every pair on the
+rule's layer whose y intervals overlap strictly and whose horizontal edge-to-edge gap is below the limit.
 
-## Worked example A
-A on M1 from (2, 2) to (10, 6): w = 8, h = 4, area 32, perimeter 24.
+## Pseudocode (as on the page, `site/js/pseudo.js`)
 
-| record | orient | endpoints | length |
-|---|---|---|---|
-| A:bottom | H | (2, 2) → (10, 2) | 8 |
-| A:top | H | (2, 6) → (10, 6) | 8 |
-| A:left | V | (2, 2) → (2, 6) | 4 |
-| A:right | V | (10, 2) → (10, 6) | 4 |
-
-8 + 8 + 4 + 4 = 24 = perimeter.
-
-## Pseudocode (line numbers = `trace[].line`, `site/js/pseudo.js`)
 ```
- 1  validate: unique nonempty ids, nonempty layers, integer DBU, x0 < x1, y0 < y1
- 2  edges ← []; by_layer ← {}; by_shape ← {}
- 3  for each rectangle s (in input order):
- 4      w ← x1 − x0; h ← y1 − y0; area ← w · h
- 5      emit bottom: H, (x0, y0) → (x1, y0), length w
- 6      emit top:    H, (x0, y1) → (x1, y1), length w
- 7      emit left:   V, (x0, y0) → (x0, y1), length h
- 8      emit right:  V, (x1, y0) → (x1, y1), length h
- 9      by_shape[s.id] ← these 4; by_layer[s.layer] += 1 shape, 4 edges (2 H, 2 V)
-10  derive totals and metrics from the records; return edges, groups, stats
+1  validate shapes and rules (errors are reported, never fixed)
+2  V ← []
+3  for each space rule r in deck order:
+4      S ← shapes on r.layer, in input order
+5      for each pair i < j (a = S[i], b = S[j]):
+6          if not (a.y0 < b.y1 and b.y0 < a.y1): skip
+7          gap ← b.x0 − a.x1 if a.x1 ≤ b.x0; a.x0 − b.x1 if b.x1 ≤ a.x0; else 0
+8          if gap < r.limit: append {r.id, r.layer, [left, right], gap, r.limit}
+9  return V
 ```
 
-## Trace on the source example (tiny_patterns, 5 shapes)
+## Worked example (hand)
 
-| shape | layer | w × h | added | running total |
+A(0,0,4,2), B(5,0,8,2), C(10,0,13,2) on M1; S.M1 limit 2. Pairs in order:
+
+| pair | y overlap? | branch | gap | verdict |
 |---|---|---|---|---|
-| A | M1 | 8 × 4 | 4 | 4 |
-| B | M1 | 4 × 3 | 4 | 8 |
-| D | M1 | 1 × 6 | 4 | 12 |
-| C | M2 | 10 × 4 | 4 | 16 |
-| V | VIA | 2 × 2 | 4 | 20 |
+| A–B | [0,2] vs [0,2] yes | A left | 5 − 4 = 1 | 1 < 2 → violation |
+| A–C | yes | A left | 10 − 4 = 6 | allowed |
+| B–C | yes | B left | 10 − 8 = 2 | 2 < 2 false → allowed |
 
-Result: 5 shapes, 3 observed layers, 20 records, 10 H / 10 V; M1 3 shapes / 12 records, M2 1 / 4, VIA 1 / 4;
-area sum 94, perimeter sum 88. The chip 24 × 16 = 384 is another quantity.
+Result: one record `{S.M1, space, M1, [A, B], 1, 2}`. Moving B right by 1 fixes A–B (gap 2) but breaks B–C (gap 1):
+a repair must recheck every pair the moved shape takes part in. Moving A left by 1 fixes it with no new violation.
 
 ## Correctness
-* Each emitted record lies on exactly one side of its rectangle, and the four cover the boundary, meeting only at
-  the corners (direct from lines 5–8).
-* Validation (line 1) guarantees w > 0 and h > 0, so no record has zero length and each rectangle has exactly two H
-  and two V records with canonical endpoint order.
-* Records are only appended and carry owner and layer, so nothing is merged or lost: the total is 4n as a
-  consequence, and per-layer counts equal the records whose `layer` matches.
-* Termination: one pass over a finite list.
 
-## Complexity
-Validation O(n) expected (a set for ids); extraction O(n) time and O(n) output (4n records); grouping O(n) with hash
-maps; sorting k layer names O(k log k). The union-perimeter comparison view is O(covered area) and is not part of
-the algorithm. Pairwise comparisons (spacing, enclosure) are later lessons.
+* **Completeness.** Every unordered pair of distinct shapes on the rule's layer is visited exactly once: the loops
+  over `i < j` enumerate the 2-subsets of `S`. Every pair that the model calls a violation is therefore considered.
+* **Soundness.** A record is appended only after the pair passes line 6 (strict y overlap) and line 8 (`gap < limit`),
+  so every record satisfies the definition.
+* **Gap.** If the y intervals overlap and `a.x1 ≤ b.x0`, the nearest horizontal distance between the two rectangles
+  is `b.x0 − a.x1` (a's right edge faces b's left edge); symmetrically for b on the left; otherwise the x intervals
+  overlap and the horizontal distance is 0. The three branches are exhaustive and the gap is never negative.
+* **Determinism.** Rule order, input order and the left/right tie rule fix the output order; grading uses set
+  comparison, so the result does not depend on how a learner orders the list.
+
+## Termination and complexity
+
+The loops are finite (rules × pairs), with no recursion or iteration to a fixed point. For a rule whose layer has `k`
+shapes: k(k−1)/2 pair tests, O(1) each; total O(Σ_r k_r²) time, O(k) extra space plus O(m) for m records. The
+output can itself be Θ(k²) (k shapes all within the limit of each other), so no method can beat that in the worst
+case for this output. Sweep-line or bucketing methods only speed up typical layouts, and are a limit of this lesson.
 
 ## Counterexamples taught
-Shared side (8 records, dedup 7, union outline 12, per-sum 16); coincident M1/M2 (8, overlap ≠ connection);
-twins with different ids (8 records, 4 segments); 4 × n vs a top-at-y0 bug; `int()` truncation; declared vs observed
-layers; the L polygon (6 edges, area 18 vs box 30); hidden layers (visible 8 vs total 20).
 
-## Metamorphic properties (tests/crosslang.test.mjs)
-Translation keeps lengths, areas and counts and moves every endpoint; integer scale k multiplies lengths by k and
-areas by k²; rotation by 90° swaps H and V and maps bottom → right; reordering shapes keeps the record set and groups.
+`equal` (gap = limit, allowed), `reversed` (input order B, A: record still [A, B]), `vertical` and `ytouch`
+(skipped), `diagonal` (corner distance < limit, still skipped by this model), `xtouch` (gap 0 → violation),
+`overlap` (area overlap, gap 0 → violation for limit > 0), `overlap0` (limit 0 → no record; overlap needs its own
+diagnostic), `layers` (different layer, not paired), `multi` (two rules on one layer → two records), `emptyL` (rule
+whose layer has no shapes → empty result, valid).

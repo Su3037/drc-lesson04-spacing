@@ -236,6 +236,14 @@ export function Board(view, {width = 840, height = 600, lang = 'zh', compact = f
     const txt = !compact && wpx >= textWidth(full, sf, false) + 14 && hpx >= sf * 1.6 ? full : sh.id;
     const tw = textWidth(txt, sf, false);
     let lx = (a.x + d.x) / 2, ly = (a.y + d.y) / 2 + sf * 0.36;
+    // a shape drawn inside this one (e.g. a via inside metal): put the label in the widest free strip beside it
+    const inner = shapes.filter(o => o !== sh && !hidden.has(o.layer) && o.x0 < sh.x1 && sh.x0 < o.x1 && o.y0 < sh.y1 && sh.y0 < o.y1 && (o.x1 - o.x0) * (o.y1 - o.y0) < (sh.x1 - sh.x0) * (sh.y1 - sh.y0));
+    if (inner.length) {
+      const cuts = inner.map(o => [Math.max(sh.x0, o.x0), Math.min(sh.x1, o.x1)]).sort((p, q) => p[0] - q[0]);
+      let best = null, cur = sh.x0;
+      for (const [u, v] of [...cuts, [sh.x1, sh.x1]]) { if (u - cur > (best ? best[1] - best[0] : 0)) best = [cur, u]; cur = Math.max(cur, v); }
+      if (best) { const pa = P(best[0], 0), pb = P(best[1], 0); if (pb.x - pa.x >= textWidth(sh.id, sf, false) + 6) lx = (pa.x + pb.x) / 2; }
+    }
     if (wpx < tw + 6 || hpx < sf + 4) { ly = a.y - (compact ? 5 : 9); }
     let guard = 0;
     while (collide(lx, ly - sf * 0.35, tw, sf) && guard++ < 6) ly -= sf * 1.15;

@@ -160,5 +160,77 @@
   "sha256": "ab97b27c2a37050edc668a69d356f59d8f920d961a4061f1a238208f46c3fd58",
   "seed": 7,
   "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k11-2-zh": {
+  "text": "合起来是 O R 乘 N，加上每层 n 平方的和。输出 V 条记录要 O V 的空间；记下完整的逐对过程，还要 O P。",
+  "sha256": "43ea1770039755c6d232bc42c6582f7908f210f70ee6ec428529fa299048e190",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k11-3-zh": {
+  "text": "这里没有扫描线，也没有空间索引：这正是两两枚举的代价。",
+  "sha256": "485d886046efe5f20029ecb6a8d414fcca255006d1c745a4babbdf67bb34fe9e",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k12-1-zh": {
+  "text": "间距等于限值：允许。y 区间只在边界相接：跳过。",
+  "sha256": "168484c0a243da81687c43fd9b92e4472ea233e5af347a8712a5fdc384afeca7",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k12-2-zh": {
+  "text": "斜对角挨得很近、或者上下排列：这个模型也跳过。不同层的近邻：不比较。",
+  "sha256": "b0044bc178f84c3e109ec89e40c895508dfd63ceda793ced38322add4197ad91",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k12-3-zh": {
+  "text": "所以结论只能说“在这个参考模型里没有违规”，不能说“芯片一定能制造”。",
+  "sha256": "70d95f4bf0201ced83c5eea18e1a844747be4e7666766a097ac1e3bb992ee635",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k13-1-zh": {
+  "text": "两块面积重叠时，x 区间重叠，间距是零。限值为二时，它会被报出来。",
+  "sha256": "8a611ace5d020a6376c2e2b4d73101251f8690798e81f233fd5a3531c673fcb2",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k13-2-zh": {
+  "text": "但限值为零的规则不会报它：零小于零不成立。重叠要另做诊断，不能混进间距结果。",
+  "sha256": "77b367dc50f36ad3b8bdf00e7f31b5c67eccf5147bbed0b81f904eef9fe8139b",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k14-1-zh": {
+  "text": "按规则选层，每对只比一次；y 严格重叠才量，量边到边的水平间距。",
+  "sha256": "5d25f005b6fcd6b4534b5fea70c3bb9658f21c00c514f1deb99ff35a4ba34186",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k14-2-zh": {
+  "text": "严格小于限值才是违规；空列表是有效的结果，不等于芯片安全。",
+  "sha256": "5fb4813880c5854328995c1208e591bcb9c624b831ff8c4b46a9875830737b41",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k14-3-zh": {
+  "text": "去实验台一对一对地走一遍，再用 Python 写出你自己的检查器。",
+  "sha256": "c78637358e664826b07f9ac6fe8ca04d7a9e2872584780a6d71f869755d01a36",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w01-1-zh": {
+  "text": "这是实验台。左边是手算例子 A、B、C，右边是规则、逐对比较表和违规列表。",
+  "sha256": "f05d3ce0b8f2b6829d0513dde67e192e8b498fe6a64b406041f998272d8da01f",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w02-1-zh": {
+  "text": "按“从头”，再按“单步：一对”：每按一次比较一对，伪代码高亮当前一行，表里写出 y 判断和间距。",
+  "sha256": "77c67a6697cf926ba25bb965740c95c09a02d5db1fdf3d8f5902c0c09f4d889f",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
  }
 }

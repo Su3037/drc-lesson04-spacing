@@ -1,0 +1,163 @@
+{
+  "scope": "Selected inspected Python functions only; no new browser, movie or deployed-site tests.",
+  "case_results": [
+    {
+      "name": "below-limit",
+      "actual": {
+        "violations": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 1,
+            "limit": 2
+          }
+        ],
+        "count": 1
+      },
+      "gap": 1,
+      "passed": true,
+      "permutation_count_check": true,
+      "translation_count_check": true
+    },
+    {
+      "name": "equal-limit-is-allowed",
+      "actual": {
+        "violations": [],
+        "count": 0
+      },
+      "gap": 2,
+      "passed": true,
+      "permutation_count_check": true,
+      "translation_count_check": true
+    },
+    {
+      "name": "above-limit",
+      "actual": {
+        "violations": [],
+        "count": 0
+      },
+      "gap": 3,
+      "passed": true,
+      "permutation_count_check": true,
+      "translation_count_check": true
+    },
+    {
+      "name": "vertical-only-not-checked",
+      "actual": {
+        "violations": [],
+        "count": 0
+      },
+      "gap": null,
+      "passed": true,
+      "permutation_count_check": true,
+      "translation_count_check": true
+    },
+    {
+      "name": "touch-y-projections-not-checked",
+      "actual": {
+        "violations": [],
+        "count": 0
+      },
+      "gap": null,
+      "passed": true,
+      "permutation_count_check": true,
+      "translation_count_check": true
+    },
+    {
+      "name": "touch-x-gap-zero",
+      "actual": {
+        "violations": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 0,
+            "limit": 2
+          }
+        ],
+        "count": 1
+      },
+      "gap": 0,
+      "passed": true,
+      "permutation_count_check": true,
+      "translation_count_check": true
+    },
+    {
+      "name": "area-overlap-gap-zero",
+      "actual": {
+        "violations": [
+          {
+            "rule_id": "S.M1",
+            "type": "space",
+            "layer": "M1",
+            "shapes": [
+              "A",
+              "B"
+            ],
+            "value": 0,
+            "limit": 2
+          }
+        ],
+        "count": 1
+      },
+      "gap": 0,
+      "passed": true,
+      "permutation_count_check": true,
+      "translation_count_check": true
+    },
+    {
+      "name": "different-layer-not-paired",
+      "actual": {
+        "violations": [],
+        "count": 0
+      },
+      "gap": 1,
+      "passed": true,
+      "permutation_count_check": true,
+      "translation_count_check": true
+    },
+    {
+      "name": "overlap-zero-limit-no-hit",
+      "actual": {
+        "violations": [],
+        "count": 0
+      },
+      "gap": 0,
+      "passed": true,
+      "permutation_count_check": true,
+      "translation_count_check": true
+    }
+  ],
+  "teacher_tiny_result": {
+    "violations": [
+      {
+        "rule_id": "S.M1",
+        "type": "space",
+        "layer": "M1",
+        "shapes": [
+          "A",
+          "B"
+        ],
+        "value": 1,
+        "limit": 2
+      }
+    ],
+    "count": 1
+  },
+  "observations": [
+    "Strict y-projection overlap; horizontal edge-to-edge gap only.",
+    "Helper projects_overlap_x actually tests y intervals; keep precise public wording.",
+    "Overlap has gap zero; with a zero limit spacing alone does not flag it.",
+    "Python int conversion truncates noninteger gaps; the lesson must enforce integer-grid inputs or explicitly separate a new model.",
+    "Passing this toy spacing check is not complete DRC clearance."
+  ]
+}

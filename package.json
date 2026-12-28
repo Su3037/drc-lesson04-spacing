@@ -2,7 +2,7 @@
   "name": "drc-lesson04-spacing",
   "version": "1.0.0",
   "private": true,
-  "description": "Pattern Matching Lesson 02 · Edges and polygons teaching module: rectangle edge records and geometry statistics, shared model and board, four deterministic code-drawn films (zh + en) with in-film questions, live lab, graded challenges, slides and in-browser Python.",
+  "description": "DRC Lesson 04 · Spacing check teaching module: same-layer horizontal spacing by pair enumeration, shared model and board, four deterministic code-drawn films (zh + en) with in-film questions, live lab with phone continuation by QR, graded challenges, slides and in-browser Python.",
   "license": "MIT",
   "type": "module",
   "engines": {

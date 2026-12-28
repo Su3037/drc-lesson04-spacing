@@ -41,8 +41,8 @@
     "poster": "media/concise.zh.jpg",
     "vtt": "media/concise.zh.vtt",
     "chapters": "media/concise.chapters.zh.vtt",
-    "duration": 286.45,
-    "provisional": true
+    "duration": 342.944,
+    "provisional": false
    },
    "en": {
     "clock": "data/films/concise.clock.en.json",
@@ -97,7 +97,7 @@
     "poster": "media/lab.zh.jpg",
     "vtt": "media/lab.zh.vtt",
     "chapters": "media/lab.chapters.zh.vtt",
-    "duration": 84.878,
+    "duration": 86.9,
     "provisional": true
    },
    "en": {

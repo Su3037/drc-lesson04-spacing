@@ -368,6 +368,8 @@ async function mainBench(app) {
 }
 
 async function main() {
+  // a new #state= link opened in an already-open tab only changes the hash: reload so it is validated like a fresh visit
+  addEventListener('hashchange', () => { if (location.hash.startsWith('#state=')) location.reload(); });
   const app = document.getElementById('app');
   app.textContent = T.loading;
   if (bench) return mainBench(app);

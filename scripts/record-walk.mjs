@@ -19,6 +19,7 @@ const REF_PY = readFileSync(join(ROOT, 'exercises/python/reference/' + readdirSy
 
 async function record(browser, url, lang) {
   const ctx = await browser.newContext({viewport: {width: VIEW.w, height: VIEW.h}, deviceScaleFactor: 2, reducedMotion: 'reduce', locale: lang === 'zh' ? 'zh-CN' : 'en-US'});
+  await ctx.addInitScript(() => { window.DRC_SHARE_BASE = 'https://su3037.github.io/drc-lesson04-spacing/'; });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
@@ -66,59 +67,63 @@ async function record(browser, url, lang) {
     const b = await page.locator(`#lab [data-k="board"] [data-shape="${id}"]`).first().boundingBox();
     cursor = [b.x + b.width * fx, b.y + b.height * fy]; await page.mouse.move(...cursor); await page.mouse.click(...cursor);
   };
-  // w01: the lab opens on the source example: five rectangles, counts, per-layer table and the 20 records
+  // w01: the lab opens on the hand example: board, totals, rule table, pair table and violation list
+  await page.evaluate(() => { window.labApi.loadScene('play'); });
   await side();
   cursor = await center('#lab .lab-total'); await page.mouse.move(...cursor);
   await shot('w01', 0, {focus: ['#lab .lab-board', '#lab .lab-total']});
-  // w02: click A (its four records are drawn thicker and listed), then click one record row
-  await pointShape('A'); await shot('w02', 0.06, {click: true, focus: [...board, '#lab [data-k="edit"]']});
-  await top('#lab [data-k="recs"]', 360);
-  await point('#lab [data-rec="A:top"]'); await shot('w02', 0.5, {click: true, focus: ['#lab [data-rec="A:top"]', '#lab [data-k="board"]']});
-  // w03: restart, then step one edge at a time; the pseudocode line is highlighted
+  cursor = await center('#lab [data-k="rules"]'); await page.mouse.move(...cursor);
+  await shot('w01', 0.5, {focus: ['#lab [data-k="rules"]', '#lab [data-k="viols"]']});
+  // w02: Restart, then Step: one pair, three times; the pseudocode line and the pair table follow
   await side();
-  await point('#lab [data-a="restart"]'); await shot('w03', 0.05, {click: true, focus: ['#lab .lab-code', '#lab [data-a="restart"]']});
-  for (let i = 0; i < 3; i++) { await point('#lab [data-a="stepEdge"]'); await shot('w03', 0.28 + i * 0.22, {click: true, focus: ['#lab .lab-code', '#lab [data-a="stepEdge"]', '#lab [data-k="board"]']}); }
-  // w04: one whole shape per press; counts add up by layer; unprocessed shapes are dashed
-  for (let i = 0; i < 2; i++) { await point('#lab [data-a="stepShape"]'); await shot('w04', 0.05 + i * 0.3, {click: true, focus: ['#lab [data-k="board"]', '#lab [data-a="stepShape"]', '#lab .lab-total']}); }
-  await point('#lab [data-a="all"]'); await shot('w04', 0.7, {click: true, focus: ['#lab .lab-total', '#lab [data-a="all"]', ...board]});
-  // w05: move A right: endpoints change, lengths/area/count do not, and the note says why
-  await pointShape('A');
-  await point('#lab [data-mv="1,0"]'); await shot('w05', 0.1, {click: true, focus: ['#lab [data-k="edit"]', ...board]});
-  await point('#lab [data-mv="1,0"]'); await shot('w05', 0.4, {click: true, focus: ['#lab [data-k="edit"]', '#lab [data-k="why"]']});
-  cursor = await center('#lab [data-k="why"]'); await page.mouse.move(...cursor); await shot('w05', 0.7, {focus: ['#lab [data-k="why"]', '#lab .lab-total']});
-  // w06: x1 = x0 then Apply: zero width is rejected and the layout is kept
+  await point('#lab [data-a="restart"]'); await shot('w02', 0.05, {click: true, focus: ['#lab .lab-code', '#lab [data-a="restart"]', ...board]});
+  for (let i = 0; i < 3; i++) { await point('#lab [data-a="stepPair"]'); await shot('w02', 0.25 + i * 0.22, {click: true, focus: ['#lab [data-k="board"]', '#lab [data-a="stepPair"]', '#lab .lab-code']}); }
+  // w03: the scene with E above B; finish the check; the pair table marks E's pairs as skipped
+  cursor = await center('#lab [data-k="scene"]'); await page.mouse.move(...cursor);
+  await page.selectOption('#lab [data-k="scene"]', 'mix');
+  await shot('w03', 0.05, {click: true, focus: ['#lab [data-k="scene"]', ...board]});
+  await point('#lab [data-a="all"]'); await shot('w03', 0.35, {click: true, focus: [...board, '#lab [data-a="all"]']});
+  await top('#lab [data-k="pairs"]', 380);
+  cursor = await center('#lab [data-k="pairs"]'); await page.mouse.move(...cursor);
+  await shot('w03', 0.65, {focus: ['#lab [data-k="pairs"]', '#lab [data-k="viols"]']});
+  // w04: back to the hand example; select B; Right 1: A–B fixed, B–C broken, and the note says so
+  await page.evaluate(() => window.labApi.loadScene('play'));
+  await side();
+  await pointShape('B', 0.5, 0.5); await shot('w04', 0.04, {click: true, focus: [...board, '#lab [data-k="edit"]']});
+  await point('#lab [data-mv="1,0"]'); await shot('w04', 0.35, {click: true, focus: ['#lab [data-k="edit"]', ...board]});
+  cursor = await center('#lab [data-k="why"]'); await page.mouse.move(...cursor); await shot('w04', 0.7, {focus: ['#lab [data-k="why"]', '#lab [data-k="viols"]']});
+  // w05: change the S.M1 limit 2 -> 1: the violation disappears, marked as a rule change
+  cursor = await center('#lab [data-limit="S.M1"]'); await page.mouse.move(...cursor); await page.fill('#lab [data-limit="S.M1"]', '1');
+  await shot('w05', 0.08, {focus: ['#lab [data-k="rules"]']});
+  await point('#lab [data-setlimit="S.M1"]'); await shot('w05', 0.4, {click: true, focus: ['#lab [data-k="rules"]', '#lab [data-k="why"]']});
+  cursor = await center('#lab [data-k="why"]'); await page.mouse.move(...cursor); await shot('w05', 0.72, {focus: ['#lab [data-k="why"]', '#lab .lab-total']});
+  // w06: x1 = x0 for B, then Apply bounds: zero width is rejected and the layout is kept
+  await page.evaluate(() => { window.labApi.loadScene('play'); window.labApi.selectShape('B'); });
+  await side();
   const x0 = await page.inputValue('#lab [data-b="x0"]');
   cursor = await center('#lab [data-b="x1"]'); await page.mouse.move(...cursor); await page.fill('#lab [data-b="x1"]', x0);
   await shot('w06', 0.08, {focus: ['#lab [data-k="edit"]']});
   await point('#lab [data-a="apply"]'); await shot('w06', 0.45, {click: true, focus: ['#lab [data-k="edit"]', '#lab [data-k="status"]']});
-  // w07: V to M1 (M1 group becomes 16), then hide M1 (visible and full counts shown apart)
-  await pointShape('V', 0.5, 0.5); await shot('w07', 0.04, {click: true, focus: [...board, '#lab [data-k="edit"]']});
-  cursor = await center('#lab [data-k="sellayer"]'); await page.mouse.move(...cursor); await page.selectOption('#lab [data-k="sellayer"]', 'M1');
-  await shot('w07', 0.3, {focus: ['#lab [data-k="edit"]', '#lab [data-k="layers"]']});
-  await point('#lab [data-layer="M1"]'); await shot('w07', 0.62, {click: true, focus: ['#lab .lab-controls', '#lab .lab-total', ...board]});
-  await point('#lab [data-layer="M1"]');
-  // w08: the comparison views table, then snapshot before/after
-  await top('#lab [data-k="cmp"]', 300);
-  cursor = await center('#lab [data-k="cmp"]'); await page.mouse.move(...cursor); await shot('w08', 0.05, {focus: ['#lab [data-k="cmp"]']});
+  // w07: Continue on phone: the QR dialog with the course card and the bench card (a snapshot of this state)
+  await page.evaluate(() => { window.labApi.restart(); window.labApi.stepPair(); });
   await side();
-  await point('#lab [data-a="snap"]'); await shot('w08', 0.45, {click: true, focus: ['#lab [data-a="snap"]', '#lab [data-k="status"]']});
-  await pointShape('B', 0.5, 0.5);
-  await point('#lab [data-mv="0,1"]');
-  await top('#lab [data-k="snapout"]', 300);
-  cursor = await center('#lab [data-k="snapout"]'); await page.mouse.move(...cursor); await shot('w08', 0.72, {focus: ['#lab [data-k="snapout"]']});
-  await page.evaluate(() => window.labApi.loadScene('play'));
-  // w09: the Python practice and its result picture
-  // a finished solution is typed in (the reference, as a correct learner answer would be), tested, and drawn
+  await point('#lab [data-a="phone"]');
+  await page.waitForSelector('.qr-dialog[open]');
+  await shot('w07', 0.1, {click: true, focus: ['.qr-dialog .qr-grid']});
+  cursor = await center('.qr-dialog [data-qr="bench"] .qr-img'); await page.mouse.move(...cursor);
+  await shot('w07', 0.5, {focus: ['.qr-dialog [data-qr="bench"]']});
+  await page.evaluate(() => { document.querySelector('.qr-dialog').close(); window.labApi.finish(); });
+  // w08: the Python practice: a finished solution (the reference, as a correct answer would be) is tested and drawn
   await top('#python', 140);
   await page.fill('#python [data-py="editor"]', REF_PY);
   cursor = await center('#python [data-py="test"]'); await page.mouse.move(...cursor);
-  await shot('w09', 0.1, {focus: ['#python [data-py="editor"]', '#python [data-py="test"]']});
+  await shot('w08', 0.1, {focus: ['#python [data-py="editor"]', '#python [data-py="test"]']});
   await page.evaluate(() => { document.querySelector('.python-lab').dataset.state = 'pending'; });
   await page.mouse.click(...cursor);
   await page.waitForFunction(() => ['pass', 'fail', 'incomplete', 'error'].includes(document.querySelector('.python-lab').dataset.state), null, {timeout: 180000});
-  await shot('w09', 0.45, {click: true, focus: ['#python [data-py="test"]', '#python .python-summary']});
+  await shot('w08', 0.4, {click: true, focus: ['#python [data-py="test"]', '#python .python-summary']});
   await top('#python [data-k="pyviz"]', 200);
-  cursor = await center('#python [data-k="pyviz"] svg'); await page.mouse.move(...cursor); await shot('w09', 0.66, {focus: ['#python [data-k="pyviz"]']});
+  cursor = await center('#python [data-k="pyviz"] svg'); await page.mouse.move(...cursor); await shot('w08', 0.68, {focus: ['#python [data-k="pyviz"]']});
   if (errors.length) throw new Error(`page errors while recording ${lang}: ${errors.join(' | ')}`);
   await ctx.close();
   return {viewport: VIEW, lang, shots};

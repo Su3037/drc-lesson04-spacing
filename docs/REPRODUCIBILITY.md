@@ -1,7 +1,7 @@
 # Reproducibility · 复现
 
 All commands run from the repository root. Paths are project-relative. The only private input is the music of the
-科普 film, which is read from `CTS_MUSIC_WENEVER` (or `/mnt/project-files/private-music/wenever.m4a`) and never committed.
+popular-science (科普) film, which is read from `CTS_MUSIC_WENEVER` (or `/mnt/project-files/private-music/wenever.m4a`) and never committed.
 The narration takes are committed, so rebuilding the films needs no TTS.
 
 ## 0. Environment
@@ -34,7 +34,7 @@ checks the npm tarball SHA-256 in `media-source/fonts.sha256`) then `python3 scr
 The site is plain static files in `site/` (no bundler). Serve it with any static server:
 
 ```sh
-node scripts/serve.mjs 8800 /pattern-matching-lesson02-edges/   # same subpath as GitHub Pages, with HTTP Range for video
+node scripts/serve.mjs 8800 /drc-lesson04-spacing/   # same subpath as GitHub Pages, with HTTP Range for video
 # or: python3 -m http.server -d site 8800      # root path also works (all links are relative)
 ```
 
@@ -43,7 +43,7 @@ GitHub Pages publishes `site/` unchanged (`.github/workflows/pages.yml`).
 ## 2. Data, film clocks, captions, grading
 
 ```sh
-python3 tools/fixtures_src.py          # -> fixtures/edges-fixtures.json (hand-checked asserts inside)
+python3 tools/fixtures_src.py          # -> fixtures/spacing-fixtures.json (hand-checked asserts inside)
 python3 tools/films_src.py             # -> content/films/{story,concise,advanced,lab}.json
 python3 tools/slides_src.py            # -> content/slides.json
 node tools/py_cases.mjs                # -> exercises/python/fixtures/cases.json (expected values from domain.js + hand goldens)
@@ -58,9 +58,9 @@ fails; `--draft` writes provisional clocks that the final player and renderer re
 
 ### Upstream comparison probes
 
-`tests/legacy.test.mjs` checks the lesson model and this project's re-implementations of the source course's helpers
-(`legacyBrowserStats`, `legacyPythonWidth/Height` in `site/js/domain.js`) against the probe results of the source
-Python recorded in the research pack (`docs/evidence/source-probes.json`). They are comparison views only and never grade anything.
+`tests/source-probes.test.mjs` checks the lesson model against the probe results of the source Python recorded in
+the research pack (`docs/evidence/source-probes.json`: nine boundary fixtures and `tiny_drc`); `tests/domain.test.mjs`
+checks `legacyPythonGap` (the source's `int()` truncation, shown only in the audit part). Comparison only; never used to grade.
 
 ### Voice takes (offline)
 
@@ -77,6 +77,9 @@ Only lines whose spoken text changed are re-synthesised (SHA-256 in `media-sourc
 Choice of voice: `docs/voice-casting.md`.
 
 ## 3. Stills and the lab walkthrough recording
+
+The lab walkthrough recording sets `window.DRC_SHARE_BASE` to the public address so the QR dialog in the film shows
+the real public links even though the page is served locally.
 
 ```sh
 node scripts/render.mjs --film story --lang zh --stills          # one still per cue -> build/stills/
@@ -106,9 +109,9 @@ takes across PyTorch builds (the takes are committed, so rebuilding the films do
 ## 5. Slides and exports
 
 ```sh
-node scripts/build-slides.mjs         # site/slides/edges-slides.{zh,en}.pdf, slide JPGs, manifest
-python3 scripts/build_pptx.py         # site/slides/edges-slides.{zh,en}.pptx (editable text, notes, page numbers)
-python3 scripts/build-python-zip.py   # site/downloads/edges-python.zip
+node scripts/build-slides.mjs         # site/slides/spacing-slides.{zh,en}.pdf, slide JPGs, manifest
+python3 scripts/build_pptx.py         # site/slides/spacing-slides.{zh,en}.pptx (editable text, notes, page numbers)
+python3 scripts/build-python-zip.py   # site/downloads/spacing-python.zip
 ```
 
 ## 6. Clean-checkout rebuild
@@ -122,10 +125,10 @@ sh scripts/clean-rebuild.sh   # clones HEAD into a temp dir, rebuilds data and s
 
 ```sh
 npm test                                   # unit: model, grading, content parity, JS/Python cross-check, Python track
-node tests/browser.mjs                     # page, lab, challenges, film hand-off, language switch, mobile
+node tests/browser.mjs                     # page, lab, challenges, QR decode (jsQR), phone bench 360/390/430, film hand-off, language switch
 node tests/browser-python.mjs              # real in-browser Python (starter, wrong, reference, traceback, timeout, draft)
-node tests/browser.mjs --base https://su3037.github.io/pattern-matching-lesson02-edges/        # against the deployment
-SITE_URL=https://su3037.github.io/pattern-matching-lesson02-edges/ node tests/browser-python.mjs
+node tests/browser.mjs --base https://su3037.github.io/drc-lesson04-spacing/        # against the deployment
+SITE_URL=https://su3037.github.io/drc-lesson04-spacing/ node tests/browser-python.mjs
 node scripts/check-media.mjs               # encoded media
 node scripts/check-frames.mjs              # text size, overlap and overflow in one frame per cue
 node scripts/verification-manifest.mjs     # -> docs/verification-manifest.json (counts, SHA-256 of every film, slide, zip)
@@ -134,6 +137,6 @@ node scripts/verification-manifest.mjs     # -> docs/verification-manifest.json 
 ## 8. Style lock screenshots
 
 ```sh
-BASELINE=/path/to/global-routing-lesson05-z-pattern node scripts/style-lock.mjs   # screenshots of both sites at 1440 / 1024 / 390
+BASELINE=/path/to/pattern-matching-lesson02-edges node scripts/style-lock.mjs    # screenshots of both sites at 1440 / 1024 / 390
 python3 scripts/style-lock-compose.py                                             # -> docs/style-lock/compare-{1440,1024,390}.jpg
 ```

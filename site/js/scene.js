@@ -149,7 +149,7 @@ const PANELS = {
     const r = s.report, st = r.step;
     if (!st || !st.a) return '';
     const lines = [];
-    lines.push(`<div class="eq big">${E(st.rule)} · ${E(`${st.a}–${st.b}`)} · limit ${num(st.limit)}</div>`);
+    lines.push(`<div class="eq big">${E(st.rule)} · ${E(`${st.a}–${st.b}`)} · ${s.lang === 'zh' ? '限值' : 'limit'} ${num(st.limit)}</div>`);
     if (st.op !== 'pair') lines.push(`<div class="eq">y: ${E(t.yt(st.ay, st.by, st.op !== 'skip'))}</div>`);
     const p = r.pairs.find(x => x.a === st.a && x.b === st.b && x.rule === st.rule);
     if (['gap', 'violation', 'allowed'].includes(st.op) && p?.branch) lines.push(`<div class="eq">${E(t.calc[p.branch](p))}</div>`);

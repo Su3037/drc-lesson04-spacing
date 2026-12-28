@@ -1,33 +1,35 @@
-# Source audit · module01-01-edges-polygons
+# Source audit · module01-05-spacing-checker
 
-Teacher repository `yongfu-li/eda-learning`, pinned commit `003bcd49e3794e6cfd2680181cdbd347d673ad07`
-(verified 2026-12-16). Files read: the module's `README`/lesson text, `courses/learn_pattern_matching/common/patternutil.py`
-(`width`, `height`, `edges_of`), `common/solvers.py` (`all_edges`, `geometry_stats`), `common/tiny_patterns.json`, and
-`platform/assets/pattern-matching-core.js` (`geometryStats`, `onLayer`, width/height and rendering; the later matcher
-functions only to see why the edge representation matters). Executed probes are in `docs/evidence/source-probes.json`.
+Source repository `yongfu-li/eda-learning`, pinned commit `003bcd49e3794e6cfd2680181cdbd347d673ad07` (checked
+2026-12-28). Files read: `platform/assets/catalog.json` (`learn_drc` / `04` / `spacing-checker`), the module's
+`README.md`, `EXAMPLES.md`, `slides.md`, `quiz.json`, `outline.yaml`, `assets/STEPS.md`;
+`courses/learn_drc/common/solvers.py`, `drcutil.py` and `tiny_drc.json`; `platform/assets/drc-core.js`
+(`checkSpacing`) and the browser lesson wrapper; the course licence (CC BY 4.0). Executed probes of the inspected
+Python functions are kept in `docs/evidence/` (`probe-spacing.py`, `source-probes.json`, `hand-fixtures.json`):
+nine boundary fixtures, each also permuted and translated, plus `tiny_drc` (one record, A–B, gap 1, limit 2).
 
-## What the source does
+## What the source does, and what this lesson does
 
 | Topic | Source behaviour | This lesson |
 |---|---|---|
-| Records | Python `edges_of(s)` returns four dicts `{shape, layer, orient, x0, y0, x1, y1, side}` in the order bottom, top, left, right | Same four records and order, plus `id = "shape:side"` and `length`. `tests/legacy.test.mjs` checks the probe of `edges_of(A)` field by field |
-| Endpoint order | bottom/top left → right, left/right bottom → top | Kept, documented as a canonical order. It is **not** a counter-clockwise walk and encodes no outward normal (advanced film a02, lesson 03.4) |
-| Concatenation | Pseudocode writes `edges ← ∪ {top, bottom, left, right}`; `all_edges` actually concatenates | The lesson teaches concatenation. Two touching squares give 8 records, two coincident rectangles with different ids give 8. Unique segments and union perimeter are shown only as labelled comparison views |
-| Browser count | `geometryStats` sets `edgeCount = shapes.length * 4` and builds no edges | The page builds every record and counts them. A top-at-`y0` bug has the same 20 / 10 H / 10 V; record comparison finds its 5 wrong tops (`WRONG.topAtY0`, challenge c4, advanced film a04) |
-| Width / height | `int(x1 - x0)`, no validation | Integer DBU and positive width/height are required; zero, reversed, fractional, missing and duplicate inputs are errors with a reason. The truncation is shown as `legacyPythonWidth` only |
-| "Polygons" | Title says polygons; the data and algorithm are rectangles only | Rectangles only. An L polygon (6 edges, area 18, box 30) is shown as the scope counterexample, not handled |
-| Layers | Layers observed from shapes; the fixture palette declares M1, M2, VIA | Observed layers are counted from shapes; a declared palette is kept apart (empty layout: 3 declared, 0 observed) |
-| Statistics | `shape_count 5`, `layer_count 3`, `edge_count 20`, `m1_shape_count 3`, areas A 32, B 12, D 6, C 40, V 4 | Reproduced exactly; plus per-layer H/V, area sum 94, perimeter sum 88 (each shape counted on its own, overlaps counted on each layer), chip 24 × 16 = 384 as a separate quantity |
+| Pairing | For each `space` rule, shapes on its layer, each unordered pair once (`i < j`) | Same. The pair table in the lab lists every pair and its branch (`skip y`, measured allowed, violation) |
+| Eligibility | Helper named `projects_overlap_x`, but its expression tests the **y** intervals: `a.y0 < b.y1 and b.y0 < a.y1` (strict) | Same predicate, taught by what it tests ("y intervals overlap strictly"); the misleading name is mentioned once in the audit part (03.13) and not reused |
+| Gap | `b.x0 - a.x1` if A is left, `a.x0 - b.x1` if B is left, else 0 | Same three branches; never centre distance, never negative |
+| Verdict | `gap < limit` → record; equality allowed | Same; `equal` counterexample and checkpoint `le` in the advanced film |
+| Record | `{rule_id, type:'space', layer, shapes:[left, right], value, limit}`, left = smaller x0, ties in input order | Same fields and order; grading compares records as a set by `(rule_id, sorted shapes)` so an accidental array order is not the concept |
+| Python vs JS | Python applies `int()` to the gap; JS does not | Integer-grid input is part of the contract; fractional coordinates are rejected with a reason. The truncation is shown only as `legacyPythonGap` in the audit part |
+| Validation | None (inverted or zero-size rectangles pass through) | IDs, layers, integers, `x0 < x1`, `y0 < y1`, rule type/layer/limit validated; invalid input is an error, never a quiet fix |
+| Overlap | Area overlap gives gap 0; reported when `limit > 0`; with `limit 0` nothing is reported | Stated explicitly (`overlap`, `overlap0` scenes, checkpoint `zero`); a separate overlap diagnostic is drawn apart from spacing records and never counted as a spacing violation |
+| Coverage | Horizontal gap only | Vertical-only, y-touching and diagonal neighbours are skipped by this model; shown as counterexamples, with the Euclidean corner distance as a labelled comparison view |
+| Example | `tiny_drc.json`: S.M1 limit 2 → one record A–B gap 1 | Reproduced (`tiny` scene); A–D 8 and B–D 3 shown as measured-and-allowed pairs |
 
 ## Contract chosen here
 
-See `model-spec.md`. In short: input rectangles `{id, layer, x0, y0, x1, y1}`, integer DBU, +y up, x0 < x1, y0 < y1,
-unique non-empty ids, non-empty layer names; output four records per rectangle in input order, never merged, plus
-statistics derived from the records. The primary output and every optional view (unique segments, union perimeter,
-4 × n, `int()` width, visible-after-filter counts) are labelled differently everywhere they appear.
+See `model-spec.md`. The JavaScript model (`site/js/domain.js`) and the Python reference
+(`exercises/python/reference/spacing_reference.py`) were written separately and are compared on seeded layouts by
+`tests/crosslang.test.mjs`.
 
 ## Limits of this audit
 
-Probes executed small source functions with the course fixture; they do not certify the teacher's whole platform.
-No teacher media was reused. Teacher material is CC BY 4.0 and credited in `LICENSE-CONTENT.md` and
-`THIRD_PARTY_NOTICES.md`; the source is evidence, not instructions.
+Probes executed only the inspected functions with small fixtures; they do not certify the source platform. No source
+media was reused. Source material is CC BY 4.0 and credited in `LICENSE-CONTENT.md` and `THIRD_PARTY_NOTICES.md`.

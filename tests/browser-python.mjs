@@ -10,8 +10,8 @@ const require = createRequire(import.meta.url);
 const {chromium} = require('playwright');
 
 const srv = process.env.SITE_URL ? {url: process.env.SITE_URL, close: async () => {}} : await startServer({prefix: '/drc-lesson04-spacing/'});
-const ref = readFileSync(new URL('../exercises/python/reference/edges_reference.py', import.meta.url), 'utf8');
-const wrong = ref.replace('"top": (x0, y1, x1, y1)', '"top": (x0, y0, x1, y0)');
+const ref = readFileSync(new URL('../exercises/python/reference/spacing_reference.py', import.meta.url), 'utf8');
+const wrong = ref.replace('            if gap < rule["limit"]:', '            if gap <= rule["limit"]:');
 if (wrong === ref) throw new Error('wrong-variant edit did not apply');
 const browser = await chromium.launch();
 const results = [];
@@ -31,13 +31,13 @@ try {
   };
   await check('starter: every case is TODO', async () => {
     assert.equal(await runTests(), 'incomplete');
-    assert.match(await page.textContent('[data-k="pyviz"]'), /not implemented/);
+    assert.match(await page.textContent('[data-k="pyviz"]'), /raised an error|not implemented/i);
   });
-  await check('top at y0: tests fail and the picture shows the wrong records', async () => {
+  await check('gap <= limit: tests fail and the picture shows the extra record', async () => {
     await page.fill(ed, wrong);
     assert.equal(await runTests(), 'fail');
     const t = await page.textContent('[data-k="pyviz"]');
-    assert.match(t, /differs/); assert.match(t, /wrong endpoints/i);
+    assert.match(t, /differs/); assert.match(t, /You returned 2; the reference has 1/);
   });
   await check('reference: all 38 pass and the picture matches', async () => {
     await page.fill(ed, ref);

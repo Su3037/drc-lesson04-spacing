@@ -62,7 +62,7 @@ const str = (v, n = LIMITS.idLen) => typeof v === 'string' && v.length > 0 && v.
 export function decodeState(raw, {scenes = []} = {}) {
   const fail = (code, extra = {}) => ({ok: false, errors: [{code, ...extra}], state: null, stale: false});
   if (typeof raw !== 'string' || !raw) return fail('empty');
-  if (raw.length > MAX_STATE_CHARS * 4) return fail('too-long');
+  if (raw.length > MAX_STATE_CHARS + 2) return fail('too-long', {n: raw.length, max: MAX_STATE_CHARS});
   const dot = raw.indexOf('.');
   if (dot < 1) return fail('no-version');
   const ver = Number(raw.slice(0, dot));
@@ -107,7 +107,8 @@ export function shareableBase(href) {
 }
 /** The base used in shared links: the page's own address if it is public, else the canonical site. */
 export function shareBase(href = typeof location !== 'undefined' ? location.href : CANONICAL) {
-  if (!shareableBase(href)) return {base: CANONICAL, local: true};
+  // Documented override for local previews and recordings: window.DRC_SHARE_BASE = the canonical public URL.
+  if (!shareableBase(href)) return {base: CANONICAL, local: globalThis.DRC_SHARE_BASE !== CANONICAL};
   const u = new URL(href); u.search = ''; u.hash = '';
   return {base: u.href, local: false};
 }
