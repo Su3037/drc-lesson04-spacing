@@ -1,0 +1,272 @@
+{
+ "concise-k01-1-en": {
+  "text": "This lesson: same-layer horizontal spacing. Given rectangles and spacing rules, find every pair that is too close.",
+  "sha256": "16ead9d82acc133cb6d78bf2ddbdb0d966ae364f250dbdb0da5fb6e460067d0f",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k01-2-en": {
+  "text": "It is the most basic rule in layout checking: two pieces of metal on one layer that are too close may join when the chip is made.",
+  "sha256": "30b1eec34a1dde9a24a897b96167c7abe49d83c1cddb72c8b9779612aa403cfc",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-1-en": {
+  "text": "Input: rectangles, each with a unique I D, a layer and integer coordinates, plus a rule deck whose space rules name a layer and a limit.",
+  "sha256": "3486b3c44017459b0724a0768a87ca7c14006f37dad593430845395c850a4e36",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-2-en": {
+  "text": "Output: a list of violation records, each naming the rule, the layer, the two shapes, the gap and the limit.",
+  "sha256": "a655f8f2d7e71965e1330979739335e674d7aebb19722dc4167be7284a3c9181",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-3-en": {
+  "text": "Reversed bounds, fractions, duplicate I Ds, a negative limit: all are errors, never silently fixed.",
+  "sha256": "6f6013803cc7a94aba3028636a2e8f1597918cdeb60acbea6314c4ee4b40feb9",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-1-en": {
+  "text": "y overlap: the two y intervals overlap strictly, that is, a's y zero is less than b's y one, and b's y zero is less than a's y one. Only touching does not count.",
+  "sha256": "3881c57b48d2de00bd09dd58e5156347a864b2ce8cdf65ea934a6c74e28508b6",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-2-en": {
+  "text": "Gap: the horizontal edge-to-edge distance, from the right side of the left shape to the left side of the right shape.",
+  "sha256": "4a28f60354ae6d210854b0e1e09af1f9e302a17c89a71661040479e690e860ff",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-3-en": {
+  "text": "Violation: the gap is strictly less than the limit. Equal to the limit is allowed.",
+  "sha256": "ea6b27586f4ebc31184aa13a36b38ae8a36c534708811a2e153f360822d502a5",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k04-1-en": {
+  "text": "First validate the input and start an empty list of violations.",
+  "sha256": "2ec9e16b775b19e9ff52901850080bfa66d2b27fadac761a0ec538aef3e4056e",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k04-2-en": {
+  "text": "For each space rule, take the shapes on its layer, and compare each pair with i less than j exactly once.",
+  "sha256": "114a51c96353cd7b2e55c3c4147379e3ba2a5ff09b37d17f4643dbf7649e8fbb",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k04-3-en": {
+  "text": "If y does not overlap, skip; otherwise compute the gap, and if it is below the limit append a record. Finally return the list.",
+  "sha256": "1860503d39e1f41a21e9c8c8e33d343854e183026fe30980dddd7c4d611beffa",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-1-en": {
+  "text": "The hand example: three shapes on M one. A runs from zero to four, B from five to eight, C from ten to thirteen, all with y from zero to two. Rule S dot M one, limit two.",
+  "sha256": "cc27d1c616601929769004fec64ab0b45880aeae8e01c88d741cfc736bfa65d9",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-2-en": {
+  "text": "A and B: zero is less than two, and zero is less than two, so y overlaps. A is on the left, so the gap is five minus four, which is one.",
+  "sha256": "7954804618c46100b0dc231b4a129a3b37c5fa9654c399996aeca396733c873c",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-3-en": {
+  "text": "One is less than two: a violation. Record S dot M one, M one, A and B, gap one, limit two.",
+  "sha256": "85ac4f433c32758e5bee6366ada030c98aee1a013f84d97ba9a56484f7b431a4",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k06-1-en": {
+  "text": "A and C: y overlaps, the gap is ten minus four, six, not below two, allowed.",
+  "sha256": "0a0fe4bf22920e84ad0dccf5a8ae254c0c3349b311a747d3f96110e1ec7a6542",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k06-2-en": {
+  "text": "B and C: the gap is ten minus eight, two, exactly the limit. Two less than two is false, so it is allowed.",
+  "sha256": "951df87db343791de749aef6c2f7cdd0a805d8778a4c9cab70c7e8d7531a443d",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k07-1-en": {
+  "text": "Three shapes give three choose two, three pairs, and all of them are compared.",
+  "sha256": "5acab8d0730759fe9817b7ae6e04a45e56bcc3afe7952cf22e28c6c83297ddbc",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k07-2-en": {
+  "text": "The result is a single violation: A B, gap one, limit two.",
+  "sha256": "eabb96aeb5c1fb34fe431d2dfd29b114b01f6b773009e45d2860f5d77c09874f",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-1-en": {
+  "text": "The source example: A, B and D on M one, and only C on M two.",
+  "sha256": "f44fefb4744d510ad3c28897a78822fb46ff5069764dcc99a37029cd475c77a5",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-2-en": {
+  "text": "S dot M one, limit two: A B has gap one, A D gap eight, B D gap three. Only A B violates.",
+  "sha256": "caadf35bf36349e5ed07f8645598b6f8b28ddd4ffb7c090308f15ac2808acd2d",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-3-en": {
+  "text": "M two has a single shape, so there is no pair at all, and that rule returns nothing.",
+  "sha256": "0c802d5c42dd7644d0995b31174b94ee8ad298c3af945818c61449d6448c83a8",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k09-1-en": {
+  "text": "Add E above B, with y from three to five. Its y interval overlaps none of A, B and C.",
+  "sha256": "a6cd9226d9b9aebbe922928ae5a6a953e592c62f51a7241103129df54d850e87",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k09-2-en": {
+  "text": "Those three pairs are skipped: not a gap of zero, and not a pass. This rule does not measure them at all.",
+  "sha256": "602381ad71bcb81c38141757cb4ca2a9ee2aeb06dbdd44f796296956cbfe3943",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k10-1-en": {
+  "text": "Under each rule, every unordered pair is enumerated exactly once: none missed, none repeated.",
+  "sha256": "74b5f64a5daebe4486abe220d003fbc48e860c064a5f3b5cf584c6426c631151",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k10-2-en": {
+  "text": "The three branches give exactly the distance between the two x intervals, and zero when they overlap or touch.",
+  "sha256": "7f441af8f136317d0c5b90b69fc2b18bde6bbf00885386bd64e4ebd78c4d74ba",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k10-3-en": {
+  "text": "So the strict comparison outputs exactly the violating pairs under this model.",
+  "sha256": "20a2a891c5180afb01b8a136e619353df9ba59a64df12f7e13950d4e40d5f8eb",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k11-1-en": {
+  "text": "R rules and N shapes: filtering per rule is O of R times N, and the number of pair checks is the sum of n choose two over the rules.",
+  "sha256": "916e4f48a3035faa6a5dd0d778a728b5633f773202315b4d014009aed2219cac",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k11-2-en": {
+  "text": "Together that is O of R times N, plus the sum of n squared. V output records need O of V space, and a full pair-by-pair trace needs O of P more.",
+  "sha256": "502fa3e38b6c5b66315221b5ca082df1d787cf2d7cebc779084287f6bf552ae1",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k11-3-en": {
+  "text": "There is no sweep line and no spatial index here: that is the price of comparing every pair.",
+  "sha256": "695af3502ffdf4241f1df8fa50c0666df55a43ae72e4534359ee66568d929b25",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k12-1-en": {
+  "text": "A gap equal to the limit: allowed. y intervals that only touch: skipped.",
+  "sha256": "4d2bb67e36bcc2c100bf60517577265f022867f31486e7659454c1035e6fbc57",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k12-2-en": {
+  "text": "Close diagonal neighbours, or one shape above another: this model skips them too. Neighbours on different layers: not compared.",
+  "sha256": "1f90c570eb11c6b210a2df56842ec586c4d6bddc8713baa60afb9c2a45997c9c",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k12-3-en": {
+  "text": "So the conclusion can only be \"no violations in this reference model\", never \"the chip is safe to make\".",
+  "sha256": "eb390bc926a1c8719994e68e4e5a7ef5af4a47ae9d8313132ba4fbd123857c2e",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k13-1-en": {
+  "text": "When two shapes overlap in area, their x intervals overlap and the gap is zero. With a limit of two it is reported.",
+  "sha256": "49b32d274f7f89e73dcb29610914097b1b7d191ae4de9548eaec5595cd3a0acf",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k13-2-en": {
+  "text": "But a rule with limit zero does not report it, because zero less than zero is false. Overlap needs its own diagnostic, kept apart from the spacing results.",
+  "sha256": "38440f25501b8be69a43e76657f4604fd7f2b2bde42cb736f0a6794ae660f5aa",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k14-1-en": {
+  "text": "Pick the layer by the rule and compare each pair once; measure only when y overlaps strictly, edge to edge, horizontally.",
+  "sha256": "27bd426894d55ed7a929b3eb20dfe7f3a3ff9b2ecab4cf89767bb7205dde6254",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k14-2-en": {
+  "text": "Only strictly below the limit is a violation; an empty list is a valid result, not a promise of safety.",
+  "sha256": "3ed6ad025ed1424742364008a3395e39f2406187c0ff3ca9687e13ada9a965e8",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k14-3-en": {
+  "text": "Step through the pairs in the lab, then write your own checker in Python.",
+  "sha256": "54fe7e1fbd26ee5b75037dd0bf097e1026e5a3f21741d5d7b862c9bceff4e9d5",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w01-1-en": {
+  "text": "This is the lab. On the left, the hand example A, B, C; on the right, the rule, the pair table and the violation list.",
+  "sha256": "d5ed260b4d26dc42073c64cd86209442d8e80e8e00bbba27151a2fb91b8bb37b",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w02-1-en": {
+  "text": "Press Restart, then Step: one pair. Each press compares one pair; the pseudocode highlights the current line, and the table shows the y test and the gap.",
+  "sha256": "10e888409ab91b0443a144c4eb044c6c29b121e8fe64470addef06c2d80552c4",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w03-1-en": {
+  "text": "Switch to the row with a shape above it: E's y interval overlaps none of the three below, so the table marks those pairs skipped, not gap 0.",
+  "sha256": "3744d5bd42499f27ec22770cecfda0eda55163b585325eed8852de8779ce4443",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w04-1-en": {
+  "text": "Select B and press Right one: A B becomes two and is fixed, but B C becomes one, and the note lists the change for every pair.",
+  "sha256": "1198abd7b430e280cf20f0f37cf0338da57917342f67f91302a58a4c1228f352",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w05-1-en": {
+  "text": "Change the limit from two to one: the violation disappears, but the note says the rule changed; the geometry was not repaired.",
+  "sha256": "68c455cbab1520a442c7538003fcc21314ff181b79ba89ca06127b92e93495a3",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w06-1-en": {
+  "text": "Set B's x one equal to its x zero and press Apply: zero width, so the edit is rejected and the layout is kept.",
+  "sha256": "ab0ea1592341b84387c31f75de1084a0ecb6d07ad262ab66cc5c8d88cffc652d",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w07-1-en": {
+  "text": "Press Continue on a phone: the QR code holds a snapshot of this moment, and the phone opens the same shapes, rule, selection and step.",
+  "sha256": "fc74f30144f1842e36d1416423747b612e29f095b285773a4d4a85de3e3ac76c",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w08-1-en": {
+  "text": "Finally, online Python: the records your check spacing function returns are drawn and compared with the reference as a set, record by record.",
+  "sha256": "35273c94e5f032a89b641b3173c5c15347ee0eca80749c6dd3eda4133b292495",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ }
+}

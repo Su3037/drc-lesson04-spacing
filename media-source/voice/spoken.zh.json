@@ -232,5 +232,41 @@
   "sha256": "77c67a6697cf926ba25bb965740c95c09a02d5db1fdf3d8f5902c0c09f4d889f",
   "seed": 7,
   "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w03-1-zh": {
+  "text": "换成“一行加一个上方的形状”：E 和下面三块的 y 不重叠，表里标成“跳过”，不是间距 0。",
+  "sha256": "9d0565da4c64b79a4a32bb900df7106ae91be792900fbf71bf0753504c151861",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w04-1-zh": {
+  "text": "选中 B，按右移一：A B 变成二，修好了；可 B C 变成一，说明栏写出了每一对的变化。",
+  "sha256": "1b5aae6e1ff7071dea54ed00acdac42bc746af7a73b58f9deaec9b6277b8e9f5",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w05-1-zh": {
+  "text": "把限值从二改成一：违规没了，但说明栏标明这是改了规则，不是修好了几何。",
+  "sha256": "a22c8994bd7b1759ba6f3dad00f62339801a767b4fc5c92218a5fd810e167a4f",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w06-1-zh": {
+  "text": "把 B 的 x1 改成和 x0 一样，按“应用坐标”：宽度为 0，修改被拒绝，原来的版图保留。",
+  "sha256": "acb05fb40e32731873f8f48d39d460cf7e77bb38a3dce6e1836355fbcc7ee688",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w07-1-zh": {
+  "text": "按“在手机上继续”：二维码里是这一刻的快照，手机打开后是同样的图形、规则、选中和步数。",
+  "sha256": "93e306ab45d32798cfc7d78186913314562de78677937a7e1caf1a43972fb9d9",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w08-1-zh": {
+  "text": "最后是在线 Python：你的 check spacing 返回的记录会被画出来，和参考答案按集合逐条比较。",
+  "sha256": "17a292d87d9a5d840cd7bfc1975e7d2adb8fa047dab8cacfdb03345af727819f",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
  }
 }

@@ -181,7 +181,7 @@ export function Board(view, {width = 840, height = 600, lang = 'zh', compact = f
       } else {
         const p = P(ge.from, ym), r = compact ? 7 : 14;
         g.push(`<circle cx="${n1(p.x)}" cy="${n1(p.y)}" r="${r}" fill="none" stroke="${vc}" stroke-width="${compact ? 2 : 3.5}"/>`);
-        tag(p.x, P(0, sy.y1).y - (compact ? 6 : 12), ph === 'verdict' ? `${t.gap(0)} ${viol ? '<' : '≥'} ${pair.limit} · ${viol ? t.viol : t.ok}` : t.gap(0), vc);
+        tag(p.x, P(0, Math.max(A.y1, B.y1)).y - (compact ? 6 : 12), ph === 'verdict' ? `${t.gap(0)} ${viol ? '<' : '≥'} ${pair.limit} · ${viol ? t.viol : t.ok}` : t.gap(0), vc);
       }
     }
   }
@@ -236,8 +236,9 @@ export function Board(view, {width = 840, height = 600, lang = 'zh', compact = f
     const txt = !compact && wpx >= textWidth(full, sf, false) + 14 && hpx >= sf * 1.6 ? full : sh.id;
     const tw = textWidth(txt, sf, false);
     let lx = (a.x + d.x) / 2, ly = (a.y + d.y) / 2 + sf * 0.36;
-    // a shape drawn inside this one (e.g. a via inside metal): put the label in the widest free strip beside it
-    const inner = shapes.filter(o => o !== sh && !hidden.has(o.layer) && o.x0 < sh.x1 && sh.x0 < o.x1 && o.y0 < sh.y1 && sh.y0 < o.y1 && (o.x1 - o.x0) * (o.y1 - o.y0) < (sh.x1 - sh.x0) * (sh.y1 - sh.y0));
+    // another shape drawn over part of this one (a via inside metal, an overlapping neighbour): put the label in the
+    // widest x strip of this shape that no other shape covers (if there is none, keep the centre)
+    const inner = shapes.filter(o => o !== sh && !hidden.has(o.layer) && o.x0 < sh.x1 && sh.x0 < o.x1 && o.y0 < sh.y1 && sh.y0 < o.y1);
     if (inner.length) {
       const cuts = inner.map(o => [Math.max(sh.x0, o.x0), Math.min(sh.x1, o.x1)]).sort((p, q) => p[0] - q[0]);
       let best = null, cur = sh.x0;
@@ -257,8 +258,12 @@ export function Board(view, {width = 840, height = 600, lang = 'zh', compact = f
     let x = lb.anchor === 'middle' ? lb.x : lb.anchor === 'end' ? lb.x - w / 2 : lb.x + w / 2;
     x = Math.max(w / 2 + 4, Math.min(width - w / 2 - 4, x));
     let y = Math.max(lb.size + 2, Math.min(height - 4, lb.y));
+    // also keep clear of the visible rectangles (a narrow neighbour must not sit under a measurement)
+    const boxes = shapes.filter(o => !hidden.has(o.layer)).map(o => { const p0 = P(o.x0, o.y1), p1 = P(o.x1, o.y0); return {x0: p0.x, y0: p0.y, x1: p1.x, y1: p1.y}; });
+    const onShape = (cx, cy) => boxes.some(r => cx + w / 2 > r.x0 && cx - w / 2 < r.x1 && cy + lb.size * 0.4 > r.y0 && cy - lb.size * 0.8 < r.y1);
     let guard = 0;
-    while (collide(x, y - lb.size * 0.35, w, lb.size) && guard++ < 8) y -= lb.size * 1.25;
+    while ((collide(x, y - lb.size * 0.35, w, lb.size) || (lb.avoid !== false && onShape(x, y))) && guard++ < 8) y -= lb.size * 1.25;
+    if (guard > 8) { y = Math.max(lb.size + 2, Math.min(height - 4, lb.y)); }
     placed.push({x, y: y - lb.size * 0.35, w, h: lb.size});
     parts.push(`<text x="${n1(x)}" y="${n1(y)}" font-family="${lb.mono ? 'JetBrains Mono' : 'Noto Sans SC'}" font-size="${lb.size}" font-weight="${lb.weight}" fill="${lb.color}" text-anchor="middle" stroke="${THEME.bg}" stroke-width="${compact ? 3 : 6}" paint-order="stroke">${E(lb.txt)}</text>`);
   }

@@ -50,8 +50,8 @@
     "poster": "media/concise.en.jpg",
     "vtt": "media/concise.en.vtt",
     "chapters": "media/concise.chapters.en.vtt",
-    "duration": 282.344,
-    "provisional": true
+    "duration": 314.55,
+    "provisional": false
    }
   }
  },
@@ -97,8 +97,8 @@
     "poster": "media/lab.zh.jpg",
     "vtt": "media/lab.zh.vtt",
     "chapters": "media/lab.chapters.zh.vtt",
-    "duration": 86.9,
-    "provisional": true
+    "duration": 99.7,
+    "provisional": false
    },
    "en": {
     "clock": "data/films/lab.clock.en.json",
@@ -106,8 +106,8 @@
     "poster": "media/lab.en.jpg",
     "vtt": "media/lab.en.vtt",
     "chapters": "media/lab.chapters.en.vtt",
-    "duration": 84.878,
-    "provisional": true
+    "duration": 85.5,
+    "provisional": false
    }
   }
  }

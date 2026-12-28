@@ -178,7 +178,8 @@ const PANELS = {
     if (s.panel.compare) {
       const c = run(s.fixtures, s.panel.compare);
       const same = diffViolations(r.violations, c.violations).ok;
-      out += `<div class="eq big">${E(t.result(r))}${same ? ' = ' + E(s.panel.compare) : ''}</div>`;
+      const name = s.fixtures?.[s.panel.compare]?.title?.[s.lang] ?? s.panel.compare;
+      out += `<div class="eq big">${E(t.result(r))}</div><div class="note">${E(same ? (s.lang === 'zh' ? `和“${name}”的违规集合相同` : `same violation set as “${name}”`) : (s.lang === 'zh' ? `和“${name}”不同` : `differs from “${name}”`))}</div>`;
     }
     out += `<div class="note">${E(t.pairsNote[s.report.scene] ?? '')}</div>`;
     return out;
@@ -209,7 +210,8 @@ const PANELS = {
   branch(s, t) { return list(t.branch.lines, s.panel.step + 2) + `<div class="eq big">${E(t.result(s.report))}</div>`; },
   limits(s, t) {
     const r = s.report, [a, b] = r.layout.shapes;
-    const extra = s.panel.scene === 'diagonal' ? `2-D ≈ ${Math.round(euclidGap(a, b) * 100) / 100}` : `vertical gap = ${vertGap(a, b)}`;
+    const zh = s.lang === 'zh';
+    const extra = s.panel.scene === 'diagonal' ? `${zh ? '二维距离' : '2-D distance'} ≈ ${Math.round(euclidGap(a, b) * 100) / 100}` : `${zh ? '竖直间距' : 'vertical gap'} = ${vertGap(a, b)}`;
     return list(t.limits[s.panel.scene], s.panel.step + 1) + `<div class="eq big">${E(t.result(r))}</div><div class="eq">${E(extra)}</div>`;
   },
   rules(s, t) {

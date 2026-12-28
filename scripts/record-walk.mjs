@@ -46,8 +46,28 @@ async function record(browser, url, lang) {
     boxes.push({x: cursor[0] - 40, y: cursor[1] - 40, width: 80, height: 80});
     const x0 = Math.max(0, Math.min(...boxes.map(b => b.x)) - 28), y0 = Math.max(0, Math.min(...boxes.map(b => b.y)) - 28);
     const x1 = Math.min(VIEW.w, Math.max(...boxes.map(b => b.x + b.width)) + 28), y1 = Math.min(VIEW.h, Math.max(...boxes.map(b => b.y + b.height)) + 28);
-    const w = Math.min(VIEW.w, Math.max(FOCUS_MIN, x1 - x0, (y1 - y0) * VIEW.w / VIEW.h)), h = w * VIEW.h / VIEW.w;
-    const fx = Math.min(VIEW.w - w, Math.max(0, (x0 + x1) / 2 - w / 2)), fy = Math.min(VIEW.h - h, Math.max(0, (y0 + y1) / 2 - h / 2));
+    let w = Math.min(VIEW.w, Math.max(FOCUS_MIN, x1 - x0, (y1 - y0) * VIEW.w / VIEW.h));
+    let fx = (x0 + x1) / 2 - w / 2;
+    // Never cut through a neighbouring column of text: align the crop with the gutter between the lab's two columns,
+    // or show a whole container (Python lab, QR dialog) when the focus is inside it.
+    const box = async sel => (await page.locator(sel).first().isVisible().catch(() => false)) ? page.locator(sel).first().boundingBox() : null;
+    const [side, lab, py, qr] = await Promise.all(['#lab .lab-side', '#lab .lab', '.python-lab', '.qr-dialog[open]'].map(box));
+    const inside = c => c && x0 >= c.x - 40 && x1 <= c.x + c.width + 40 && c.y < VIEW.h && c.y + c.height > 0;
+    let cy = null;
+    const whole = c => { w = Math.min(VIEW.w, Math.max(w, c.width + 48, Math.min(c.height, VIEW.h) * VIEW.w / VIEW.h + 48)); fx = c.x + c.width / 2 - w / 2; if (c === qr) cy = c.y + c.height / 2; };
+    if (inside(qr)) whole(qr);
+    else if (inside(py)) whole(py);
+    else if (inside(lab) && side) {
+      if (x0 >= side.x - 40 && side.x - 6 + w <= VIEW.w) fx = side.x - 6;
+      else if (x1 <= side.x + 40 && side.x + 2 - w >= 0) fx = side.x + 2 - w;
+      else whole(lab);
+    }
+    const h = w * VIEW.h / VIEW.w;
+    fx = Math.min(VIEW.w - w, Math.max(0, fx));
+    let fy = Math.min(VIEW.h - h, Math.max(0, (cy ?? (y0 + y1) / 2) - h / 2));
+    // do not slice through the sticky page header: start the crop either at the top or just below the header
+    const nav = await box('.module-nav'), hb = nav ? nav.y + nav.height : 0;
+    if (!qr && fy > 0 && fy < hb) fy = hb + h <= VIEW.h ? hb : 0;
     return [fx, fy, w, h].map(v => Math.round(v));
   };
   const shot = async (cue, at, {click = false, focus = []} = {}) => {

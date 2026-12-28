@@ -1,58 +1,58 @@
 WEBVTT
 
 k01
-00:00:00.000 --> 00:00:19.667
+00:00:00.000 --> 00:00:19.500
 The problem · Opening
 
 k02
-00:00:19.667 --> 00:00:45.644
+00:00:19.500 --> 00:00:47.850
 The problem · Input and output
 
 k03
-00:00:45.644 --> 00:01:08.400
+00:00:47.850 --> 00:01:15.100
 The problem · Three terms
 
 k04
-00:01:08.400 --> 00:01:30.489
+00:01:15.100 --> 00:01:35.250
 The algorithm · Pseudocode
 
 k05
-00:01:30.489 --> 00:01:52.244
+00:01:35.250 --> 00:02:14.600
 A complete example · First pair: A–B
 
 k06
-00:01:52.244 --> 00:02:05.200
+00:02:14.600 --> 00:02:32.200
 A complete example · The other two pairs
 
 k07
-00:02:05.200 --> 00:02:15.267
+00:02:32.200 --> 00:02:45.500
 A complete example · The execution table
 
 k08
-00:02:15.267 --> 00:02:34.467
+00:02:45.500 --> 00:03:08.450
 A complete example · The source example
 
 k09
-00:02:34.467 --> 00:02:50.867
+00:03:08.450 --> 00:03:23.850
 A complete example · A skipped pair
 
 k10
-00:02:50.867 --> 00:03:12.867
+00:03:23.850 --> 00:03:44.200
 Why it works · Why it works
 
 k11
-00:03:12.867 --> 00:03:37.733
+00:03:44.200 --> 00:04:11.350
 Why it works · Complexity
 
 k12
-00:03:37.733 --> 00:04:01.267
+00:04:11.350 --> 00:04:34.100
 Counterexamples and limits · Counterexamples
 
 k13
-00:04:01.267 --> 00:04:18.000
+00:04:34.100 --> 00:04:51.600
 Counterexamples and limits · Area overlap
 
 k14
-00:04:18.000 --> 00:04:42.344
+00:04:51.600 --> 00:05:14.550
 Summary · Summary
 

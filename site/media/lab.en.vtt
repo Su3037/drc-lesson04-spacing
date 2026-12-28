@@ -1,34 +1,34 @@
 WEBVTT
 
 w01-1
-00:00:00.600 --> 00:00:09.067
+00:00:00.600 --> 00:00:10.150
 This is the lab. On the left, the hand example A, B, C; on the right, the rule, the pair table and the violation list.
 
 w02-1
-00:00:09.867 --> 00:00:20.778
+00:00:10.950 --> 00:00:21.300
 Press Restart, then Step: one pair. Each press compares one pair; the pseudocode highlights the current line, and the table shows the y test and the gap.
 
 w03-1
-00:00:21.578 --> 00:00:31.378
+00:00:22.100 --> 00:00:31.750
 Switch to the row with a shape above it: E's y interval overlaps none of the three below, so the table marks those pairs skipped, not gap 0.
 
 w04-1
-00:00:32.178 --> 00:00:41.422
+00:00:32.550 --> 00:00:43.900
 Select B and press Right 1: A–B becomes 2 and is fixed, but B–C becomes 1, and the note lists the change for every pair.
 
 w05-1
-00:00:42.222 --> 00:00:50.578
+00:00:44.700 --> 00:00:53.650
 Change the limit from 2 to 1: the violation disappears, but the note says the rule changed; the geometry was not repaired.
 
 w06-1
-00:00:51.378 --> 00:01:00.400
+00:00:54.450 --> 00:01:03.100
 Set B's x1 equal to its x0 and press Apply: zero width, so the edit is rejected and the layout is kept.
 
 w07-1
-00:01:01.200 --> 00:01:11.556
+00:01:03.900 --> 00:01:13.450
 Press Continue on a phone: the QR code holds a snapshot of this moment, and the phone opens the same shapes, rule, selection and step.
 
 w08-1
-00:01:12.356 --> 00:01:22.378
+00:01:14.250 --> 00:01:23.000
 Finally, online Python: the records your check_spacing returns are drawn and compared with the reference as a set, record by record.
 

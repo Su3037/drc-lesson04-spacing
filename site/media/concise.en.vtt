@@ -1,150 +1,150 @@
 WEBVTT
 
 k01-1
-00:00:00.600 --> 00:00:09.844
+00:00:00.600 --> 00:00:09.450
 This lesson: same-layer horizontal spacing. Given rectangles and spacing rules, find every pair that is too close.
 
 k01-2
-00:00:09.844 --> 00:00:18.867
+00:00:09.450 --> 00:00:18.700
 It is the most basic rule in layout checking: two pieces of metal on one layer that are too close may join when the chip is made.
 
 k02-1
-00:00:19.667 --> 00:00:29.911
+00:00:19.500 --> 00:00:29.650
 Input: rectangles, each with a unique id, a layer and integer coordinates, plus a rule deck whose space rules name a layer and a limit.
 
 k02-2
-00:00:29.911 --> 00:00:37.600
+00:00:29.650 --> 00:00:39.500
 Output: a list of violation records, each naming the rule, the layer, the two shapes, the gap and the limit.
 
 k02-3
-00:00:37.600 --> 00:00:44.844
+00:00:39.500 --> 00:00:47.050
 Reversed bounds, fractions, duplicate ids, a negative limit: all are errors, never silently fixed.
 
 k03-1
-00:00:45.644 --> 00:00:54.667
+00:00:47.850 --> 00:01:00.800
 y overlap: the two y intervals overlap strictly, that is a.y0 < b.y1 and b.y0 < a.y1. Only touching does not count.
 
 k03-2
-00:00:54.667 --> 00:01:02.133
+00:01:00.800 --> 00:01:08.350
 Gap: the horizontal edge-to-edge distance, from the right side of the left shape to the left side of the right shape.
 
 k03-3
-00:01:02.133 --> 00:01:07.600
+00:01:08.350 --> 00:01:14.300
 Violation: the gap is strictly less than the limit. Equal to the limit is allowed.
 
 k04-1
-00:01:08.400 --> 00:01:12.978
+00:01:15.100 --> 00:01:18.950
 First validate the input and start an empty list of violations.
 
 k04-2
-00:01:12.978 --> 00:01:21.667
+00:01:18.950 --> 00:01:26.300
 For each space rule, take the shapes on its layer, and compare each pair with i less than j exactly once.
 
 k04-3
-00:01:21.667 --> 00:01:29.689
+00:01:26.300 --> 00:01:34.450
 If y does not overlap, skip; otherwise compute the gap, and if it is below the limit append a record. Finally return the list.
 
 k05-1
-00:01:30.489 --> 00:01:39.844
+00:01:35.250 --> 00:01:49.300
 The hand example: three shapes on M1. A runs from 0 to 4, B from 5 to 8, C from 10 to 13, all with y from 0 to 2. Rule S.M1, limit 2.
 
 k05-2
-00:01:39.844 --> 00:01:45.311
+00:01:49.300 --> 00:02:01.950
 A and B: 0 < 2 and 0 < 2, so y overlaps. A is on the left, so the gap is 5 − 4 = 1.
 
 k05-3
-00:01:45.311 --> 00:01:51.444
+00:02:01.950 --> 00:02:13.800
 1 is less than 2: a violation. Record S.M1, M1, A and B, gap 1, limit 2.
 
 k06-1
-00:01:52.244 --> 00:01:57.600
+00:02:14.600 --> 00:02:22.750
 A and C: y overlaps, the gap is 10 − 4 = 6, not below 2, allowed.
 
 k06-2
-00:01:57.600 --> 00:02:04.400
+00:02:22.750 --> 00:02:31.400
 B and C: the gap is 10 − 8 = 2, exactly the limit. 2 < 2 is false, so it is allowed.
 
 k07-1
-00:02:05.200 --> 00:02:09.556
+00:02:32.200 --> 00:02:38.350
 Three shapes give C(3, 2) = 3 pairs, and all of them are compared.
 
 k07-2
-00:02:09.556 --> 00:02:14.467
+00:02:38.350 --> 00:02:44.700
 The result is a single violation: A–B, gap 1, limit 2.
 
 k08-1
-00:02:15.267 --> 00:02:20.511
+00:02:45.500 --> 00:02:51.250
 The source example: A, B and D on M1, and only C on M2.
 
 k08-2
-00:02:20.511 --> 00:02:27.311
+00:02:51.250 --> 00:03:01.600
 S.M1, limit 2: A–B has gap 1, A–D gap 8, B–D gap 3. Only A–B violates.
 
 k08-3
-00:02:27.311 --> 00:02:33.667
+00:03:01.600 --> 00:03:07.650
 M2 has a single shape, so there is no pair at all, and that rule returns nothing.
 
 k09-1
-00:02:34.467 --> 00:02:41.156
+00:03:08.450 --> 00:03:15.400
 Add E above B, with y from 3 to 5. Its y interval overlaps none of A, B and C.
 
 k09-2
-00:02:41.156 --> 00:02:50.067
+00:03:15.400 --> 00:03:23.050
 Those three pairs are skipped: not a gap of zero, and not a pass. This rule does not measure them at all.
 
 k10-1
-00:02:50.867 --> 00:02:58.111
+00:03:23.850 --> 00:03:31.100
 Under each rule, every unordered pair is enumerated exactly once: none missed, none repeated.
 
 k10-2
-00:02:58.111 --> 00:03:05.044
+00:03:31.100 --> 00:03:38.150
 The three branches give exactly the distance between the two x intervals, and zero when they overlap or touch.
 
 k10-3
-00:03:05.044 --> 00:03:12.067
+00:03:38.150 --> 00:03:43.400
 So the strict comparison outputs exactly the violating pairs under this model.
 
 k11-1
-00:03:12.867 --> 00:03:21.444
+00:03:44.200 --> 00:03:53.450
 R rules and N shapes: filtering per rule is O(R·N), and the number of pair checks is the sum of n choose 2 over the rules.
 
 k11-2
-00:03:21.444 --> 00:03:30.133
+00:03:53.450 --> 00:04:04.500
 Together that is O(R·N + Σ n_r²). V output records need O(V) space, and a full pair-by-pair trace needs O(P) more.
 
 k11-3
-00:03:30.133 --> 00:03:36.933
+00:04:04.500 --> 00:04:10.550
 There is no sweep line and no spatial index here: that is the price of comparing every pair.
 
 k12-1
-00:03:37.733 --> 00:03:43.533
+00:04:11.350 --> 00:04:17.000
 A gap equal to the limit: allowed. y intervals that only touch: skipped.
 
 k12-2
-00:03:43.533 --> 00:03:51.889
+00:04:17.000 --> 00:04:25.950
 Close diagonal neighbours, or one shape above another: this model skips them too. Neighbours on different layers: not compared.
 
 k12-3
-00:03:51.889 --> 00:04:00.467
+00:04:25.950 --> 00:04:33.300
 So the conclusion can only be "no violations in this reference model", never "the chip is safe to make".
 
 k13-1
-00:04:01.267 --> 00:04:08.622
+00:04:34.100 --> 00:04:41.850
 When two shapes overlap in area, their x intervals overlap and the gap is 0. With a limit of 2 it is reported.
 
 k13-2
-00:04:08.622 --> 00:04:17.200
+00:04:41.850 --> 00:04:50.800
 But a rule with limit 0 does not report it, because 0 < 0 is false. Overlap needs its own diagnostic, kept apart from the spacing results.
 
 k14-1
-00:04:18.000 --> 00:04:25.578
+00:04:51.600 --> 00:05:00.150
 Pick the layer by the rule and compare each pair once; measure only when y overlaps strictly, edge to edge, horizontally.
 
 k14-2
-00:04:25.578 --> 00:04:32.822
+00:05:00.150 --> 00:05:07.300
 Only strictly below the limit is a violation; an empty list is a valid result, not a promise of safety.
 
 k14-3
-00:04:32.822 --> 00:04:39.844
+00:05:07.300 --> 00:05:12.050
 Step through the pairs in the lab, then write your own checker in Python.
 
