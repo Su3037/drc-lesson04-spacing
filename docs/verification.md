@@ -10,11 +10,11 @@ machine-readable summary with SHA-256, frame counts and durations of every film,
 
 | Check | Command / method | Result |
 |---|---|---|
-| Unit tests: model, grading, checkpoints, content parity, JS/Python cross-check (400 layouts), source probes, sync channel | `node --test tests/*.test.mjs` | **PASS** 32 / 32 |
+| Unit tests: model, grading, checkpoints, content parity, JS/Python cross-check (400 layouts), source probes, sync channel | `node --test tests/*.test.mjs` | **PASS** 33 / 33 |
 | Python track: reference passes, starter is TODO, 10 wrong solutions rejected, bundle in sync, goldens | `python3 -m pytest -q tests/` | **PASS** 14 / 14 |
 | Page, lab, challenges c5/c6, QR decode (jsQR) of the exact URLs, phone bench at 360/390/430, damaged and oversized links, stale marking, film checkpoint, frame → lab → film, language switch | `node tests/browser.mjs` | **PASS** 31 / 31 |
 | Real in-browser Python (Pyodide): starter TODO, `≤` bug fails with the extra record drawn, reference 38/38, traceback, timeout recovery, draft persistence | `node tests/browser-python.mjs` | **PASS** 6 / 6 |
-| Phone ↔ film sync, two browsers (local test broker): how-to band, snapshot and room QR codes, follow, control, pause-on-edit, wrong key, sync off | `node tests/browser-sync.mjs` | **PASS** 11 / 11 (2026-12-29); against the live site and the public brokers: see `handoff-state.md` |
+| Phone ↔ film sync, two browsers (local test broker): how-to band, snapshot and room QR codes, follow, control, pause-on-edit, wrong key, sync off | `node tests/browser-sync.mjs` | **PASS** 11 / 11 locally, and **PASS** 11 / 11 against the live site with the real public brokers (pages workflow run 52506794801, 2026-12-29) |
 | Encoded films: ffprobe, decode, audio, captions, chapters, decoded frame vs `renderAt(t)` (PSNR), rendered from current sources; slide PDFs | `node scripts/check-media.mjs` | **PASS** 151 / 151 |
 | Text size, overlaps and overflow in one frame per cue, all 8 films | `node scripts/check-frames.mjs` | **PASS** 98 frames, 0 issues |
 | Narration intelligibility (automatic screen, Whisper-small round trip) | `python3 scripts/voice/asr_check.py` (+ `--rescore`) | en CER **0.9 %**; zh CER **10.5 %**, mostly homophones of 间距/限值 (间距 → 兼具) in the recogniser, not in the takes |

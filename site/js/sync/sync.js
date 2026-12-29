@@ -88,6 +88,7 @@ export function connect(room, role, {brokers = globalThis.DRC_SYNC_BROKERS ?? DE
     },
     onMessage(cb) { msgCbs.push(cb); },
     onStatus(cb) { statusCbs.push(cb); cb(status); },
-    close() { links.forEach(l => l.close()); },
+    /** Closes after every queued send has gone out (a goodbye sent just before close() is delivered). */
+    close() { const done = chain.then(() => links.forEach(l => l.close())); chain = done; return done; },
   };
 }

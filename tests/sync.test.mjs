@@ -59,3 +59,14 @@ test('no broker reachable: status becomes error, send reports false', async () =
   assert.equal(c.send({x: 1}), false);
   c.close();
 });
+
+test('a message sent right before close() is still delivered', async () => {
+  const b = await startBroker(), room = newRoom(), brokers = [b.url];
+  const host = connect(room, 'host', {brokers}), phone = connect(room, 'phone', {brokers}), got = [];
+  host.onMessage(m => got.push(m));
+  await until(() => host.status === 'open' && phone.status === 'open'); await wait(100);
+  phone.send({type: 'bye'}); await phone.close();
+  await until(() => got.length === 1);
+  assert.deepEqual(got, [{type: 'bye'}]);
+  host.close(); await b.close();
+});

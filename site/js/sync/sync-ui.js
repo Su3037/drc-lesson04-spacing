@@ -145,7 +145,7 @@ export function createHostPanel(el, {lang, player, frameState, snapshotUrl, benc
     el.classList.add('on');
   }
   function stop() {
-    if (ch) { ch.send({type: 'bye'}); const c = ch; setTimeout(() => c.close(), 200); }
+    if (ch) { ch.send({type: 'bye'}); ch.close(); }
     ch = null; phones.clear(); boardKey = null; clearInterval(beat); clearInterval(tickTimer);
     sset(`${prefix}-${ON_KEY}`, null);
     el.classList.remove('on'); delete el.dataset.sync; delete el.dataset.phones;
@@ -220,7 +220,7 @@ export function createPhoneSync(el, {lang, loadState, labRoot, room = roomFromHa
     hello = setInterval(() => { ch?.send({type: 'hello'}); paint(); }, 8000);
     paint();
   }
-  function leave() { if (ch) { ch.send({type: 'bye'}); const c = ch; setTimeout(() => c.close(), 200); } ch = null; left = true; clearInterval(hello); tick = tick && {...tick, playing: false}; paint(); }
+  function leave() { if (ch) { ch.send({type: 'bye'}); ch.close(); } ch = null; left = true; clearInterval(hello); tick = tick && {...tick, playing: false}; paint(); }
   const cmd = m => { ch?.send({type: 'cmd', ...m}); };
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-op]'); if (!b) return;
