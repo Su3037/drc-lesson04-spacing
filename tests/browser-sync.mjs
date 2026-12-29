@@ -90,6 +90,8 @@ try {
     const t0 = (await frameOnHost()).t, i = segs.findLastIndex(s => s <= t0 + 0.01);
     await phone.click('[data-op="next"]');
     await host.waitForFunction(s => Math.abs(window.filmPlayer.video.currentTime - s) < 0.05, segs[i + 1], {timeout: 10000});
+    const ids = await host.evaluate(() => window.filmPlayer.info().segments.map(s => s.id));
+    assert.equal(await host.evaluate(() => window.filmPlayer.current().state.cueId), ids[i + 1], 'next lands inside the next part, not on the last frame of this one');
     await phone.waitForTimeout(300);
     await phone.click('[data-op="prev"]');
     await host.waitForFunction(s => Math.abs(window.filmPlayer.video.currentTime - s) < 0.05, segs[i], {timeout: 10000});

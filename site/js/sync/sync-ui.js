@@ -122,7 +122,8 @@ export function createHostPanel(el, {lang, player, frameState, snapshotUrl, benc
   async function command(m) {
     if (m.op === 'play') { try { await video.play(); blocked = false; } catch { blocked = true; showStatus(); } }
     else if (m.op === 'pause') video.pause();
-    else if (m.op === 'seek' && Number.isFinite(m.t)) { video.currentTime = Math.max(0, Math.min(m.t, (player.info()?.duration ?? 0) - 0.05)) + 0.001; }
+    // to the first whole frame at or after t, so a part's start shows that part (30 fps films)
+    else if (m.op === 'seek' && Number.isFinite(m.t)) { video.currentTime = Math.ceil(Math.max(0, Math.min(m.t, (player.info()?.duration ?? 0) - 0.05)) * 30 - 1e-6) / 30 + 0.001; }
     else if (m.op === 'film' && typeof m.film === 'string' && player.info()?.films.some(f => f.id === m.film)) { video.pause(); await player.load(m.film, player.info().vlang); }
     send(tickMsg());
   }

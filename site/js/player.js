@@ -117,7 +117,8 @@ export function createPlayer(root, {fixtures, films, text, lang, lab, checkpoint
     const card = e.target.closest('.film-card');
     if (card) { load(card.dataset.film, $('vlang').value); return; }
     const b = e.target.closest('[data-seek]');
-    if (b) { video.currentTime = Number(b.dataset.seek) + 0.001; update(); return; }
+    // a part can start between two frames: go to the first frame inside the part, not the last one before it
+    if (b) { video.currentTime = Math.ceil(Number(b.dataset.seek) * FPS - 1e-6) / FPS + 0.001; update(); return; }
     if (e.target.closest('[data-a="phone"]') && onPhone) {
       video.pause();
       const c = current();
