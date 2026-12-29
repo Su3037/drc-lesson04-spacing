@@ -13,6 +13,7 @@ import {connect, newRoom, roomFromHash} from './sync.js';
 import {qrSvg} from '../qr.js';
 
 const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
 const ts = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 export const SYNC_TEXT = {
@@ -98,11 +99,11 @@ export function createHostPanel(el, {lang, player, frameState, snapshotUrl, benc
     el.dataset.sync = s; el.dataset.phones = String(alive());
   }
   const filmMsg = () => { const i = player.info(); return i ? {type: 'film', ...i} : null; };
-  const tickMsg = () => { const i = player.info(), c = player.current(); return i && c ? {type: 'tick', film: i.film, t: c.t, playing: !video.paused, cue: c.cue} : null; };
+  const tickMsg = () => { const i = player.info(), c = player.current(); return i && c ? {type: 'tick', film: i.film, t: c.t, playing: !video.paused, cue: c.cue, bk: boardKey} : null; };
   const send = m => { if (ch && m) ch.send(m); };
   function sendBoard(force = false) {
     const fr = frameState();
-    const key = fr ? fr.key : 'none';
+    const key = fr ? hash(fr.key) : 'none';
     if (!force && key === boardKey) return;
     boardKey = key;
     send({type: 'board', key, state: fr?.state ?? null, sel: fr?.sel ?? null, cue: player.current()?.cue ?? null});
@@ -172,7 +173,7 @@ export function createPhoneSync(el, {lang, loadState, labRoot, room = roomFromHa
     <div class="sync-row"><label class="sync-switch"><input type="checkbox" data-k="follow" checked> <span>${E(T.follow)}</span></label><button type="button" class="btn small" data-op="leave">${E(T.leave)}</button></div>
     <p class="small sync-note" data-k="note" aria-live="polite"></p>`;
   const $ = k => el.querySelector(`[data-k="${k}"]`);
-  let ch = null, film = null, tick = null, tickAt = 0, hostAt = 0, board = null, applying = false, seeking = false, hello = 0, raf = 0, left = false;
+  let asked = 0, ch = null, film = null, tick = null, tickAt = 0, hostAt = 0, board = null, applying = false, seeking = false, hello = 0, raf = 0, left = false;
   const following = () => $('follow').checked;
   const note = s => { $('note').textContent = s || ''; };
   const now = () => (tick ? (tick.playing ? Math.min(tick.t + (Date.now() - tickAt) / 1000, film?.duration ?? Infinity) : tick.t) : 0);
@@ -206,7 +207,12 @@ export function createPhoneSync(el, {lang, loadState, labRoot, room = roomFromHa
       film = m;
       $('films').innerHTML = (m.films ?? []).map(f => `<option value="${E(f.id)}"${f.id === m.film ? ' selected' : ''}>${E(f.label)}</option>`).join('');
       $('seek').max = String(m.duration ?? 1);
-    } else if (m.type === 'tick' && Number.isFinite(m.t)) { tick = m; tickAt = Date.now(); }
+    } else if (m.type === 'tick' && Number.isFinite(m.t)) {
+      tick = m; tickAt = Date.now();
+      // messages can be lost on public brokers: a heartbeat naming another layout asks for it again
+      if (m.bk && m.bk !== board?.key && Date.now() - asked > 1500) { asked = Date.now(); ch?.send({type: 'hello', full: true}); }
+      if (!film || film.film !== m.film) { if (Date.now() - asked > 1500) { asked = Date.now(); ch?.send({type: 'hello', full: true}); } }
+    }
     else if (m.type === 'board') { board = m; apply(); }
     else if (m.type === 'bye') hostAt = 0;
     paint(); kick();
@@ -237,7 +243,7 @@ export function createPhoneSync(el, {lang, loadState, labRoot, room = roomFromHa
   $('seek').addEventListener('input', () => { seeking = true; $('time').textContent = `${ts(Number($('seek').value))} / ${ts(film?.duration ?? 0)}`; });
   $('seek').addEventListener('change', () => { seeking = false; cmd({op: 'seek', t: Number($('seek').value)}); $('follow').checked = true; });
   $('films').addEventListener('change', e => { cmd({op: 'film', film: e.target.value}); $('follow').checked = true; });
-  $('follow').addEventListener('change', () => { if (following()) apply(); else note(T.paused); });
+  $('follow').addEventListener('change', () => { if (following()) { apply(); ch?.send({type: 'hello', full: true}); } else note(T.paused); });
   // the learner's own touch on the bench pauses following (the film is not affected)
   const own = () => { if (!applying && following() && ch) { $('follow').checked = false; note(T.paused); } };
   ['pointerdown', 'keydown', 'input'].forEach(ev => labRoot.addEventListener(ev, own, true));
