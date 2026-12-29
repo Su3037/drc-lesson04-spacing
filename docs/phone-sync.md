@@ -44,8 +44,8 @@ Status values: `connecting`, `open`, `closed`, `error`. Messages:
 host → phone  {type:'film', film, vlang, duration, title, segments:[{id,start,title}], films:[{id,label}]}
               {type:'tick', film, t, playing, cue}        every second while playing, and on every change
               {type:'board', key, state, sel, cue}        when the frame's layout changes (at most 4 per second)
-phone → host  {type:'hello'}                              on connect and every 8 s
-              {type:'cmd', op:'play'|'pause'|'seek'|'film', t?, film?}
+phone → host  {type:'hello'}                              on connect, every 2 s until the first state, then every 8 s
+              {type:'cmd', id, op:'play'|'pause'|'seek'|'film', t?, film?}
 either        {type:'bye'}
 ```
 
@@ -63,3 +63,8 @@ and on the phone `loadState(state, sel)`.
 - The `pages` workflow runs `node tests/browser-sync.mjs --base <live URL>` after each deploy, which uses the real
   public brokers.
 - Not tested: a real phone camera and a real phone on a mobile network.
+
+Public brokers deliver at QoS 0, so a message can be lost. The protocol copes: each phone command is sent twice
+with an id and the host runs each id once; the host's heartbeat tick carries a hash of the current layout (`bk`),
+and the phone asks for a full resend (`hello` with `full: true`) when it differs, when Follow is turned back on, or
+until the first state arrives.

@@ -82,6 +82,7 @@ export function createHostPanel(el, {lang, player, frameState, snapshotUrl, benc
     <p class="small phone-links"><a href="" data-k="open" target="_blank" rel="noopener">${E(T.open)}</a> · <button type="button" class="link" data-k="copy">${E(T.copy)}</button> · <a href="#howto">${E(T.how)}</a></p>`;
   const $ = k => el.querySelector(`[data-k="${k}"]`);
   const video = player.video;
+  const done = new Set();
   let ch = null, room = null, url = '', lastQr = '', phones = new Map(), boardKey = null, boardTimer = 0, tickTimer = 0, beat = 0, blocked = false;
   const setQr = u => { url = u; $('open').href = u; if (u !== lastQr) { lastQr = u; $('qr').innerHTML = qrSvg(u, {ecc: 'L', size: 220, title: T.sideTitle}); } };
   const status = html => { $('status').textContent = html; };
@@ -136,7 +137,7 @@ export function createHostPanel(el, {lang, player, frameState, snapshotUrl, benc
       if (!m || typeof m !== 'object') return;
       if (m.type === 'hello') { const fresh = !phones.has(from); phones.set(from, Date.now()); if (fresh || m.full) { send(filmMsg()); send(tickMsg()); sendBoard(true); } }
       else if (m.type === 'bye') phones.delete(from);
-      else if (m.type === 'cmd') { phones.set(from, Date.now()); command(m); }
+      else if (m.type === 'cmd') { phones.set(from, Date.now()); if (m.id && done.has(m.id)) return; if (m.id) { done.add(m.id); if (done.size > 200) done.delete(done.values().next().value); } command(m); }
       showStatus();
     });
     clearInterval(beat);
@@ -224,10 +225,12 @@ export function createPhoneSync(el, {lang, loadState, labRoot, room = roomFromHa
     ch.onMessage(onMessage);
     clearInterval(hello);
     hello = setInterval(() => { ch?.send({type: 'hello'}); paint(); }, 8000);
+    const early = setInterval(() => { if (!ch || film) clearInterval(early); else if (ch.status === 'open') ch.send({type: 'hello', full: true}); }, 2000);
     paint();
   }
   function leave() { if (ch) { ch.send({type: 'bye'}); ch.close(); } ch = null; left = true; clearInterval(hello); tick = tick && {...tick, playing: false}; paint(); }
-  const cmd = m => { ch?.send({type: 'cmd', ...m}); };
+  // public brokers deliver at QoS 0: each command goes out twice with an id, and the host runs each id once
+  const cmd = m => { if (!ch) return; const id = Math.random().toString(36).slice(2, 10), msg = {type: 'cmd', id, ...m}; ch.send(msg); setTimeout(() => ch?.send(msg), 300); };
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-op]'); if (!b) return;
     const op = b.dataset.op, t = now();
