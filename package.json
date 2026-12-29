@@ -25,6 +25,7 @@
   "devDependencies": {
     "fast-check": "3.23.2",
     "jsqr": "1.4.0",
-    "playwright": "1.63.0"
+    "playwright": "1.63.0",
+    "ws": "^8.23.4"
   }
 }
