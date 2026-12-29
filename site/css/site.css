@@ -401,3 +401,49 @@ code.diff { color: #a2483f; }
 #app .lab-code div { white-space: pre-wrap; }
 .zboard polyline, .zboard circle, .zboard text, .zboard rect[transform], .zboard path { pointer-events: none; }
 .zboard [data-pin], .zboard [data-pin] * { pointer-events: auto; }
+
+/* ---------- phone bench beside the film, sync bar on the phone, and the how-to band ---------- */
+.player-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.phone-side { background: var(--panel-2); border: 1px solid var(--c-line); border-radius: 8px; padding: 14px 16px 12px; color: var(--c-ink); font-size: 14px; line-height: 1.5; }
+#app .phone-side h3 { font: 400 18px/1.35 var(--serif); color: var(--c-ink); margin: 0 0 2px; }
+.phone-side .muted { color: var(--c-muted); margin: 0 0 10px; }
+.sync-switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; min-height: 32px; }
+.sync-switch input { width: 18px; height: 18px; accent-color: var(--c-teal); }
+.phone-qr { background: #fff; border-radius: 6px; padding: 10px; margin: 8px 0; width: min(240px, 100%); }
+.phone-qr svg { display: block; width: 100%; height: auto; }
+.phone-status { margin: 6px 0; color: var(--c-muted); min-height: 3em; }
+.phone-side.on .phone-status { color: var(--c-teal); }
+.phone-side[data-sync="error"] .phone-status { color: var(--c-red); }
+.phone-links { margin: 4px 0 0; } .phone-links a { color: var(--c-teal); }
+#app .phone-links button.link { min-height: 0; padding: 0; border: 0; background: none; color: var(--c-teal); font-size: inherit; text-decoration: underline; }
+:root.m .phone-side { display: none; }
+
+.sync-bar { background: var(--panel-2); border: 1px solid var(--c-line); border-radius: 10px; padding: 12px 14px; margin: 0 0 14px; color: var(--c-ink); display: grid; gap: 10px; }
+.sync-top { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.sync-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c-muted); flex: none; }
+.sync-bar[data-state="live"] .sync-dot { background: #6fc39f; } .sync-bar[data-state="error"] .sync-dot { background: var(--c-red); } .sync-bar[data-state="waiting"] .sync-dot, .sync-bar[data-state="connecting"] .sync-dot { background: var(--c-gold); }
+.sync-film { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.sync-film select { min-height: 36px; font-size: 15px; }
+.sync-cue { color: var(--c-muted); font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+.sync-seek { display: flex; gap: 10px; align-items: center; } .sync-seek input { flex: 1; min-width: 0; accent-color: var(--c-teal); height: 28px; }
+.sync-time { font: 13px var(--mono); color: var(--c-muted); white-space: nowrap; }
+.sync-ctrl { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; } #app .sync-ctrl button { min-height: 46px; font-size: 15px; padding: 6px 8px; }
+.sync-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sync-note { margin: 0; color: var(--c-gold); } .sync-note:empty { display: none; }
+
+.howto-band { background: #f3efe4; border-bottom: 1px solid var(--line); padding: 34px 0 30px; }
+.howto-band h2 { font: 400 26px/1.3 var(--serif); margin: 0 0 6px; }
+.howto-lead { margin: 0 0 18px; max-width: 70ch; }
+.howto-steps { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.howto-steps li { background: #fffdf8; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.howto-steps b { display: block; font-size: 16px; margin: 4px 0 4px; }
+.howto-steps p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+.howto-no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font: 600 13px var(--sans); }
+.howto-note { max-width: 90ch; color: #5b625c; margin: 0; }
+.bench-note:empty { display: none; }
+
+/* Han glyphs used only by the phone sync panel (scripts/subset_fonts.py PAGE_ONLY): small supplements, so the
+   film fonts stay unchanged. Regenerate this block's unicode-range from media-source/fonts.json "page". */
+@font-face { font-family: "Noto Sans SC"; font-weight: 300 500; font-display: swap; src: url("../fonts/NotoSansSC-Regular-Page.woff2") format("woff2"); unicode-range: U+4E1C, U+4F20, U+52A1, U+52FE, U+542F, U+5BC6, U+5F85, U+62E6, U+670D, U+897F, U+8F6C, U+9012, U+968F; }
+@font-face { font-family: "Noto Sans SC"; font-weight: 600 900; font-display: swap; src: url("../fonts/NotoSansSC-Bold-Page.woff2") format("woff2"); unicode-range: U+4E1C, U+4F20, U+52A1, U+52FE, U+542F, U+5BC6, U+5F85, U+62E6, U+670D, U+897F, U+8F6C, U+9012, U+968F; }
+@font-face { font-family: "Noto Serif SC"; font-weight: 300 900; font-display: swap; src: url("../fonts/NotoSerifSC-Regular-Page.woff2") format("woff2"); unicode-range: U+4E1C, U+4F20, U+52A1, U+52FE, U+542F, U+5BC6, U+5F85, U+62E6, U+670D, U+897F, U+8F6C, U+9012, U+968F; }

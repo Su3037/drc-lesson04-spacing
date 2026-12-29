@@ -19,6 +19,12 @@ Status of the project for whoever continues it. Updated at the end of each work 
   `claude/project-thread-7muqho`), site https://su3037.github.io/drc-lesson04-spacing/ via GitHub Pages (Source:
   GitHub Actions). The `pages` workflow's `verify` job runs the browser and Pyodide tests against the live URL.
 
+## Added 2026-12-29
+
+- Phone sync (`docs/phone-sync.md`): QR beside the film, Sync on/off, phone follows and controls the film over
+  encrypted public MQTT brokers; “Start here” band at the top of the course. Code in `site/js/sync/` is shared with
+  the LVS lesson.
+
 ## Open
 
 - The repository's default branch is `claude/project-thread-7muqho` (it was the first branch pushed to the empty

@@ -73,5 +73,22 @@
    "sha256": "73e9fa87643455f7cec905c4064843e3a11f89889bddcb485375529403a9788e",
    "bytes": 12900
   }
+ },
+ "page": {
+  "text": "东传务勾启密待拦服西转递随",
+  "fonts": {
+   "NotoSansSC-Regular-Page.woff2": {
+    "sha256": "26ee776064a63a0715185a28264ddc56936f200d7e83b7d8ee7607b9e480240e",
+    "bytes": 3816
+   },
+   "NotoSansSC-Bold-Page.woff2": {
+    "sha256": "948518f2f4f2e592ce21b3156e9895b37bbd41d8a959bb0d38ee17751d60ca4e",
+    "bytes": 3824
+   },
+   "NotoSerifSC-Regular-Page.woff2": {
+    "sha256": "f47520cac17041ad9a75f69a9a3b966183110cbad1284294fa3c00804c1c9a9b",
+    "bytes": 4536
+   }
+  }
  }
 }

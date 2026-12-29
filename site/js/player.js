@@ -29,7 +29,7 @@ export function createPlayer(root, {fixtures, films, text, lang, lab, checkpoint
       <label><input type="checkbox" data-k="live"> ${text.livePreview}</label>
       <span class="frame-info" data-k="info"></span>
     </div>
-    </div></div>
+    </div><div class="player-side" data-k="side"><div data-k="phone"></div></div></div>
     <div class="live-preview" data-k="preview" hidden><div class="scaler" data-k="scaler"></div></div>
     <div class="film-nav"><nav class="chapters" data-k="chapters" aria-label="${E(text.chapters)}"></nav><details class="transcript" data-k="transcript"><summary>${text.transcript}</summary><div></div></details></div>
   </div>`;
@@ -40,6 +40,8 @@ export function createPlayer(root, {fixtures, films, text, lang, lab, checkpoint
   let raf = 0;
   $('vlang').value = lang;
   const ck = checkpoints ? createCheckpoints({stage: $('stage'), toggleHost: root.querySelector('.player-tools'), video, lang, ...checkpoints}) : null;
+  const tp = $('stage').querySelector(':scope > .try-panel'); if (tp) $('side').append(tp);
+  const loadedCbs = [];
 
   let loadToken = 0;
   async function load(filmId, vlang) {
@@ -70,7 +72,10 @@ export function createPlayer(root, {fixtures, films, text, lang, lab, checkpoint
     $('chapters').innerHTML = `<h3>${text.chapters}</h3><ol>${clock.segments.map((s, i) => `<li><button type="button" data-seek="${s.start}" data-cue="${s.id}">${ts(s.start)} · ${E(script.chapters[s.chapter][lang])} · ${E(script.cues[i].title[lang])}</button></li>`).join('')}</ol>`;
     $('transcript').querySelector('div').innerHTML = script.cues.map((c, i) => `<h4><button type="button" class="link" data-seek="${clock.segments[i].start}">${ts(clock.segments[i].start)}</button> ${E(c.title[lang])}</h4><p>${c.lines.filter(l => l[lang]).map(l => E(l[lang])).join('<br>')}</p>`).join('');
     update();
+    loadedCbs.forEach(cb => { try { cb(); } catch (e) { console.error(e); } });
   }
+  const info = () => (cur ? {film: cur.film.id, vlang: cur.vlang, duration: cur.clock.duration, title: cur.film.title[lang],
+    segments: cur.clock.segments.map((s, i) => ({id: s.id, start: s.start, title: cur.script.cues[i].title[lang]})), films: films.map(f => ({id: f.id, label: text.films[f.id].label}))} : null);
   const current = () => {
     if (!cur) return null;
     const f = Math.min(frameAt(video.currentTime || 0, FPS), Math.round(cur.clock.duration * FPS) - 1);
@@ -137,5 +142,5 @@ export function createPlayer(root, {fixtures, films, text, lang, lab, checkpoint
     }
   });
   const ready = load(films[0].id, lang);
-  return {video, current, load, ready, checkpoints: ck};
+  return {video, current, load, ready, checkpoints: ck, info, onLoaded: cb => loadedCbs.push(cb), phoneSlot: $('phone')};
 }

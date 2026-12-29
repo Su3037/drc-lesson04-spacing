@@ -19,5 +19,7 @@ be checked from the cloud environment.
 | State size: hand 241, `tiny_drc` 320, `big` 518 characters (cap 1024); larger states fall back to a scene link | `encodeState` in Node | PASS |
 | Opening a new `#state=` link in an already open tab revalidates it (reload on `hashchange`) | code review; covered by the damaged-state test path | PASS (indirect) |
 | Scanning the printed/on-screen QR codes with a real phone camera (iOS / Android) | needs a physical device | **NOT TESTED** |
+| Phone sync with two browsers (computer 1440 px + phone 390 px touch): room QR decodes, phone follows and controls the film, editing pauses following, wrong key never connects | `tests/browser-sync.mjs` (local test broker; after deploy, against the live site and the public brokers) | **PASS** 11 / 11 |
+| Phone sync between a real phone on a mobile network and a real computer | needs a physical device | **NOT TESTED** |
 | Real-device touch dragging, safe-area insets, Share sheet | needs a physical device | **NOT TESTED** |
 | Live deployment (QR targets resolve over the internet) | `tests/browser.mjs --base https://su3037.github.io/drc-lesson04-spacing/` after deployment | see `verification.md` |

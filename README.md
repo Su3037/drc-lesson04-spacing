@@ -26,6 +26,7 @@ that a layout can be manufactured.
 | Four code-drawn films in zh and en: popular science (cut to the author's music), concise (narrated), advanced (reading film), lab walkthrough (narrated, recorded from the real page); captions, chapters, transcripts; 11 in-film questions with Try-it benches; "Try this frame in the lab", "Back to the film", "Continue this frame on a phone" | `site/media/`, `site/js/player.js`, `site/js/tryit.js` |
 | Lab: 19 scenes, tap/drag/nudge, coordinate editor with validation, add/remove, limit edits, step by pair or by rule with highlighted pseudocode, pair table, violation list, why-panel, undo/redo/snapshot/export, zoom | `site/js/lab.js` |
 | Phone: Auto / Mobile / Desktop view switch, touch-first lab, QR codes for the mobile course and for a phone bench carrying the exact lab state | `site/js/qr.js`, `site/js/qrstate.js`, `site/css/mobile.css`, `docs/mobile-design.md` |
+| Phone sync: a QR code beside the film opens the bench on a phone; with “Sync with the film” on, the phone follows the film and controls it (play, pause, seek, parts, films); a “Start here” band at the top explains it | `site/js/sync/`, `docs/phone-sync.md` |
 | 8 graded challenges (predict, compute, diagnose a `≤` bug, explain, modify, repair with geometry only, transfer) and a 7-question quiz | `site/js/grade.js` |
 | Slides: 13 pages, PDF + editable PPTX with notes, zh and en | `site/slides/` |
 | Online Python (self-hosted Pyodide): `y_overlap`, `horiz_gap`, `check_spacing`; 38 cases; the records your code returns are drawn and compared with the model | `exercises/python/`, `site/python-lab/` |
@@ -37,6 +38,7 @@ npm ci
 npm test                              # unit tests: JS + Python (pytest)
 node scripts/serve.mjs 8800           # http://localhost:8800/drc-lesson04-spacing/
 node tests/browser.mjs                # end-to-end page, QR and phone tests
+node tests/browser-sync.mjs           # phone ↔ film sync with two browsers (local test broker)
 node tests/browser-python.mjs         # real in-browser Python
 ```
 
@@ -52,7 +54,7 @@ FFmpeg). The lab, lesson figures, slide figures and the phone bench call the sam
 
 `docs/assignment.md` · `docs/source-audit.md` · `docs/model-spec.md` · `docs/algorithm.md` · `docs/outline.md` ·
 `docs/style-lock.md` · `docs/mechanism-continuity.md` · `docs/design-credits.md` · `docs/mobile-design.md` ·
-`docs/qr-state-schema.md` · `docs/mobile-verification.md` · `docs/porting-notes.md` · `docs/REPRODUCIBILITY.md` ·
+`docs/qr-state-schema.md` · `docs/phone-sync.md` · `docs/mobile-verification.md` · `docs/porting-notes.md` · `docs/REPRODUCIBILITY.md` ·
 `docs/verification.md` · `docs/handoff-state.md` · `docs/submission-draft.md` · `docs/presentation-zh.md` ·
 `docs/voice-casting.md`
 

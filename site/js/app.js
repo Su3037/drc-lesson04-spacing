@@ -7,7 +7,10 @@ import {TEXT, REPO, SOURCE_URL} from './content.js';
 import {PSEUDO, PSEUDO_NOTES} from './pseudo.js';
 import {createLab, errText, LAB_TEXT, LAB_SCENES} from './lab.js';
 import {CHALLENGES, grade, C8_CANDIDATES, C3_BUGGY} from './grade.js';
-import {decodeState, MAX_STATE_CHARS} from './qrstate.js';
+import {decodeState, MAX_STATE_CHARS, benchUrl, shareBase} from './qrstate.js';
+import {labHandoff} from './timeline.js';
+import {howtoHtml, createHostPanel, createPhoneSync} from './sync/sync-ui.js';
+import {roomFromHash} from './sync/sync.js';
 
 const params = new URLSearchParams(location.search);
 const lang = params.get('lang') === 'en' ? 'en' : 'zh';
@@ -331,16 +334,22 @@ async function mainBench(app) {
     <a class="btn small" href="${full}" data-k="full">← ${E(B.back)}</a>
     <div class="lang-switch" role="group" aria-label="Language">${zh ? `<span aria-current="true" lang="zh-CN">中文</span><a href="${langHref('en')}${location.hash}" lang="en" data-lang-switch>EN</a>` : `<a href="${langHref('zh')}${location.hash}" lang="zh-CN" data-lang-switch>中文</a><span aria-current="true" lang="en">EN</span>`}</div></div></header>
   <main id="main" class="bench-main"><section id="lab" class="section dark"><div class="wrap">
-    <div class="bench-note" data-k="note" aria-live="polite"></div><div class="bench-film" data-k="film"></div>
+    <div data-k="sync"></div><div class="bench-note" data-k="note" aria-live="polite"></div><div class="bench-film" data-k="film"></div>
     <div data-k="lab" class="lab"></div>
     <p class="btn-row"><button type="button" class="btn small" data-a="defaults">${E(B.reset)}</button></p></div></section></main>
   <footer class="footer"><div class="wrap"><p>${T.footer}</p><p><a href="${full}">${E(B.back)}</a> · <a href="${langHref(other)}${location.hash}" data-lang-switch>${T.switchTo}</a></p></div></footer>`;
   const lab = createLab(app.querySelector('[data-k="lab"]'), {fixtures, text: T, lang, onChange: l => store.set('bench', l.save())});
   window.labApi = lab;
   const note = app.querySelector('[data-k="note"]');
-  const link = readLinkState(fixtures);
   const say = (html, cls = '') => { note.className = `bench-note ${cls}`; note.innerHTML = html; };
-  if (link?.kind === 'state') {
+  const room = roomFromHash();
+  const link = room ? null : readLinkState(fixtures);
+  if (room) {
+    // opened from the sync code beside a film: the bench follows that film (sync/sync-ui.js)
+    lab.loadScene('play');
+    window.phoneSync = createPhoneSync(app.querySelector('[data-k="sync"]'), {lang, room, labRoot: app.querySelector('[data-k="lab"]'),
+      loadState: (state, sel) => lab.loadState({...state, sel}, {banner: false})});
+  } else if (link?.kind === 'state') {
     lab.loadState(link.state, {banner: false});
     const when = link.state.ts ? new Date(link.state.ts * 1000).toLocaleString(zh ? 'zh-CN' : 'en-GB') : '—';
     const extra = [link.stale ? B.stale : '', ...(link.warnings ?? []).map(w => (w.code === 'model' ? B.model : w.code === 'unknown-scene' ? B.unknown : ''))].filter(Boolean);
@@ -361,6 +370,7 @@ async function mainBench(app) {
     say(`<p>${E(B.fresh)}</p>`);
   }
   app.querySelector('[data-a="defaults"]').addEventListener('click', () => {
+    window.phoneSync?.leave();
     history.replaceState(null, '', `${location.pathname}?view=lab&lang=${lang}`);
     lab.loadScene('play'); say(`<p>${E(B.fresh)}</p>`); app.querySelector('[data-k="film"]').innerHTML = '';
   });
@@ -369,7 +379,7 @@ async function mainBench(app) {
 
 async function main() {
   // a new #state= link opened in an already-open tab only changes the hash: reload so it is validated like a fresh visit
-  addEventListener('hashchange', () => { if (location.hash.startsWith('#state=')) location.reload(); });
+  addEventListener('hashchange', () => { if (location.hash.startsWith('#state=') || location.hash.startsWith('#room=')) location.reload(); });
   const app = document.getElementById('app');
   app.textContent = T.loading;
   if (bench) return mainBench(app);
@@ -389,6 +399,7 @@ async function main() {
   <main id="main">
   <header class="mod-hero"><div class="wrap"><div><p class="eyebrow">${E(T.eyebrow)}</p><h1>${E(T.title)}</h1><p class="sub">${E(T.heroSub)}</p><p class="byline">${E(T.meta)}</p></div>
     <aside class="factbox"><dl>${T.facts.map(([k, v]) => `<dt>${E(k)}</dt><dd>${E(v)}</dd>`).join('')}</dl></aside></div></header>
+  ${howtoHtml(lang)}
   ${sec('goals', '01', T.outcomesTitle, '', `<div class="grid-2"><div><ol class="objectives">${T.outcomes.map(o => `<li>${o}</li>`).join('')}</ol></div>
     <div><h3>${T.problemTitle}</h3><div class="problem">${T.problem.map(([k, v]) => `<div><b>${E(k)}</b><p>${E(v)}</p></div>`).join('')}</div></div></div>`)}
   ${sec('films', '02', T.filmsTitle, T.filmsIntro, '<div data-k="player"></div>', 'dark')}
@@ -420,6 +431,23 @@ async function main() {
       const state = h ? {scene: h.scene, chip: h.layout.chip, shapes: h.layout.shapes, deck: h.layout.deck, step: h.step, hidden: h.hidden ?? []} : null;
       share.open('bench', {film, state, sel: h?.selShape ?? null});
     }});
+  {
+    const P = window.filmPlayer;
+    const frameState = () => {
+      const c = P.current(), h = c?.state.board ? labHandoff(c.state) : null;
+      if (!h) return null;
+      const state = {scene: h.scene, chip: h.layout.chip, shapes: h.layout.shapes, deck: h.layout.deck, step: h.step, hidden: h.hidden ?? []};
+      return {state, sel: h.selShape ?? null, key: JSON.stringify([state, h.selShape ?? null])};
+    };
+    const snapshotUrl = fr => {
+      const {base} = shareBase(), c = P.current();
+      if (!fr) return `${base}?view=lab&lang=${lang}`;
+      return benchUrl(fr.state, lang, {sel: fr.sel, base, film: c ? {film: c.film, cue: c.state.cueId, t: c.t} : null, ts: Math.floor(Date.now() / 1000)}).url;
+    };
+    window.__frameKey = () => { const fr = frameState(); return fr && JSON.stringify([fr.state.shapes, fr.state.deck, fr.state.step]); }; // for the tests
+    window.phoneHost = createHostPanel(P.phoneSlot, {lang, frameState, snapshotUrl, benchBase: () => shareBase(),
+      player: {video: P.video, info: P.info, load: P.load, onLoaded: P.onLoaded, current: () => { const c = P.current(); return c && {t: c.t, cue: P.info()?.segments.find(x => x.id === c.state.cueId)?.title ?? ''}; }}});
+  }
   wireChallenges(app.querySelector('#challenges'), fixtures, lab);
   wireQuiz(app.querySelector('#quiz'));
   wireSlides(app.querySelector('#slides'), slidesManifest);

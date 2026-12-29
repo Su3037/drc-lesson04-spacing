@@ -31,14 +31,33 @@ FONTS = {
 EXTRA = "".join(chr(c) for c in range(0x20, 0x7F)) + "×÷−–—…·•→←↑↓≤≥≠≈√²³°±✓✗“”‘’（）【】《》，。、；：？！「」『』□■▶▷◀◁⏸↺↻🔒"
 
 
+# Page-only text (the phone sync panel) gets small supplementary Han subsets instead, so the fonts the films are
+# rendered with stay byte-identical when that text changes. site/css/site.css declares them with unicode-range.
+PAGE_ONLY = ["site/js/sync/**/*.js"]
+PAGE_FONTS = {"NotoSansSC-Regular.woff2": "NotoSansSC-Regular-Page.woff2", "NotoSansSC-Bold.woff2": "NotoSansSC-Bold-Page.woff2",
+              "NotoSerifSC-Regular.woff2": "NotoSerifSC-Regular-Page.woff2"}
+
+
+def chars_of(pats, skip=()):
+    chars = set()
+    skipped = {p for pat in skip for p in ROOT.glob(pat)}
+    for pat in pats:
+        for p in sorted(ROOT.glob(pat)):
+            if p.is_file() and p not in skipped:
+                chars.update(p.read_text(encoding="utf-8", errors="ignore"))
+    return chars
+
+
 def collect():
     chars = set(EXTRA)
     pats = ["content/**/*", "site/**/*.css", "site/**/*.html", "site/**/*.js", "site/data/*.json", "site/media/*.vtt", "exercises/python/README*.md"]
-    for pat in pats:
-        for p in sorted(ROOT.glob(pat)):
-            if p.is_file():
-                chars.update(p.read_text(encoding="utf-8", errors="ignore"))
+    chars |= chars_of(pats, PAGE_ONLY)
     return "".join(sorted(ch for ch in chars if ch.isprintable()))
+
+
+def collect_page(main_text):
+    extra = {ch for ch in chars_of(PAGE_ONLY) if ch.isprintable() and ord(ch) > 0x2E7F} - set(main_text)
+    return "".join(sorted(extra))
 
 
 def main():
@@ -59,6 +78,19 @@ def main():
         subset.save_font(font, str(dest), opts)
         record["fonts"][name] = {"source": str(src.relative_to(ROOT)), "sourceSha256": hashlib.sha256(src.read_bytes()).hexdigest(),
                                  "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(), "bytes": dest.stat().st_size}
+    page = collect_page(text)
+    record["page"] = {"text": page, "fonts": {}}
+    for name, out in PAGE_FONTS.items():
+        opts = subset.Options()
+        opts.flavor = "woff2"
+        opts.name_IDs = ["*"]
+        font = subset.load_font(str(FONTS[name]), opts)
+        sub = subset.Subsetter(opts)
+        sub.populate(text=page or "\u3000")
+        sub.subset(font)
+        dest = OUT / out
+        subset.save_font(font, str(dest), opts)
+        record["page"]["fonts"][out] = {"sha256": hashlib.sha256(dest.read_bytes()).hexdigest(), "bytes": dest.stat().st_size}
     (ROOT / "media-source" / "fonts.json").write_text(json.dumps(record, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(record, indent=1))
 

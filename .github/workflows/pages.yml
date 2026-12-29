@@ -41,8 +41,12 @@ jobs:
           sleep 20
           node tests/browser.mjs --base https://su3037.github.io/drc-lesson04-spacing/
           SITE_URL=https://su3037.github.io/drc-lesson04-spacing/ node tests/browser-python.mjs
+      - name: Phone sync against the live deployment and the real public brokers
+        run: node tests/browser-sync.mjs --base https://su3037.github.io/drc-lesson04-spacing/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: deployment-browser-report
-          path: build/browser-report.json
+          path: |
+            build/browser-report.json
+            build/browser-sync-report.json

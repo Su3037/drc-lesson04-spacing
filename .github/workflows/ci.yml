@@ -29,6 +29,7 @@ jobs:
         run: |
           node tests/browser.mjs
           node tests/browser-python.mjs
+          node tests/browser-sync.mjs
       - name: Media checks
         run: node scripts/check-media.mjs
       - uses: actions/upload-artifact@v4

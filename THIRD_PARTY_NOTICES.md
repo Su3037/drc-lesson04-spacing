@@ -12,6 +12,8 @@
 | ASR round-trip check of the narration: openai/whisper-small via transformers | build tool only (`scripts/voice/asr_check.py`), not shipped | MIT (model), Apache-2.0 (transformers) | Hugging Face |
 | Module structure, the spacing-check algorithm (`checkSpacing`, `projects_overlap_x`, `horiz_gap`) and the `tiny_drc` example | `fixtures/spacing-fixtures.json` → `tiny` | CC BY 4.0, credited, modified | yongfu-li/eda-learning @ `003bcd4`, `courses/learn_drc/module01-05-spacing-checker`, `courses/learn_drc/common/` (see `docs/source-audit.md`) |
 | QR encoder: qrcode-generator 2.0.4 by Kazuhiko Arase (ES module build, unmodified) | `site/js/vendor/qrcode-generator/qrcode.mjs` (SHA-256 `ea91d711…b7c0`), licence beside it | MIT | npm `qrcode-generator@2.0.4` |
+| ws 8 (dev only, the local MQTT test broker; not shipped) | `package.json` devDependency | MIT | npm `ws@8` |
+| Public MQTT brokers (HiveMQ, EMQX, Eclipse Mosquitto test server) | used at run time only when a learner turns sync on; nothing of theirs is shipped | service terms of each operator | see `docs/phone-sync.md` |
 | jsQR 1.4.0 (dev only, decodes the drawn QR codes in tests; not shipped) | `package.json` devDependency | Apache-2.0 | npm `jsqr@1.4.0` |
 | pytest, hypothesis, python-pptx, pypdf, numpy (dev only) | `requirements-dev.txt` | MIT / MPL-2.0 / BSD | PyPI |
 | Render-contract idea | `scripts/render.mjs`, `site/render.html` | MIT (see `NOTICE.md`) | GateUltra/vlsi-course-director @ `dca1c25` |
